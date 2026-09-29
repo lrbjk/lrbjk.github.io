@@ -385,17 +385,17 @@
   width: calc(100% - 218px);
   padding: 26px;
   margin-bottom: 18px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .article h1 {
   padding: 4px 0 18px;
   font-size: 30px;
   line-height: 1.28;
-  color: #f5f5f5;
+  color: #edf1ff;
 }
 .article-container {
   width: 100%;
@@ -408,7 +408,7 @@
   height: 220px;
   object-fit: cover;
   border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid #314677;
   box-shadow: 0 16px 34px rgba(15,23,42,0.1);
 }
 .article-catelogue {
@@ -422,11 +422,11 @@
 .article-catelogue .catelogue {
   padding: 14px;
   margin-top: 16px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .article-catelogue .catelogue-1 {
   margin-top: 0;
@@ -438,20 +438,20 @@
 }
 .article-catelogue .catelogue-1 .toc-link {
   display: block;
-  color: #a1a1aa;
+  color: #aab7d7;
   font-size: 13px;
   line-height: 1.55;
   padding: 5px 0;
 }
 .article-catelogue .catelogue-1 .toc-link:hover {
-  color: #fff;
+  color: #a9bdff;
 }
 .article-catelogue .catelogue-1 .toc-child {
   margin-left: 12px;
 }
 .article-catelogue .catelogue-2 {
   font-size: 13px;
-  color: #a1a1aa;
+  color: #aab7d7;
 }
 .article-catelogue .catelogue-2 p {
   display: flex;
@@ -465,11 +465,11 @@
   margin-bottom: 10px;
 }
 .article-catelogue .catelogue-2 p span {
-  color: #a1a1aa;
+  color: #aab7d7;
   min-width: 60px;
 }
 .article-catelogue .catelogue-2 a {
-  color: #fff;
+  color: #a9bdff;
 }
 .article * {
   user-select: text;
@@ -477,12 +477,12 @@
 .article-info {
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255,255,255,0.1);
+  border-top: 1px solid #314677;
 }
 .article-info--item {
   display: flex;
   font-size: 14px;
-  color: #a1a1aa;
+  color: #aab7d7;
   margin-top: 10px;
 }
 .article-info--item:first-child {
@@ -497,7 +497,7 @@
   gap: 6px;
 }
 .article-info--categories a {
-  color: #fff;
+  color: #a9bdff;
 }
 .article-info--tags {
   margin-top: 12px;
@@ -509,31 +509,31 @@
   margin-bottom: 0;
 }
 .article-info a:hover {
-  color: #fff;
+  color: #a9bdff;
 }
 .article-info .tag-link {
-  color: #fff;
+  color: #a9bdff;
   margin-right: 0;
   font-size: 13px;
   font-weight: 600;
   padding: 5px 9px;
   border-radius: 999px;
-  background-color: rgba(255,255,255,0.1);
+  background-color: #142858;
 }
 .tags {
   padding: 18px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .tags-title {
-  color: #f5f5f5;
+  color: #edf1ff;
   text-align: center;
   padding: 12px 0 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #314677;
 }
 .tags-list {
   width: 86%;
@@ -547,10 +547,10 @@
 .tags-list > a {
   margin: 0;
   padding: 7px 12px;
-  color: #f5f5f5;
+  color: #edf1ff;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background-color: #1f1f1f;
+  border: 1px solid #314677;
+  background-color: #14234b;
 }
 .tags-list > a:hover {
   color: #050505;
@@ -558,18 +558,18 @@
 }
 .categories {
   padding: 18px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .categories-title {
-  color: #f5f5f5;
+  color: #edf1ff;
   text-align: center;
   padding: 12px 0 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #314677;
 }
 .categories-list {
   width: 86%;
@@ -581,11 +581,11 @@
   gap: 10px;
 }
 .categories-list-item {
-  color: #f5f5f5;
+  color: #edf1ff;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background-color: #1f1f1f;
+  border: 1px solid #314677;
+  background-color: #14234b;
 }
 .categories-list-item:hover {
   background-color: #fff;
@@ -595,10 +595,10 @@
   color: #050505;
 }
 .categories-list-link {
-  color: #f5f5f5;
+  color: #edf1ff;
 }
 .categories-list-count {
-  color: #a1a1aa;
+  color: #aab7d7;
   margin-left: 8px;
 }
 .categories-list-count::before {
@@ -706,7 +706,7 @@ hue-6-2: #c18401
 }
 
 .markdown-body {
-  color: #f5f5f5 !important;
+  color: #edf1ff !important;
   background-image: none !important;
   background-color: transparent !important;
   line-height: 1.9;
@@ -717,7 +717,7 @@ hue-6-2: #c18401
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
-  color: #f5f5f5 !important;
+  color: #edf1ff !important;
   background: none !important;
   text-shadow: none !important;
 }
@@ -732,7 +732,7 @@ hue-6-2: #c18401
 .markdown-body h2 {
   padding: 12px 0 !important;
   margin: 34px 0 18px !important;
-  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+  border-bottom: 1px solid #314677 !important;
   font-size: 24px !important;
 }
 .markdown-body h3 {
@@ -775,15 +775,15 @@ hue-6-2: #c18401
   color: rgba(255,255,255,0.5) !important;
 }
 .markdown-body hr {
-  border-top: 1px solid rgba(255,255,255,0.1) !important;
+  border-top: 1px solid #314677 !important;
 }
 .markdown-body table {
-  border-color: rgba(255,255,255,0.1) !important;
+  border-color: #314677 !important;
 }
 .markdown-body thead,
 .markdown-body tr:nth-child(2n) {
   background: rgba(255,255,255,0.06) !important;
-  color: #f5f5f5 !important;
+  color: #edf1ff !important;
 }
 .markdown-body img {
   border-radius: 10px;

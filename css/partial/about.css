@@ -1,14 +1,14 @@
 .about {
   padding: 15px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .about-top {
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #314677;
 }
 .about-title {
   position: relative;
@@ -17,7 +17,7 @@
 .about-title h2 {
   position: relative;
   z-index: 2;
-  color: #f5f5f5;
+  color: #edf1ff;
 }
 .about-title::after {
   content: '';
@@ -39,15 +39,15 @@
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid #314677;
   padding: 5px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+  box-shadow: 4px 4px 0 #020615;
 }
 .about-detail {
   display: flex;
   margin-left: 20px;
   flex-wrap: wrap;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid #314677;
   border-radius: 5px;
   padding: 10px;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
@@ -68,7 +68,7 @@
 .about-detail p {
   margin: 5px 10px;
   font-size: 14px;
-  color: #a1a1aa;
+  color: #aab7d7;
 }
 .about-content {
   padding: 15px 0;

@@ -1,9 +1,11 @@
 .empty.empty-container {
   width: 100%;
   padding: 32px 0;
-  background-color: #fff;
-  border-radius: 5px;
-  box-shadow: 0 0 5px #333;
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
   display: flex;
   flex-direction: column;
   justify-content: center;

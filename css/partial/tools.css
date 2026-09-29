@@ -1,10 +1,10 @@
 .tools {
   padding: 20px;
-  background-color: rgba(18,18,18,0.88);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
+  background-color: #0d1430;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0 #020615;
+  border: 1px solid #314677;
+  backdrop-filter: none;
 }
 .tools-title {
   color: #007fff;
