@@ -318,11 +318,11 @@
       </p>
       <p class="main-left--subtitle">
         <span>最近动态：</span>
-        <span>2月前</span>
+        <span>5月前</span>
       </p>
       <p class="main-left--subtitle">
         <span>上线时间：</span>
-        <span>1690天</span>
+        <span>1776天</span>
       </p>
       <p class="main-left--subtitle">
         <span>当前版本：</span>
@@ -340,6 +340,253 @@
 
 
 <div class="log">
+  
+    <div class="log-item">
+      <h2 class="log-title">
+        <span>2026-12-27 22:34:21</span>
+        <span>星期天</span>
+      </h2>
+      <h1 class="log-main-title"><a href="/./log/Java-5.html">算法设计与分析复习笔记｜21 道题的解法与 Java 模板</a></h1>
+      <div class="log-wrapper more" style="max-height: 1000px;">
+        <article class="article-content"><p>这次把做过的 21 道题放在一起复习。最容易混淆的是三件事：递归回来要恢复什么，DP 数组里存的是什么，以及贪心的每一步为什么能选对。复习时可以先遮住表格右边一列，试着说出每道题的第一步。</p>
+<h2 id="21-道题速查"><a href="#21-道题速查" class="headerlink" title="21 道题速查"></a>21 道题速查</h2><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>考点</th>
+<th>动笔前先想什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 素数区间</td>
+<td>试除、埃氏筛、预处理</td>
+<td>素数直接答 0。合数找左右最近的素数，答案是 right − left − 1。筛的范围要覆盖右边界。</td>
+</tr>
+<tr>
+<td>02 击鼓传花</td>
+<td>队列、约瑟夫环</td>
+<td>1 号先出局。每轮把前 m−1 人移到队尾，再删除队首。</td>
+</tr>
+<tr>
+<td>03 定长子串排序</td>
+<td>字典序、下标排序</td>
+<td>排起点，逐字符比较，内容相同就按起点升序。输出时加 1。</td>
+</tr>
+<tr>
+<td>04 YY and Lucky Number</td>
+<td>DFS、回溯</td>
+<td>逐位拼数，最多用两种数字。每个合法正整数都计数，首位不能是 0。</td>
+</tr>
+<tr>
+<td>05 YY and Pair</td>
+<td>迭代加深、搜索剪枝</td>
+<td>从 (1,1) 出发，枚举步数上限。若剩余步数内增长最快也到不了 n，就停止。基础搜索在大数据上可能超时。</td>
+</tr>
+<tr>
+<td>06 YY and One</td>
+<td>递归、数学转换</td>
+<td>从长到短尝试用 q 个或 q+1 个连续的 1，分别补足或减去差额，比较用了多少个 1。</td>
+</tr>
+<tr>
+<td>07 Joyvan 的难题</td>
+<td>前缀和、平面最近点对</td>
+<td>把下标 i 变成点 (i, prefix[i])，目标正是两点距离的平方。</td>
+</tr>
+<tr>
+<td>08 小绵羊</td>
+<td>树形背包</td>
+<td>商品连到依赖它的子商品。先递归算完子树，再枚举给每棵子树分配的件数。</td>
+</tr>
+<tr>
+<td>09 bracket-sequence</td>
+<td>记忆化搜索、构造答案</td>
+<td>记录位置和未匹配数。构造最小串时优先选左括号，前提是剩下的部分有解。</td>
+</tr>
+<tr>
+<td>10 大尾巴狼</td>
+<td>0-1 背包、HashMap</td>
+<td>每件商品的差值是原价减 K 倍折扣价，求差值和为 0 的非空方案中最大的原价和。</td>
+</tr>
+<tr>
+<td>11 YY and Shop I</td>
+<td>多重背包、前后缀</td>
+<td>排除商品 y 后，把预算分给它左右两侧，枚举分给左边多少钱。</td>
+</tr>
+<tr>
+<td>12 洪尼玛与魔法卡</td>
+<td>排序、贪心、堆</td>
+<td>每张卡小数放左侧，按左侧排序。固定两堆的最小 x 后，分别尝试优先提高一堆的最小 y。</td>
+</tr>
+<tr>
+<td>13 o、x、星号替换</td>
+<td>括号匹配、反悔贪心</td>
+<td>星号先填 x。当前前缀中 x 过多时，从已出现的星号中选改成 o 差价最小的一个。</td>
+</tr>
+<tr>
+<td>14 山峰</td>
+<td>最长摆动子序列</td>
+<td>上升接下降，下降接上升，相等跳过。</td>
+</tr>
+<tr>
+<td>15 洪尼玛与巧克力工厂</td>
+<td>线性 DP</td>
+<td>今天的最低单价取当天生产价与昨天最低单价加仓储费中的较小值。</td>
+</tr>
+<tr>
+<td>16 攻防战</td>
+<td>相邻交换法</td>
+<td>比较先处理谁会让另一个人等待期间造成的损失更少。原题截图缺少攻击时间，按样例推测总时长为 2a。</td>
+</tr>
+<tr>
+<td>17 木棍拼正方形</td>
+<td>分组回溯、对称剪枝</td>
+<td>总长能否四等分？先放长棍，等长的空边只试一次。</td>
+</tr>
+<tr>
+<td>18 论文分配</td>
+<td>最小化最大值</td>
+<td>每篇分给一人，记录当前最大负担。若已达到历史最优值，后续无法改善。</td>
+</tr>
+<tr>
+<td>19 钢板切割</td>
+<td>轮廓搜索、回溯</td>
+<td>记录每列已填的高度，找最左最低点，从大到小试正方形边长。</td>
+</tr>
+<tr>
+<td>20 重新排列数字</td>
+<td>数位搜索、上界限制</td>
+<td>数位相同时，前缀与上界相等才受限制。优先试大数字，首位不能为 0。</td>
+</tr>
+<tr>
+<td>21 二十四点</td>
+<td>枚举、DFS、精度</td>
+<td>每次选两个数合成一个，减法和除法试两种顺序。只剩一个数时判断是否接近 24。</td>
+</tr>
+</tbody></table>
+<h2 id="一、DFS-返回以后，程序走到哪里？"><a href="#一、DFS-返回以后，程序走到哪里？" class="headerlink" title="一、DFS 返回以后，程序走到哪里？"></a>一、DFS 返回以后，程序走到哪里？</h2><p>以木棍拼正方形为例。当前要放的是 sticks[i]，四条边的长度保存在共享数组 sides 中。木棍按升序排好，从最后一根开始放。先检查总长为正且能被 4 整除，令 target 等于总长除以 4。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">boolean</span> <span class="title function_">dfs</span><span class="params">(<span class="type">int</span> i)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (i &lt; <span class="number">0</span>) <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> <span class="number">0</span>; j &lt; <span class="number">4</span>; j++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (sides[j] + sticks[i] &gt; target) <span class="keyword">continue</span>;</span><br><span class="line">        sides[j] += sticks[i];</span><br><span class="line">        <span class="keyword">if</span> (dfs(i - <span class="number">1</span>)) <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">        sides[j] -= sticks[i];</span><br><span class="line">        <span class="keyword">if</span> (sides[j] == <span class="number">0</span>) <span class="keyword">break</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>假设四条边是 [2, 3, 0, 0]，当前木棍长 2。放到第一条边后变成 [4, 3, 0, 0]。如果下一层返回 false，就从调用处往下执行减法，恢复成 [2, 3, 0, 0]。接下来 j 加一，试出 [2, 5, 0, 0]。</p>
+<p><strong>判断是否存在、统计数量、求最优值，递归返回时的处理不同。</strong></p>
+<ul>
+<li>拼正方形只需要一种解，找到就返回 true。</li>
+<li>幸运数字要把各个分支的数量相加。新标记的数字用完要撤销，原来就有的标记要保留。</li>
+<li>论文分配要比较不同方案。每次更新当前最大负担，所有论文分完后，再用 Math.min 更新全局最优值。</li>
+</ul>
+<p>一个常见区别是，回溯时要恢复共享的选择状态，记忆化数组里的计算结果则应该留着。二十四点每层都构造新数组，所以不用恢复上一层的数字。</p>
+<h2 id="二、从记忆化搜索到动态规划"><a href="#二、从记忆化搜索到动态规划" class="headerlink" title="二、从记忆化搜索到动态规划"></a>二、从记忆化搜索到动态规划</h2><p>做括号题时，前缀 <code>(()</code> 和 <code>()(</code> 都处理了 3 个字符，且各剩 1 个左括号。只要剩下的原字符串相同，它们能接出的合法后缀也相同。这就是 memo[3][1] 可以复用的原因。</p>
+<p>定义 dfs(i, b) 为已经处理 i 个字符、还差 b 个右括号时的后续方案数。以下片段只演示计数，memo 的每行预先填成 −1。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">dfs</span><span class="params">(<span class="type">int</span> i, <span class="type">int</span> b)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (b &lt; <span class="number">0</span> || b &gt; s.length() - i) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">if</span> (i == s.length()) <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">if</span> (memo[i][b] != -<span class="number">1</span>) <span class="keyword">return</span> memo[i][b];</span><br><span class="line"></span><br><span class="line">    <span class="type">char</span> <span class="variable">c</span> <span class="operator">=</span> s.charAt(i);</span><br><span class="line">    <span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">if</span> (c != <span class="string">&#x27;)&#x27;</span>) count += dfs(i + <span class="number">1</span>, b + <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">if</span> (c != <span class="string">&#x27;(&#x27;</span>) count += dfs(i + <span class="number">1</span>, b - <span class="number">1</span>);</span><br><span class="line">    memo[i][b] = count % <span class="number">998244353</span>;</span><br><span class="line">    <span class="keyword">return</span> memo[i][b];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>如果还要输出字典序最大、最小的合法串，就要额外区分“无解”和“有解但方案数取模为 0”。可用 −2 表示未计算、−1 表示无解，合并时跳过无解分支。长度为 5000 时，用循环从后往前填表能避免 Java 递归栈过深。</p>
+<h3 id="山峰题为什么要用-down-j-1？"><a href="#山峰题为什么要用-down-j-1？" class="headerlink" title="山峰题为什么要用 down[j] + 1？"></a>山峰题为什么要用 down[j] + 1？</h3><p>看 1、7、4、9。处理 9 时，前面的 4 可以接到 9，最后一步是上升。因此要找以 4 结尾、最后一步下降的最长序列，也就是 1、7、4。它的长度是 3，加上 9 后变成 4。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="variable">ans</span> <span class="operator">=</span> <span class="number">1</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">    up[i] = down[i] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> <span class="number">0</span>; j &lt; i; j++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (a[i] &gt; a[j]) &#123;</span><br><span class="line">            up[i] = Math.max(up[i], down[j] + <span class="number">1</span>);</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (a[i] &lt; a[j]) &#123;</span><br><span class="line">            down[i] = Math.max(down[i], up[j] + <span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    ans = Math.max(ans, Math.max(up[i], down[i]));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>巧克力工厂也可以用同样的方法想。今天要交一块，昨天能以最低价准备好的那一块再多存一天，正好代表所有提前生产方案里最便宜的选择。第一天初始化后，每天只需更新两行。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">best = Math.min(c, best + s);</span><br><span class="line">total += best * a;</span><br></pre></td></tr></table></figure>
+
+<h2 id="三、背包题先看物品可以用几次"><a href="#三、背包题先看物品可以用几次" class="headerlink" title="三、背包题先看物品可以用几次"></a>三、背包题先看物品可以用几次</h2><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>容量循环</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-1 背包</td>
+<td>从大到小</td>
+<td>只读取加入当前商品前的状态</td>
+</tr>
+<tr>
+<td>完全背包</td>
+<td>从小到大</td>
+<td>允许再次使用刚更新的结果</td>
+</tr>
+<tr>
+<td>多重背包</td>
+<td>倒序枚举容量，再枚举购买件数</td>
+<td>每种商品最多买 k 件，可用二进制拆分加速</td>
+</tr>
+<tr>
+<td>树形背包</td>
+<td>DFS 后合并各子树</td>
+<td>选子商品时，父商品必须已经选中</td>
+</tr>
+</tbody></table>
+<h3 id="0-1-背包"><a href="#0-1-背包" class="headerlink" title="0-1 背包"></a>0-1 背包</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> budget; j &gt;= cost[i]; j--) &#123;</span><br><span class="line">        dp[j] = Math.max(dp[j], dp[j - cost[i]] + value[i]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>例子：一件商品价格 2、价值 5、限购 1 件。若正序更新，dp[2] 刚写成 5，dp[4] 就会用它算出 10，等于买了两件。</p>
+<h3 id="大尾巴狼：差值可能为负，用-HashMap"><a href="#大尾巴狼：差值可能为负，用-HashMap" class="headerlink" title="大尾巴狼：差值可能为负，用 HashMap"></a>大尾巴狼：差值可能为负，用 HashMap</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Long, Long&gt; dp = <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;();</span><br><span class="line">dp.put(<span class="number">0L</span>, <span class="number">0L</span>);</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">    <span class="type">long</span> <span class="variable">diff</span> <span class="operator">=</span> price[i] - (<span class="type">long</span>) k * discount[i];</span><br><span class="line">    Map&lt;Long, Long&gt; next = <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;(dp);</span><br><span class="line">    <span class="keyword">for</span> (Map.Entry&lt;Long, Long&gt; entry : dp.entrySet()) &#123;</span><br><span class="line">        <span class="type">long</span> <span class="variable">key</span> <span class="operator">=</span> entry.getKey() + diff;</span><br><span class="line">        <span class="type">long</span> <span class="variable">value</span> <span class="operator">=</span> entry.getValue() + price[i];</span><br><span class="line">        next.put(key, Math.max(next.getOrDefault(key, -<span class="number">1L</span>), value));</span><br><span class="line">    &#125;</span><br><span class="line">    dp = next;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>例如差值 6 对应原价 10，再选差值 −6、原价 8 的商品，得到的键是 0，值是 18。相同差值的方案以后能选的商品都一样，保留原价较大的即可。题目要求非空且原价为正，最后若键 0 对应的值仍为 0，就输出 −1。</p>
+<h3 id="多重背包与树形背包"><a href="#多重背包与树形背包" class="headerlink" title="多重背包与树形背包"></a>多重背包与树形背包</h3><p>YY and Shop I 排除编号 y 后，左侧用 pre[y]，右侧用 suf[y+1]。预算为 x 时，枚举左边的预算 b。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">b</span> <span class="operator">=</span> <span class="number">0</span>; b &lt;= x; b++) &#123;</span><br><span class="line">    best = Math.max(best, pre[y][b] + suf[y + <span class="number">1</span>][x - b]);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>小绵羊题中，先执行 dfs(v)，再把子树 v 的结果合并进父节点 u。下面的 i、j 都是件数，且两边状态都要可达。合并前用 dp[u].clone() 保留不选择这棵子树的方案。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">next[i + j] = Math.max(next[i + j], dp[u][i] + dp[v][j]);</span><br></pre></td></tr></table></figure>
+
+<h2 id="四、贪心和排序怎么推导"><a href="#四、贪心和排序怎么推导" class="headerlink" title="四、贪心和排序怎么推导"></a>四、贪心和排序怎么推导</h2><p>攻防战可以只看相邻的两个任务。先做 x，y 多等了 x 的处理时间。先做 y，x 就要多等 y 的处理时间。两种顺序中，其他人的等待时间相同，因此直接比较这两笔损失。假设每行依次保存每分钟损失和处理时长。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Arrays.sort(jobs, (x, y) -&gt; &#123;</span><br><span class="line">    <span class="type">long</span> <span class="variable">xFirst</span> <span class="operator">=</span> (<span class="type">long</span>) x[<span class="number">1</span>] * y[<span class="number">0</span>];</span><br><span class="line">    <span class="type">long</span> <span class="variable">yFirst</span> <span class="operator">=</span> (<span class="type">long</span>) y[<span class="number">1</span>] * x[<span class="number">0</span>];</span><br><span class="line">    <span class="keyword">return</span> Long.compare(xFirst, yFirst);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<p><strong>比较器的参数是什么，取决于正在排序的数组。</strong> 对 int[][] 排序，x、y 是两行。对 Integer[] order 排序，x、y 是两个下标。魔法卡需要保留两种顺序，可以这样写。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Arrays.sort(cards, (x, y) -&gt; Integer.compare(x[<span class="number">0</span>], y[<span class="number">0</span>]));</span><br><span class="line">Integer[] order = <span class="keyword">new</span> <span class="title class_">Integer</span>[cards.length];</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; order.length; i++) order[i] = i;</span><br><span class="line">Arrays.sort(order, (x, y) -&gt; Integer.compare(cards[y][<span class="number">1</span>], cards[x][<span class="number">1</span>]));</span><br></pre></td></tr></table></figure>
+
+<h3 id="反悔贪心"><a href="#反悔贪心" class="headerlink" title="反悔贪心"></a>反悔贪心</h3><p>在 o、x、星号替换题里，星号暂时填成 x，付出 b，并把改成 o 的差价 a−b 放入小根堆。某个前缀第一次出现 x 比 o 多时，未来的字符救不了这个前缀，必须从已经出现的星号中改一个。取出最小差价即可。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (balance &lt; <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (extra.isEmpty()) <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">    cost += extra.poll();</span><br><span class="line">    balance += <span class="number">2</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>改一次为什么加 2？原来的 x 贡献 −1，改成 o 后贡献 +1，两者相差 2。遍历结束仍要检查 balance 是否为 0。</p>
+<h2 id="五、Java-易错点速查"><a href="#五、Java-易错点速查" class="headerlink" title="五、Java 易错点速查"></a>五、Java 易错点速查</h2><table>
+<thead>
+<tr>
+<th>用法</th>
+<th>要记住的细节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>队列</td>
+<td>queue.offer(queue.poll()) 把队首移到队尾，调用前确保队列非空。</td>
+</tr>
+<tr>
+<td>优先队列</td>
+<td>默认小根堆。保留最大的 k 个数时，每加入一个数，若大小超过 k 就 poll 一次。</td>
+</tr>
+<tr>
+<td>HashMap</td>
+<td>getOrDefault 只查询。put 会覆盖旧值，更新最优值前先比较。</td>
+</tr>
+<tr>
+<td>试除法</td>
+<td>从 2 试到 d × d ≤ n，包括等号，否则可能漏掉 49。</td>
+</tr>
+<tr>
+<td>前缀和</td>
+<td>下标从 1 开始时，[l,r] 的和为 prefix[r] − prefix[l−1]。</td>
+</tr>
+<tr>
+<td>大数</td>
+<td>先转 long 再乘，如 (long) a * b，防止 int 先溢出。</td>
+</tr>
+<tr>
+<td>浮点数</td>
+<td>二十四点用 Math.abs(result - 24) 小于 1e-6 判断，并跳过除数接近 0 的分支。</td>
+</tr>
+<tr>
+<td>数位搜索</td>
+<td>下一层是否受限取决于 tight &amp;&amp; d &#x3D;&#x3D; limit。前缀已经更小，后续就可以自由选。</td>
+</tr>
+</tbody></table>
+<h2 id="六、考前复习顺序"><a href="#六、考前复习顺序" class="headerlink" title="六、考前复习顺序"></a>六、考前复习顺序</h2><p><strong>第一轮，独立写出 8 道题。</strong> 素数区间、击鼓传花、巧克力工厂、山峰、木棍拼正方形、论文分配、幸运数字、二十四点。先手推一个样例，重点解释递归返回后接着执行哪一行。</p>
+<p><strong>第二轮，集中练 7 道状态设计题。</strong> 定长子串排序、数字重排、括号序列、大尾巴狼、YY and Shop I、o 和 x 的替换、攻防战。写代码前先说明数组下标、返回值和循环方向。</p>
+<p><strong>第三轮，复盘 6 道提高题。</strong> 小绵羊、钢板切割、魔法卡、Joyvan 的难题、YY and One、YY and Pair。先写小数据做法，再找重复计算或可剪掉的分支。</p>
+<p>时间分配可以先按 DFS 与回溯 30%、动态规划与记忆化 25%、背包 20%、贪心 15%、Java 与数学基础 10% 安排。估算复杂度时，n 在 15 左右可以考虑带剪枝的搜索，1000 左右可以试平方级 DP，到了十万就优先考虑排序或线性扫描。还要把每个状态的工作量和内存算进去。</p>
+<p>最后合上笔记，试着回答五个问题：递归回来要撤销哪一步？两个前缀什么时候可以共用一条记忆化记录？0-1 背包为什么倒序？比较器拿到的是下标还是整行？两个方案的差值相同时，为什么可以只保留价值较大的那一个？</p>
+</article>
+        
+          <a href="/./log/Java-5.html" class="more-title">阅读更多</a> 
+        
+      </div>
+    </div>
   
     <div class="log-item">
       <h2 class="log-title">
@@ -525,7 +772,7 @@
   </select></label>
   
 <div class="activity-year-panel" data-year="2026" >
-  <p class="activity-summary"><strong>22</strong> 条更新 <span>2026 年</span></p>
+  <p class="activity-summary"><strong>23</strong> 条更新 <span>2026 年</span></p>
   <div class="activity-months" aria-hidden="true"><span>1 月</span><span>12 月</span></div>
   <div class="activity-grid" style="--activity-weeks:53" aria-label="2026 年更新热力图">
     
@@ -1273,7 +1520,8 @@
     
       <span class="activity-day" title="2026-12-26 · 0 条更新" aria-hidden="true"></span>
     
-      <span class="activity-day" title="2026-12-27 · 0 条更新" aria-hidden="true"></span>
+      <button type="button" class="activity-day level-1" title="2026-12-27 · 1 条更新：网站改版 · 网站页面、样式或工具更新" aria-label="2026-12-27 · 1 条更新：网站改版 · 网站页面、样式或工具更新" data-activity-detail="2026-12-27 · 1 条更新：网站改版 · 网站页面、样式或工具更新"></button>
+      
     
       <span class="activity-day" title="2026-12-28 · 0 条更新" aria-hidden="true"></span>
     
@@ -1291,9 +1539,11 @@
     
   </div>
   <div class="activity-legend"><span>少</span><i></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>多</span></div>
-  <div class="activity-stats"><span>活跃 <b>12</b> 天</span><span>最近 2026-10-02</span></div>
+  <div class="activity-stats"><span>活跃 <b>13</b> 天</span><span>最近 2026-12-27</span></div>
   <p class="activity-detail" aria-live="polite">点击亮色方块查看当天更新</p>
   <details class="activity-history"><summary>查看本年日志</summary><ul>
+    
+      <li><time>2026-12-27</time> <b>网站改版</b><p>网站页面、样式或工具更新</p></li>
     
       <li><time>2026-10-02</time> <b>网站改版</b><p>新增独立更新日志与年份切换</p></li>
     
