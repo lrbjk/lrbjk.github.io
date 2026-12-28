@@ -349,6 +349,7 @@
       <h1 class="log-main-title"><a href="/./log/Java-5.html">算法设计与分析复习笔记｜21 道题的解法与 Java 模板</a></h1>
       <div class="log-wrapper more" style="max-height: 1000px;">
         <article class="article-content"><p>这次把做过的 21 道题放在一起复习。最容易混淆的是三件事：递归回来要恢复什么，DP 数组里存的是什么，以及贪心的每一步为什么能选对。复习时可以先遮住表格右边一列，试着说出每道题的第一步。</p>
+<p><a href="#dp-lab">新增：动态规划专题 · 12 个 Java 例题与逐步数组记录</a> · <a href="/log/dp-lab-java.zip">下载动态规划实验包</a></p>
 <h2 id="考场上怎么选算法"><a href="#考场上怎么选算法" class="headerlink" title="考场上怎么选算法"></a>考场上怎么选算法</h2><p>先把问题改写成一句可以验证的话。比如“最少”到底是最少操作次数、最少花费，还是让最忙的人尽量轻松？这三种问法的写法不同。</p>
 <table>
 <thead>
@@ -1130,6 +1131,516 @@
 
 </details>
 
+<p><a id="dp-lab"></a></p>
+<h2 id="动态规划专题：跟着-Java-看每一格怎么变"><a href="#动态规划专题：跟着-Java-看每一格怎么变" class="headerlink" title="动态规划专题：跟着 Java 看每一格怎么变"></a>动态规划专题：跟着 Java 看每一格怎么变</h2><p>同样是把 5 接在 2 后面，最长递增子序列加的是 <strong>1 个元素</strong>，不是把 5 加进答案。买一件商品时，背包加的却是 <strong>商品价值</strong>。落笔前先补完这句话：“这格的下标代表什么，里面的数字又是什么单位？”</p>
+<p><a href="/log/dp-lab-java.zip">下载 12 题 Java 实验包（含输入、输出、逐步记录）</a> · <a href="#practice21">回到原来的 21 道例题</a></p>
+<h3 id="第一次做-DP，先在草稿纸上写五行"><a href="#第一次做-DP，先在草稿纸上写五行" class="headerlink" title="第一次做 DP，先在草稿纸上写五行"></a>第一次做 DP，先在草稿纸上写五行</h3><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>问自己</th>
+<th>用最长递增子序列回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 定义状态</td>
+<td>固定了什么？我要求什么？</td>
+<td>固定结尾 i，求长度 dp[i]</td>
+</tr>
+<tr>
+<td>2. 初始化</td>
+<td>不靠其他状态，哪几格能直接确定？</td>
+<td>自己就是长度 1 的子序列</td>
+</tr>
+<tr>
+<td>3. 写转移</td>
+<td>最后一步从哪里来？有多个候选怎么办？</td>
+<td>遍历 j 小于 i 且 a[j] 小于 a[i] 的位置，用 dp[j]+1 尝试更新最大值</td>
+</tr>
+<tr>
+<td>4. 排顺序</td>
+<td>我要读的格子已经算完了吗？</td>
+<td>先算左边的 j，再算右边的 i</td>
+</tr>
+<tr>
+<td>5. 取答案</td>
+<td>答案一定在最后一格吗？</td>
+<td>不一定，取所有结尾中的最大值</td>
+</tr>
+</tbody></table>
+<p><strong>哪些历史可以合并？</strong> 假设两条路径走到了同一状态。如果它们今后允许做的选择完全相同，且后续贡献只依赖当前状态，就可以把它们合在一起。求最大值保留较大者，求最小值保留较小者，判断能否到达用逻辑或，统计互不重复的走法用加法。若后续还要看上一步方向，就像山峰题那样多记一维。</p>
+<p><strong>先区分两种 0。</strong> “不超过 5 元”可以买空集，价值 0 合法。“恰好花 5 元”可能根本买不到。比如只有一件 3 元商品，恰好花 5 元的状态应该标记为不可达，不能用 0 假装已经花完。典型的非负价值背包初始化如下。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">long</span>[] dp = <span class="keyword">new</span> <span class="title class_">long</span>[budget + <span class="number">1</span>];</span><br><span class="line">Arrays.fill(dp, -<span class="number">1</span>);</span><br><span class="line">dp[<span class="number">0</span>] = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">b</span> <span class="operator">=</span> budget; b &gt;= cost; b--) &#123;</span><br><span class="line">    <span class="keyword">if</span> (dp[b - cost] == -<span class="number">1</span>) <span class="keyword">continue</span>;</span><br><span class="line">    dp[b] = Math.max(dp[b], dp[b - cost] + value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="按问题选例题"><a href="#按问题选例题" class="headerlink" title="按问题选例题"></a>按问题选例题</h3><ul>
+<li><a href="#dp-ex-01">DP 01　爬楼梯｜为什么是加法，不是取最大值？</a></li>
+<li><a href="#dp-ex-02">DP 02　巧克力工厂｜线性 DP 怎么压成一个变量？</a></li>
+<li><a href="#dp-ex-03">DP 03　最长递增子序列｜两个循环里的 i 和 j 各管什么？</a></li>
+<li><a href="#dp-ex-04">DP 04　山峰｜为什么上升要读取 down[j]？</a></li>
+<li><a href="#dp-ex-05">DP 05　括号记忆化搜索｜递归返回时，结果存在哪一格？</a></li>
+<li><a href="#dp-ex-06">DP 06　0-1 背包｜倒序到底保护了哪个旧值？</a></li>
+<li><a href="#dp-ex-07">DP 07　完全背包｜只改循环方向，为什么能重复买？</a></li>
+<li><a href="#dp-ex-08">DP 08　多重背包｜为什么枚举件数还要保留旧表？</a></li>
+<li><a href="#dp-ex-09">DP 09　树形背包｜DFS 回来时，父节点读哪张表？</a></li>
+<li><a href="#dp-ex-10">DP 10　最长公共子序列｜二维表为什么看左、上、左上？</a></li>
+<li><a href="#dp-ex-11">DP 11　合并石子｜区间 DP 为什么从短区间开始？</a></li>
+<li><a href="#dp-ex-12">DP 12　木棍拼正方形｜状态压缩如何记住用过哪些木棍？</a></li>
+</ul>
+<p><strong>怎么对照运行？</strong> 在对应编号的文件夹里执行下面的命令，再粘贴输入。普通模式只输出答案。第二种运行方式会额外把数组打印到标准错误流，不改变标准输出。下文的复杂度都不含打印开销。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">javac -encoding UTF-8 Main.java</span><br><span class="line">java Main</span><br><span class="line">java Main trace</span><br></pre></td></tr></table></figure>
+
+<p><strong>怎么看记录？</strong> 每行是这一轮比较或写入后的快照。两行相同说明候选没有更优。二维数组最外层按行，内层按列。还没轮到填写的位置可能是 Java 默认的 0，不能提前把它当成算好的答案。建议先遮住下一行，自己算出要写的格子，再往下对。</p>
+<p><a id="dp-ex-01"></a></p>
+<h3 id="DP-01-爬楼梯｜为什么是加法，不是取最大值？"><a href="#DP-01-爬楼梯｜为什么是加法，不是取最大值？" class="headerlink" title="DP 01　爬楼梯｜为什么是加法，不是取最大值？"></a>DP 01　爬楼梯｜为什么是加法，不是取最大值？</h3><p>每次走 1 阶或 2 阶，走到第 n 阶有多少种走法？这里取 0 到 45 阶。先不要写循环，只看最后一步。如果最后走 1 阶，之前一定站在 i−1；如果最后走 2 阶，之前一定站在 i−2。这两组不会重复。</p>
+<p><strong>定义</strong>：dp[i] 是恰好到达第 i 阶的走法数。dp[0]&#x3D;1 代表还没走时有一种空走法。它让从地面直接跨两阶也能被算进去。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">5</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>8</code></p>
+<p><strong>跟着代码手算</strong></p>
+<table>
+<thead>
+<tr>
+<th>要写的格子</th>
+<th align="right">走 1 阶过来</th>
+<th align="right">走 2 阶过来</th>
+<th align="right">新值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>dp[1]</td>
+<td align="right">1</td>
+<td align="right">不可用</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>dp[2]</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>dp[3]</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>dp[4]</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>dp[5]</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">8</td>
+</tr>
+</tbody></table>
+<p>比如到第 3 阶，最后走 1 阶的有 1+1+1、2+1，最后走 2 阶的只有 1+2。共 3 种。如果用 max，只会留下数量多的一组。</p>
+<details>
+<summary>DP 01 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> <span class="variable">n</span> <span class="operator">=</span> in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] dp = <span class="keyword">new</span> <span class="title class_">long</span>[n+<span class="number">1</span>];</span><br><span class="line">        dp[<span class="number">0</span>] = <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;start &quot;</span> + Arrays.toString(dp));</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>; i&lt;=n; i++) &#123;</span><br><span class="line">            dp[i] = dp[i-<span class="number">1</span>];</span><br><span class="line">            <span class="keyword">if</span> (i&gt;=<span class="number">2</span>) dp[i] += dp[i-<span class="number">2</span>];</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; &quot;</span>+Arrays.toString(dp));</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[n]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">start [1, 0, 0, 0, 0, 0]</span><br><span class="line">i=1 [1, 1, 0, 0, 0, 0]</span><br><span class="line">i=2 [1, 1, 2, 0, 0, 0]</span><br><span class="line">i=3 [1, 1, 2, 3, 0, 0]</span><br><span class="line">i=4 [1, 1, 2, 3, 5, 0]</span><br><span class="line">i=5 [1, 1, 2, 3, 5, 8]</span><br></pre></td></tr></table></figure>
+
+<p>O(n) 时间、O(n) 空间。只求最后一格时，保留前两格就够了。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-02"></a></p>
+<h3 id="DP-02-巧克力工厂｜线性-DP-怎么压成一个变量？"><a href="#DP-02-巧克力工厂｜线性-DP-怎么压成一个变量？" class="headerlink" title="DP 02　巧克力工厂｜线性 DP 怎么压成一个变量？"></a>DP 02　巧克力工厂｜线性 DP 怎么压成一个变量？</h3><p>第一行是天数和每天每块的仓储费，之后每行是当日生产单价与交货数量。每天都能无限生产。<strong>dp[i] 不是前 i 天的总花费，而是第 i 天交付一块巧克力的最低成本。</strong> 只有把这个单位写清楚，才知道什么时候乘数量。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">3 1</span><br><span class="line">1 1</span><br><span class="line">3 2</span><br><span class="line">2 3</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>11</code></p>
+<p><strong>跟着代码手算</strong></p>
+<ol>
+<li>第一天没有库存，单价只能是 1。交 1 块，总花费 1。</li>
+<li>第二天直接生产花 3，提前生产再存一天花 1+1&#x3D;2。取 2，交两块，累计 1+2×2&#x3D;5。</li>
+<li>第三天把昨天的最低单价延长一天要 2+1&#x3D;3，当天生产只要 2。交三块，累计 5+2×3&#x3D;11。</li>
+</ol>
+<p>为什么不需要回头再检查第一天？第二天的最低单价已经比较过第一天和第二天。所有旧方案再存一天都加同一个 s，原来最便宜的仍然最便宜。</p>
+<details>
+<summary>DP 02 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt(), s=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] dp=<span class="keyword">new</span> <span class="title class_">long</span>[n+<span class="number">1</span>];</span><br><span class="line">        <span class="type">long</span> total=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>; i&lt;=n; i++) &#123;</span><br><span class="line">            <span class="type">long</span> c=in.nextLong(), a=in.nextLong();</span><br><span class="line">            dp[i]=(i==<span class="number">1</span>) ? c : Math.min(c,dp[i-<span class="number">1</span>]+s);</span><br><span class="line">            total+=dp[i]*a;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;day=&quot;</span>+i+<span class="string">&quot; &quot;</span>+Arrays.toString(dp)+<span class="string">&quot; total=&quot;</span>+total);</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(total);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">day=1 [0, 1, 0, 0] total=1</span><br><span class="line">day=2 [0, 1, 2, 0] total=5</span><br><span class="line">day=3 [0, 1, 2, 2] total=11</span><br></pre></td></tr></table></figure>
+
+<p>O(n) 时间。演示版用 O(n) 空间，去掉打印后可用 best 代替上一格，把空间压到 O(1)。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-03"></a></p>
+<h3 id="DP-03-最长递增子序列｜两个循环里的-i-和-j-各管什么？"><a href="#DP-03-最长递增子序列｜两个循环里的-i-和-j-各管什么？" class="headerlink" title="DP 03　最长递增子序列｜两个循环里的 i 和 j 各管什么？"></a>DP 03　最长递增子序列｜两个循环里的 i 和 j 各管什么？</h3><p>读入 n 和 n 个数，可以删除元素但不能改变顺序。dp[i] 是<strong>必须以 a[i] 结尾</strong>的最长严格递增长度。i 决定这次填写哪一格，j 枚举谁能站在它前面。每个数单独都能组成长度 1，所以数组先全部填 1。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">6</span><br><span class="line">3 1 2 5 4 6</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>4</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>看 i&#x3D;3，此时 a[i]&#x3D;5，前面三格是 [1,1,2]。</p>
+<table>
+<thead>
+<tr>
+<th>j</th>
+<th align="right">前一个数</th>
+<th>尝试接上 5</th>
+<th>dp[3] 的变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td align="right">3</td>
+<td>3 → 5</td>
+<td>max(1,1+1)&#x3D;2</td>
+</tr>
+<tr>
+<td>1</td>
+<td align="right">1</td>
+<td>1 → 5</td>
+<td>max(2,1+1)&#x3D;2</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">2</td>
+<td>1 → 2 → 5</td>
+<td>max(2,2+1)&#x3D;3</td>
+</tr>
+</tbody></table>
+<p>接下来 4 不能接在 5 后面，但能接在 2 后面，所以 dp[4] 也等于 3。最后 6 能接在 5 或 4 后面，得到 4。这里加的是一个元素，不是把数值 5 加进长度。</p>
+<details>
+<summary>DP 03 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n], dp=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=in.nextInt();</span><br><span class="line">        Arrays.fill(dp,<span class="number">1</span>);</span><br><span class="line">        <span class="type">int</span> ans=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;start &quot;</span>+Arrays.toString(dp));</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>;j&lt;i;j++) &#123;</span><br><span class="line">                <span class="keyword">if</span> (a[j]&lt;a[i]) dp[i]=Math.max(dp[i],dp[j]+<span class="number">1</span>);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; j=&quot;</span>+j+<span class="string">&quot; &quot;</span>+Arrays.toString(dp));</span><br><span class="line">            &#125;</span><br><span class="line">            ans=Math.max(ans,dp[i]);</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(ans);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">start [1, 1, 1, 1, 1, 1]</span><br><span class="line">i=1 j=0 [1, 1, 1, 1, 1, 1]</span><br><span class="line">i=2 j=0 [1, 1, 1, 1, 1, 1]</span><br><span class="line">i=2 j=1 [1, 1, 2, 1, 1, 1]</span><br><span class="line">i=3 j=0 [1, 1, 2, 2, 1, 1]</span><br><span class="line">i=3 j=1 [1, 1, 2, 2, 1, 1]</span><br><span class="line">i=3 j=2 [1, 1, 2, 3, 1, 1]</span><br><span class="line">i=4 j=0 [1, 1, 2, 3, 2, 1]</span><br><span class="line">i=4 j=1 [1, 1, 2, 3, 2, 1]</span><br><span class="line">i=4 j=2 [1, 1, 2, 3, 3, 1]</span><br><span class="line">i=4 j=3 [1, 1, 2, 3, 3, 1]</span><br><span class="line">i=5 j=0 [1, 1, 2, 3, 3, 2]</span><br><span class="line">i=5 j=1 [1, 1, 2, 3, 3, 2]</span><br><span class="line">i=5 j=2 [1, 1, 2, 3, 3, 3]</span><br><span class="line">i=5 j=3 [1, 1, 2, 3, 3, 4]</span><br><span class="line">i=5 j=4 [1, 1, 2, 3, 3, 4]</span><br></pre></td></tr></table></figure>
+
+<p>O(n²) 时间、O(n) 空间。反例 1、2、3、0 的最后一格是 1，但答案是 3。最长子序列不一定以末尾元素结束。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-04"></a></p>
+<h3 id="DP-04-山峰｜为什么上升要读取-down-j-？"><a href="#DP-04-山峰｜为什么上升要读取-down-j-？" class="headerlink" title="DP 04　山峰｜为什么上升要读取 down[j]？"></a>DP 04　山峰｜为什么上升要读取 down[j]？</h3><p>仍然允许删元素，但这次要一升一降交替。只记最长长度会丢掉最后一步的方向。up[i] 表示以 i 结尾且最后上升的最长长度，down[i] 同理。单个元素还没有方向，两个数组都初始化为 1。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">5</span><br><span class="line">1 7 4 9 9</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>4</code></p>
+<p><strong>跟着代码手算</strong></p>
+<ul>
+<li>7 接到 1 后面是上升，up[1]&#x3D;down[0]+1&#x3D;2。</li>
+<li>4 接到 1 后面得到 up[2]&#x3D;2，接到 7 后面得到 down[2]&#x3D;3。这两个状态都要留下。</li>
+<li>9 接到 4 后面，最后一步是上升，之前必须下降。所以读 down[2]&#x3D;3，得到 up[3]&#x3D;4，对应 1→7→4→9。</li>
+<li>最后的 9 可以跳过前一个 9，接在 4 后面，长度仍为 4。相等不能产生新的方向。</li>
+</ul>
+<details>
+<summary>DP 04 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n], up=<span class="keyword">new</span> <span class="title class_">int</span>[n], down=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=in.nextInt();</span><br><span class="line">        Arrays.fill(up,<span class="number">1</span>);</span><br><span class="line">        Arrays.fill(down,<span class="number">1</span>);</span><br><span class="line">        <span class="type">int</span> ans=<span class="number">1</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>;j&lt;i;j++) &#123;</span><br><span class="line">                <span class="keyword">if</span> (a[i]&gt;a[j]) up[i]=Math.max(up[i],down[j]+<span class="number">1</span>);</span><br><span class="line">                <span class="keyword">if</span> (a[i]&lt;a[j]) down[i]=Math.max(down[i],up[j]+<span class="number">1</span>);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(i+<span class="string">&quot; &lt;- &quot;</span>+j+<span class="string">&quot; up=&quot;</span>+Arrays.toString(up)+<span class="string">&quot; down=&quot;</span>+Arrays.toString(down));</span><br><span class="line">            &#125;</span><br><span class="line">            ans=Math.max(ans,Math.max(up[i],down[i]));</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(ans);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">1 &lt;- 0 up=[1, 2, 1, 1, 1] down=[1, 1, 1, 1, 1]</span><br><span class="line">2 &lt;- 0 up=[1, 2, 2, 1, 1] down=[1, 1, 1, 1, 1]</span><br><span class="line">2 &lt;- 1 up=[1, 2, 2, 1, 1] down=[1, 1, 3, 1, 1]</span><br><span class="line">3 &lt;- 0 up=[1, 2, 2, 2, 1] down=[1, 1, 3, 1, 1]</span><br><span class="line">3 &lt;- 1 up=[1, 2, 2, 2, 1] down=[1, 1, 3, 1, 1]</span><br><span class="line">3 &lt;- 2 up=[1, 2, 2, 4, 1] down=[1, 1, 3, 1, 1]</span><br><span class="line">4 &lt;- 0 up=[1, 2, 2, 4, 2] down=[1, 1, 3, 1, 1]</span><br><span class="line">4 &lt;- 1 up=[1, 2, 2, 4, 2] down=[1, 1, 3, 1, 1]</span><br><span class="line">4 &lt;- 2 up=[1, 2, 2, 4, 4] down=[1, 1, 3, 1, 1]</span><br><span class="line">4 &lt;- 3 up=[1, 2, 2, 4, 4] down=[1, 1, 3, 1, 1]</span><br></pre></td></tr></table></figure>
+
+<p>O(n²) 时间、O(n) 空间。若改成 up[j]+1，就可能错误地把 1、2、3 的连续两次上升当成交替。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-05"></a></p>
+<h3 id="DP-05-括号记忆化搜索｜递归返回时，结果存在哪一格？"><a href="#DP-05-括号记忆化搜索｜递归返回时，结果存在哪一格？" class="headerlink" title="DP 05　括号记忆化搜索｜递归返回时，结果存在哪一格？"></a>DP 05　括号记忆化搜索｜递归返回时，结果存在哪一格？</h3><p>每个星号都要换成左括号或右括号。这里先用短串练计数，原题的大规模填表、取模和字典序构造见原文第 09 题。memo[i][b] 是已处理 i 位、尚有 b 个左括号未匹配时，剩余字符串能有多少种合法填法。−1 表示没算过，0 表示确实没有方案。本例只演示短串精确计数。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">****</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>2</code></p>
+<p><strong>跟着代码手算</strong></p>
+<ol>
+<li>先走左分支，前缀为 ((。再加左括号就只剩一格却欠三个右括号，直接返回 0。选右括号走到 (()，只剩一种完成方式，写 memo[3][1]&#x3D;1。</li>
+<li>回到 ((，两条路合计 0+1&#x3D;1，写 memo[2][2]&#x3D;1。</li>
+<li>换到前缀 ()，下一位选左括号变成 ()(。它和 (() 都到达 (3,1)，直接读取 1，日志里的 hit 不会写表。选右括号则余额为负。</li>
+<li>因而 memo[2][0]&#x3D;1，memo[1][1]&#x3D;1+1&#x3D;2。第一位不能选右括号，最终 memo[0][0]&#x3D;2。</li>
+</ol>
+<p>每行只开 min(i,n−i)+1 格，因为左括号数不可能多于前面读过的字符数，也不能超过后面能补的右括号数。</p>
+<details>
+<summary>DP 05 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> String s;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span>[][] memo;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">dfs</span><span class="params">(<span class="type">int</span> i,<span class="type">int</span> b)</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (b&lt;<span class="number">0</span> || b&gt;s.length()-i) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">if</span> (i==s.length()) <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (memo[i][b]!=-<span class="number">1</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;hit (&quot;</span>+i+<span class="string">&quot;,&quot;</span>+b+<span class="string">&quot;)=&quot;</span>+memo[i][b]);</span><br><span class="line">            <span class="keyword">return</span> memo[i][b];</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">char</span> c=s.charAt(i);</span><br><span class="line">        <span class="type">long</span> left=c==<span class="string">&#x27;)&#x27;</span> ? <span class="number">0</span> : dfs(i+<span class="number">1</span>,b+<span class="number">1</span>);</span><br><span class="line">        <span class="type">long</span> right=c==<span class="string">&#x27;(&#x27;</span> ? <span class="number">0</span> : dfs(i+<span class="number">1</span>,b-<span class="number">1</span>);</span><br><span class="line">        memo[i][b]=left+right;</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;write (&quot;</span>+i+<span class="string">&quot;,&quot;</span>+b+<span class="string">&quot;) &quot;</span>+Arrays.deepToString(memo));</span><br><span class="line">        <span class="keyword">return</span> memo[i][b];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        s=in.next();</span><br><span class="line">        memo=<span class="keyword">new</span> <span class="title class_">long</span>[s.length()][];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;s.length();i++) &#123;</span><br><span class="line">            memo[i]=<span class="keyword">new</span> <span class="title class_">long</span>[Math.min(i,s.length()-i)+<span class="number">1</span>];</span><br><span class="line">            Arrays.fill(memo[i],-<span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dfs(<span class="number">0</span>,<span class="number">0</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">write (3,1) [[-1], [-1, -1], [-1, -1, -1], [-1, 1]]</span><br><span class="line">write (2,2) [[-1], [-1, -1], [-1, -1, 1], [-1, 1]]</span><br><span class="line">hit (3,1)=1</span><br><span class="line">write (2,0) [[-1], [-1, -1], [1, -1, 1], [-1, 1]]</span><br><span class="line">write (1,1) [[-1], [-1, 2], [1, -1, 1], [-1, 1]]</span><br><span class="line">write (0,0) [[2], [-1, 2], [1, -1, 1], [-1, 1]]</span><br></pre></td></tr></table></figure>
+
+<p>最多 O(n²) 个状态，每个状态两条边。memo 是已经算出的答案，递归回来不能像回溯数组那样清空。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-06"></a></p>
+<h3 id="DP-06-0-1-背包｜倒序到底保护了哪个旧值？"><a href="#DP-06-0-1-背包｜倒序到底保护了哪个旧值？" class="headerlink" title="DP 06　0-1 背包｜倒序到底保护了哪个旧值？"></a>DP 06　0-1 背包｜倒序到底保护了哪个旧值？</h3><p>第一行是商品种数和预算 B。之后每行是正价格、价值。每种最多一件。dp[b] 表示使用目前处理过的商品，花费不超过 b 的最大价值。全 0 初始化合法，因为任何预算下都可以什么也不买。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">2 5</span><br><span class="line">2 4</span><br><span class="line">3 5</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>9</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>第一件价格 2、价值 4。从预算 5 倒着走到 2，四个位置各写一次 4，得到 [0,0,4,4,4,4]。在更新 dp[4] 时，dp[2] 仍是 0，所以不会把这一件买两次。</p>
+<p>第二件价格 3、价值 5。先更新 dp[5]&#x3D;max(4,dp[2]+5)&#x3D;9，再更新 dp[4]&#x3D;max(4,dp[1]+5)&#x3D;5，最后 dp[3]&#x3D;max(4,dp[0]+5)&#x3D;5。最终一件各买一个。</p>
+<details>
+<summary>DP 06 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt(), B=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] dp=<span class="keyword">new</span> <span class="title class_">long</span>[B+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) &#123;</span><br><span class="line">            <span class="type">int</span> c=in.nextInt(), v=in.nextInt();</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> b=B;b&gt;=c;b--) &#123;</span><br><span class="line">        </span><br><span class="line">                dp[b]=Math.max(dp[b],dp[b-c]+v);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;item=&quot;</span>+i+<span class="string">&quot; b=&quot;</span>+b+<span class="string">&quot; &quot;</span>+Arrays.toString(dp));</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[B]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">item=1 b=5 [0, 0, 0, 0, 0, 4]</span><br><span class="line">item=1 b=4 [0, 0, 0, 0, 4, 4]</span><br><span class="line">item=1 b=3 [0, 0, 0, 4, 4, 4]</span><br><span class="line">item=1 b=2 [0, 0, 4, 4, 4, 4]</span><br><span class="line">item=2 b=5 [0, 0, 4, 4, 4, 9]</span><br><span class="line">item=2 b=4 [0, 0, 4, 4, 5, 9]</span><br><span class="line">item=2 b=3 [0, 0, 4, 5, 5, 9]</span><br></pre></td></tr></table></figure>
+
+<p>O(nB) 时间、O(B) 空间。若把本题预算改成 6，仍只能得 9。下一题就用预算 6 观察允许重复后的区别。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-07"></a></p>
+<h3 id="DP-07-完全背包｜只改循环方向，为什么能重复买？"><a href="#DP-07-完全背包｜只改循环方向，为什么能重复买？" class="headerlink" title="DP 07　完全背包｜只改循环方向，为什么能重复买？"></a>DP 07　完全背包｜只改循环方向，为什么能重复买？</h3><p>第一行是商品种数和预算 B。之后每行是正价格、价值。每种不限数量。dp[b] 表示使用目前处理过的商品，花费不超过 b 的最大价值。全 0 初始化合法，因为任何预算下都可以什么也不买。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">2 6</span><br><span class="line">2 4</span><br><span class="line">3 5</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>12</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>同样两种商品，现在可以买任意件。第一种价格 2，预算 2 和 3 时得到 4，更新预算 4 时能直接读到刚写好的 dp[2]&#x3D;4，因此变成 8。预算 5 也能拿到 8。</p>
+<p>第二种价格 3，先把 dp[3] 提高到 5。预算 4 仍选两件第一种，价值 8。预算 5 比较 8 与 dp[2]+5&#x3D;9，得到 9。最后预算 6 可用已经更新的 dp[3]+5&#x3D;10，但三件第一种价值 12 更高，所以保留 12。</p>
+<details>
+<summary>DP 07 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt(), B=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] dp=<span class="keyword">new</span> <span class="title class_">long</span>[B+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) &#123;</span><br><span class="line">            <span class="type">int</span> c=in.nextInt(), v=in.nextInt();</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> b=c;b&lt;=B;b++) &#123;</span><br><span class="line">        </span><br><span class="line">                dp[b]=Math.max(dp[b],dp[b-c]+v);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;item=&quot;</span>+i+<span class="string">&quot; b=&quot;</span>+b+<span class="string">&quot; &quot;</span>+Arrays.toString(dp));</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[B]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">item=1 b=2 [0, 0, 4, 0, 0, 0, 0]</span><br><span class="line">item=1 b=3 [0, 0, 4, 4, 0, 0, 0]</span><br><span class="line">item=1 b=4 [0, 0, 4, 4, 8, 0, 0]</span><br><span class="line">item=1 b=5 [0, 0, 4, 4, 8, 8, 0]</span><br><span class="line">item=1 b=6 [0, 0, 4, 4, 8, 8, 12]</span><br><span class="line">item=2 b=3 [0, 0, 4, 5, 8, 8, 12]</span><br><span class="line">item=2 b=4 [0, 0, 4, 5, 8, 8, 12]</span><br><span class="line">item=2 b=5 [0, 0, 4, 5, 8, 9, 12]</span><br><span class="line">item=2 b=6 [0, 0, 4, 5, 8, 9, 12]</span><br></pre></td></tr></table></figure>
+
+<p>O(nB) 时间、O(B) 空间。正序读取本轮的小预算，允许再买同一种商品。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-08"></a></p>
+<h3 id="DP-08-多重背包｜为什么枚举件数还要保留旧表？"><a href="#DP-08-多重背包｜为什么枚举件数还要保留旧表？" class="headerlink" title="DP 08　多重背包｜为什么枚举件数还要保留旧表？"></a>DP 08　多重背包｜为什么枚举件数还要保留旧表？</h3><p>第一行是商品种数和预算 B。之后每行是正价格、价值、限购数量。每种最多 k 件。dp[b] 表示使用目前处理过的商品，花费不超过 b 的最大价值。全 0 初始化合法，因为任何预算下都可以什么也不买。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">2 6</span><br><span class="line">2 4 2</span><br><span class="line">3 5 1</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>9</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>第一种商品限购 2 件，预算 6。拿 0 件得 0，拿 1 件得 4，拿 2 件得 8，不能再拿第三件。第一轮结束为 [0,0,4,4,8,8,8]。</p>
+<p>第二种限购 1 件。预算 5 可把 3 元给第二种，剩 2 元查旧表得到 4，总价值 9。预算 6 的旧值为 8，留 3 元给第一种也只能买 1 件，所以新值仍是 9。</p>
+<details>
+<summary>DP 08 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt(), B=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] dp=<span class="keyword">new</span> <span class="title class_">long</span>[B+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) &#123;</span><br><span class="line">            <span class="type">int</span> c=in.nextInt(), v=in.nextInt();</span><br><span class="line">        </span><br><span class="line">            <span class="type">int</span> k=in.nextInt();</span><br><span class="line">            <span class="type">long</span>[] old=dp.clone();</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> b=c;b&lt;=B;b++) &#123;</span><br><span class="line">                <span class="keyword">for</span> (<span class="type">int</span> t=<span class="number">1</span>;t&lt;=k &amp;&amp; t&lt;=b/c;t++) &#123;</span><br><span class="line">                    dp[b]=Math.max(dp[b],old[b-t*c]+(<span class="type">long</span>)t*v);</span><br><span class="line">                    <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;item=&quot;</span>+i+<span class="string">&quot; b=&quot;</span>+b+<span class="string">&quot; t=&quot;</span>+t+<span class="string">&quot; &quot;</span>+Arrays.toString(dp));</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[B]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">item=1 b=2 t=1 [0, 0, 4, 0, 0, 0, 0]</span><br><span class="line">item=1 b=3 t=1 [0, 0, 4, 4, 0, 0, 0]</span><br><span class="line">item=1 b=4 t=1 [0, 0, 4, 4, 4, 0, 0]</span><br><span class="line">item=1 b=4 t=2 [0, 0, 4, 4, 8, 0, 0]</span><br><span class="line">item=1 b=5 t=1 [0, 0, 4, 4, 8, 4, 0]</span><br><span class="line">item=1 b=5 t=2 [0, 0, 4, 4, 8, 8, 0]</span><br><span class="line">item=1 b=6 t=1 [0, 0, 4, 4, 8, 8, 4]</span><br><span class="line">item=1 b=6 t=2 [0, 0, 4, 4, 8, 8, 8]</span><br><span class="line">item=2 b=3 t=1 [0, 0, 4, 5, 8, 8, 8]</span><br><span class="line">item=2 b=4 t=1 [0, 0, 4, 5, 8, 8, 8]</span><br><span class="line">item=2 b=5 t=1 [0, 0, 4, 5, 8, 9, 8]</span><br><span class="line">item=2 b=6 t=1 [0, 0, 4, 5, 8, 9, 9]</span><br></pre></td></tr></table></figure>
+
+<p>最大限购 K 时，朴素版 O(nBK) 时间、O(B) 空间。old 保证之前没有拿过当前商品，t 是这一种的全部购买数量。原文第 11 题给出二进制拆包优化。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-09"></a></p>
+<h3 id="DP-09-树形背包｜DFS-回来时，父节点读哪张表？"><a href="#DP-09-树形背包｜DFS-回来时，父节点读哪张表？" class="headerlink" title="DP 09　树形背包｜DFS 回来时，父节点读哪张表？"></a>DP 09　树形背包｜DFS 回来时，父节点读哪张表？</h3><p>沿用小绵羊的两条依赖链。第一行是商品数和名额，之后每行是父编号和价值。普通节点 u 的 dp[u][k] 表示选择 u 并在已处理部分恰好拿 k 件的最大价值。虚拟根 0 不占名额。价值非负，−1 表示不可能。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">4 3</span><br><span class="line">0 2</span><br><span class="line">1 100</span><br><span class="line">0 60</span><br><span class="line">3 50</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>162</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>读日志先看 u 和 v。u&#x3D;1、v&#x3D;2 时，i&#x3D;1、j&#x3D;1 表示父商品已占一件，子商品再占一件，写第 2 格，价值 2+100&#x3D;102。接着 u&#x3D;0、v&#x3D;1，虚拟根允许从 i&#x3D;0 起步，分别把 2 和 102 放进第 1、2 格。</p>
+<p>右侧也合并出 60、110。最后一次 u&#x3D;0、v&#x3D;3，比较下面两笔总件数相同的方案：</p>
+<ul>
+<li>i&#x3D;1、j&#x3D;2，用左边 1 件和右边 2 件，得到 2+110&#x3D;112。</li>
+<li>i&#x3D;2、j&#x3D;1，用左边 2 件和右边 1 件，得到 102+60&#x3D;162。</li>
+</ul>
+<p>注意第二次没有用刚得到的 110 加 60。110 已经包含右边商品，再加 60 就重复了。clone 保留不选新分支的情况，右侧求和永远读旧行。</p>
+<details>
+<summary>DP 09 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> m;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span>[] value;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span>[][] dp;</span><br><span class="line">    <span class="keyword">static</span> List&lt;List&lt;Integer&gt;&gt; tree=<span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">dfs</span><span class="params">(<span class="type">int</span> u)</span> &#123;</span><br><span class="line">        Arrays.fill(dp[u],-<span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (u==<span class="number">0</span>) dp[u][<span class="number">0</span>]=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">else</span> dp[u][<span class="number">1</span>]=value[u];</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;init u=&quot;</span>+u+<span class="string">&quot; &quot;</span>+Arrays.toString(dp[u]));</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> v:tree.get(u)) &#123;</span><br><span class="line">            dfs(v);</span><br><span class="line">            <span class="type">int</span>[] next=dp[u].clone();</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;=m;i++) &#123;</span><br><span class="line">                <span class="keyword">if</span> (dp[u][i]&lt;<span class="number">0</span>) <span class="keyword">continue</span>;</span><br><span class="line">                <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">1</span>;i+j&lt;=m;j++) &#123;</span><br><span class="line">                    <span class="keyword">if</span> (dp[v][j]&lt;<span class="number">0</span>) <span class="keyword">continue</span>;</span><br><span class="line">                    next[i+j]=Math.max(next[i+j],dp[u][i]+dp[v][j]);</span><br><span class="line">                    <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;merge u=&quot;</span>+u+<span class="string">&quot; v=&quot;</span>+v+<span class="string">&quot; i=&quot;</span>+i+<span class="string">&quot; j=&quot;</span>+j+<span class="string">&quot; &quot;</span>+Arrays.toString(next));</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            dp[u]=next;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;done u=&quot;</span>+u+<span class="string">&quot; &quot;</span>+Arrays.toString(dp[u]));</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt();</span><br><span class="line">        m=in.nextInt();</span><br><span class="line">        dp=<span class="keyword">new</span> <span class="title class_">int</span>[n+<span class="number">1</span>][m+<span class="number">1</span>];</span><br><span class="line">        value=<span class="keyword">new</span> <span class="title class_">int</span>[n+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;=n;i++) tree.add(<span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;());</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) &#123;</span><br><span class="line">            tree.get(in.nextInt()).add(i);</span><br><span class="line">            value[i]=in.nextInt();</span><br><span class="line">        &#125;</span><br><span class="line">        dfs(<span class="number">0</span>);</span><br><span class="line">        System.out.println(Arrays.stream(dp[<span class="number">0</span>]).max().getAsInt());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">init u=0 [0, -1, -1, -1]</span><br><span class="line">init u=1 [-1, 2, -1, -1]</span><br><span class="line">init u=2 [-1, 100, -1, -1]</span><br><span class="line">merge u=1 v=2 i=1 j=1 [-1, 2, 102, -1]</span><br><span class="line">done u=1 [-1, 2, 102, -1]</span><br><span class="line">merge u=0 v=1 i=0 j=1 [0, 2, -1, -1]</span><br><span class="line">merge u=0 v=1 i=0 j=2 [0, 2, 102, -1]</span><br><span class="line">done u=0 [0, 2, 102, -1]</span><br><span class="line">init u=3 [-1, 60, -1, -1]</span><br><span class="line">init u=4 [-1, 50, -1, -1]</span><br><span class="line">merge u=3 v=4 i=1 j=1 [-1, 60, 110, -1]</span><br><span class="line">done u=3 [-1, 60, 110, -1]</span><br><span class="line">merge u=0 v=3 i=0 j=1 [0, 60, 102, -1]</span><br><span class="line">merge u=0 v=3 i=0 j=2 [0, 60, 110, -1]</span><br><span class="line">merge u=0 v=3 i=1 j=1 [0, 60, 110, -1]</span><br><span class="line">merge u=0 v=3 i=1 j=2 [0, 60, 110, 112]</span><br><span class="line">merge u=0 v=3 i=2 j=1 [0, 60, 110, 162]</span><br><span class="line">done u=0 [0, 60, 110, 162]</span><br></pre></td></tr></table></figure>
+
+<p>朴素合并 O(nm²) 时间、O(nm) 空间。日志里的 init 是进入一个节点，merge 是试一次分配，done 才表示写回父表。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-10"></a></p>
+<h3 id="DP-10-最长公共子序列｜二维表为什么看左、上、左上？"><a href="#DP-10-最长公共子序列｜二维表为什么看左、上、左上？" class="headerlink" title="DP 10　最长公共子序列｜二维表为什么看左、上、左上？"></a>DP 10　最长公共子序列｜二维表为什么看左、上、左上？</h3><p>输入两个非空字符串，求保持相对顺序的最长公共子序列长度。dp[i][j] 是第一个串前 i 个字符和第二个串前 j 个字符的答案。第 0 行和第 0 列对应空串，天然为 0。i 表示长度，所以末字符用 charAt(i−1)。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ABC</span><br><span class="line">AC</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>2</code></p>
+<p><strong>跟着代码手算</strong></p>
+<table>
+<thead>
+<tr>
+<th>行前缀 &#x2F; 列前缀</th>
+<th align="right">空串</th>
+<th align="right">A</th>
+<th align="right">AC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空串</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>A</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>AB</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>ABC</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<p>第一行 A 对 A 相等，取左上角 0 加 1。A 对 AC 的末尾不同，保留左边的 1。第二行的 B 两次都配不上，比较上方和左方，两个答案都是 1。第三行 C 对 A 仍为 1，C 对 C 时取 dp[2][1]+1&#x3D;2，公共子序列为 AC。</p>
+<details>
+<summary>DP 10 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        String a=in.next(), b=in.next();</span><br><span class="line">        <span class="type">int</span> n=a.length(), m=b.length();</span><br><span class="line">        <span class="type">int</span>[][] dp=<span class="keyword">new</span> <span class="title class_">int</span>[n+<span class="number">1</span>][m+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">1</span>;j&lt;=m;j++) &#123;</span><br><span class="line">                <span class="keyword">if</span> (a.charAt(i-<span class="number">1</span>)==b.charAt(j-<span class="number">1</span>))</span><br><span class="line">                    dp[i][j]=dp[i-<span class="number">1</span>][j-<span class="number">1</span>]+<span class="number">1</span>;</span><br><span class="line">                <span class="keyword">else</span></span><br><span class="line">                    dp[i][j]=Math.max(dp[i-<span class="number">1</span>][j],dp[i][j-<span class="number">1</span>]);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;(&quot;</span>+i+<span class="string">&quot;,&quot;</span>+j+<span class="string">&quot;) &quot;</span>+Arrays.deepToString(dp));</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[n][m]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">(1,1) [[0, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 0]]</span><br><span class="line">(1,2) [[0, 0, 0], [0, 1, 1], [0, 0, 0], [0, 0, 0]]</span><br><span class="line">(2,1) [[0, 0, 0], [0, 1, 1], [0, 1, 0], [0, 0, 0]]</span><br><span class="line">(2,2) [[0, 0, 0], [0, 1, 1], [0, 1, 1], [0, 0, 0]]</span><br><span class="line">(3,1) [[0, 0, 0], [0, 1, 1], [0, 1, 1], [0, 1, 0]]</span><br><span class="line">(3,2) [[0, 0, 0], [0, 1, 1], [0, 1, 1], [0, 1, 2]]</span><br></pre></td></tr></table></figure>
+
+<p>O(nm) 时间和空间。不同字符时至少舍去一边的末字符；若求的是连续公共子串，不匹配时当前公共后缀长度必须清零。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-11"></a></p>
+<h3 id="DP-11-合并石子｜区间-DP-为什么从短区间开始？"><a href="#DP-11-合并石子｜区间-DP-为什么从短区间开始？" class="headerlink" title="DP 11　合并石子｜区间 DP 为什么从短区间开始？"></a>DP 11　合并石子｜区间 DP 为什么从短区间开始？</h3><p>一排石子只能合并相邻两堆，每次代价为两堆总重。求全部合为一堆的最小总代价。dp[l][r] 表示闭区间 l 到 r 合成一堆的最低花费。单堆无需合并。枚举最后一刀分界 k，左右子区间都更短，所以先算短的。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">4</span><br><span class="line">3 2 4 1</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>20</code></p>
+<p><strong>跟着代码手算</strong></p>
+<ol>
+<li>长度 2 的三个区间分别花 3+2&#x3D;5、2+4&#x3D;6、4+1&#x3D;5。</li>
+<li>长度 3 时，左三堆总重 9，比较 0+6+9 和 5+0+9，得到 14。右三堆总重 7，比较 0+5+7 和 6+0+7，得到 12。</li>
+<li>长度 4 时总重 10，三个分界分别花 0+12+10&#x3D;22、5+5+10&#x3D;20、14+0+10&#x3D;24。最优是先把两侧各合成 5，再把两堆 5 合起来。</li>
+</ol>
+<p>每种分法最后都要加区间总重，因为最后一次合并把这个区间的每块石子都算了一遍。</p>
+<details>
+<summary>DP 11 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] p=<span class="keyword">new</span> <span class="title class_">long</span>[n+<span class="number">1</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) p[i+<span class="number">1</span>]=p[i]+in.nextLong();</span><br><span class="line">        <span class="type">long</span>[][] dp=<span class="keyword">new</span> <span class="title class_">long</span>[n][n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> len=<span class="number">2</span>;len&lt;=n;len++) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> l=<span class="number">0</span>;l+len&lt;=n;l++) &#123;</span><br><span class="line">                <span class="type">int</span> r=l+len-<span class="number">1</span>;</span><br><span class="line">                dp[l][r]=Long.MAX_VALUE;</span><br><span class="line">                <span class="type">long</span> sum=p[r+<span class="number">1</span>]-p[l];</span><br><span class="line">                <span class="keyword">for</span> (<span class="type">int</span> k=l;k&lt;r;k++) &#123;</span><br><span class="line">                    <span class="type">long</span> cost=dp[l][k]+dp[k+<span class="number">1</span>][r]+sum;</span><br><span class="line">                    dp[l][r]=Math.min(dp[l][r],cost);</span><br><span class="line">                    <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;l=&quot;</span>+l+<span class="string">&quot; r=&quot;</span>+r+<span class="string">&quot; k=&quot;</span>+k+<span class="string">&quot; cost=&quot;</span>+cost+<span class="string">&quot; &quot;</span>+Arrays.deepToString(dp));</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[<span class="number">0</span>][n-<span class="number">1</span>]);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">l=0 r=1 k=0 cost=5 [[0, 5, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]</span><br><span class="line">l=1 r=2 k=1 cost=6 [[0, 5, 0, 0], [0, 0, 6, 0], [0, 0, 0, 0], [0, 0, 0, 0]]</span><br><span class="line">l=2 r=3 k=2 cost=5 [[0, 5, 0, 0], [0, 0, 6, 0], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=0 r=2 k=0 cost=15 [[0, 5, 15, 0], [0, 0, 6, 0], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=0 r=2 k=1 cost=14 [[0, 5, 14, 0], [0, 0, 6, 0], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=1 r=3 k=1 cost=12 [[0, 5, 14, 0], [0, 0, 6, 12], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=1 r=3 k=2 cost=13 [[0, 5, 14, 0], [0, 0, 6, 12], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=0 r=3 k=0 cost=22 [[0, 5, 14, 22], [0, 0, 6, 12], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=0 r=3 k=1 cost=20 [[0, 5, 14, 20], [0, 0, 6, 12], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br><span class="line">l=0 r=3 k=2 cost=24 [[0, 5, 14, 20], [0, 0, 6, 12], [0, 0, 0, 5], [0, 0, 0, 0]]</span><br></pre></td></tr></table></figure>
+
+<p>O(n³) 时间、O(n²) 空间。前缀和让每次查询总重只需 O(1)。求最小值时不能把待更新格的初值设成 0。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<p><a id="dp-ex-12"></a></p>
+<h3 id="DP-12-木棍拼正方形｜状态压缩如何记住用过哪些木棍？"><a href="#DP-12-木棍拼正方形｜状态压缩如何记住用过哪些木棍？" class="headerlink" title="DP 12　木棍拼正方形｜状态压缩如何记住用过哪些木棍？"></a>DP 12　木棍拼正方形｜状态压缩如何记住用过哪些木棍？</h3><p>输入 n 和 n 根非负长度木棍，n 不超过 15。总长为正且能四等分时，设边长为 target。用二进制的第 j 位表示第 j 根是否已经使用。dp[mask] 存当前未拼完的那条边已有多长，−1 表示无法到达。拼满一边后余数回到 0。</p>
+<p><strong>输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">5</span><br><span class="line">1 1 2 2 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出</strong>　<code>true</code></p>
+<p><strong>跟着代码手算</strong></p>
+<p>边长为 2，最低位代表第 0 根。这里从日志中挑一条完整路径来读：</p>
+<table>
+<thead>
+<tr>
+<th>已用集合</th>
+<th align="right">十进制下标</th>
+<th>这次放入</th>
+<th>余长状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00000</td>
+<td align="right">0</td>
+<td>没有</td>
+<td>0</td>
+</tr>
+<tr>
+<td>00001</td>
+<td align="right">1</td>
+<td>第 0 根，长 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>00011</td>
+<td align="right">3</td>
+<td>第 1 根，长 1</td>
+<td>0，完成第 1 边</td>
+</tr>
+<tr>
+<td>00111</td>
+<td align="right">7</td>
+<td>第 2 根，长 2</td>
+<td>0，完成第 2 边</td>
+</tr>
+<tr>
+<td>01111</td>
+<td align="right">15</td>
+<td>第 3 根，长 2</td>
+<td>0，完成第 3 边</td>
+</tr>
+<tr>
+<td>11111</td>
+<td align="right">31</td>
+<td>第 4 根，长 2</td>
+<td>0，完成第 4 边</td>
+</tr>
+</tbody></table>
+<p>为什么同一集合第一次到达后就可以跳过？选定木棍的总长是固定的，除以边长的余数也固定。只要之前没有跨过边界，后面能放哪些木棍就完全相同。</p>
+<details>
+<summary>DP 12 · 展开完整 Java 程序（含逐步打印）</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">Scanner</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line">        <span class="type">int</span> n=in.nextInt();</span><br><span class="line">        <span class="type">long</span>[] a=<span class="keyword">new</span> <span class="title class_">long</span>[n];</span><br><span class="line">        <span class="type">long</span> sum=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) &#123;</span><br><span class="line">            a[i]=in.nextLong();</span><br><span class="line">            sum+=a[i];</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (n&lt;<span class="number">4</span> || sum==<span class="number">0</span> || sum%<span class="number">4</span>!=<span class="number">0</span>) &#123;</span><br><span class="line">            System.out.println(<span class="literal">false</span>);</span><br><span class="line">            <span class="keyword">return</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">long</span> target=sum/<span class="number">4</span>;</span><br><span class="line">        <span class="type">long</span>[] dp=<span class="keyword">new</span> <span class="title class_">long</span>[<span class="number">1</span>&lt;&lt;n];</span><br><span class="line">        Arrays.fill(dp,-<span class="number">1</span>);</span><br><span class="line">        dp[<span class="number">0</span>]=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> mask=<span class="number">0</span>;mask&lt;dp.length;mask++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (dp[mask]&lt;<span class="number">0</span>) <span class="keyword">continue</span>;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>;j&lt;n;j++) &#123;</span><br><span class="line">                <span class="type">int</span> bit=<span class="number">1</span>&lt;&lt;j;</span><br><span class="line">                <span class="keyword">if</span> ((mask &amp; bit)!=<span class="number">0</span> || dp[mask]+a[j]&gt;target) <span class="keyword">continue</span>;</span><br><span class="line">                <span class="type">int</span> next=mask | bit;</span><br><span class="line">                <span class="keyword">if</span> (dp[next]!=-<span class="number">1</span>) <span class="keyword">continue</span>;</span><br><span class="line">                dp[next]=(dp[mask]+a[j])%target;</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(mask+<span class="string">&quot; + stick[&quot;</span>+j+<span class="string">&quot;] -&gt; dp[&quot;</span>+next+<span class="string">&quot;]=&quot;</span>+dp[next]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(dp[dp.length-<span class="number">1</span>]==<span class="number">0</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>实际运行时的数组变化</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">0 + stick[0] -&gt; dp[1]=1</span><br><span class="line">0 + stick[1] -&gt; dp[2]=1</span><br><span class="line">0 + stick[2] -&gt; dp[4]=0</span><br><span class="line">0 + stick[3] -&gt; dp[8]=0</span><br><span class="line">0 + stick[4] -&gt; dp[16]=0</span><br><span class="line">1 + stick[1] -&gt; dp[3]=0</span><br><span class="line">3 + stick[2] -&gt; dp[7]=0</span><br><span class="line">3 + stick[3] -&gt; dp[11]=0</span><br><span class="line">3 + stick[4] -&gt; dp[19]=0</span><br><span class="line">4 + stick[0] -&gt; dp[5]=1</span><br><span class="line">4 + stick[1] -&gt; dp[6]=1</span><br><span class="line">4 + stick[3] -&gt; dp[12]=0</span><br><span class="line">4 + stick[4] -&gt; dp[20]=0</span><br><span class="line">7 + stick[3] -&gt; dp[15]=0</span><br><span class="line">7 + stick[4] -&gt; dp[23]=0</span><br><span class="line">8 + stick[0] -&gt; dp[9]=1</span><br><span class="line">8 + stick[1] -&gt; dp[10]=1</span><br><span class="line">8 + stick[4] -&gt; dp[24]=0</span><br><span class="line">11 + stick[4] -&gt; dp[27]=0</span><br><span class="line">12 + stick[0] -&gt; dp[13]=1</span><br><span class="line">12 + stick[1] -&gt; dp[14]=1</span><br><span class="line">12 + stick[4] -&gt; dp[28]=0</span><br><span class="line">15 + stick[4] -&gt; dp[31]=0</span><br><span class="line">16 + stick[0] -&gt; dp[17]=1</span><br><span class="line">16 + stick[1] -&gt; dp[18]=1</span><br><span class="line">20 + stick[0] -&gt; dp[21]=1</span><br><span class="line">20 + stick[1] -&gt; dp[22]=1</span><br><span class="line">24 + stick[0] -&gt; dp[25]=1</span><br><span class="line">24 + stick[1] -&gt; dp[26]=1</span><br><span class="line">28 + stick[0] -&gt; dp[29]=1</span><br><span class="line">28 + stick[1] -&gt; dp[30]=1</span><br></pre></td></tr></table></figure>
+
+<p>O(n·2^n) 时间、O(2^n) 空间。为避免把 32 格反复打印，日志只写发生变化的格子，其余保持不变。</p>
+<p><a href="#dp-lab">返回动态规划目录</a></p>
+<h3 id="做完后，试着改一个条件"><a href="#做完后，试着改一个条件" class="headerlink" title="做完后，试着改一个条件"></a>做完后，试着改一个条件</h3><table>
+<thead>
+<tr>
+<th>改题</th>
+<th>先自己推一遍</th>
+<th>核对答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最长递增子序列改成允许相等</td>
+<td>输入 2、2、3</td>
+<td>小于改为小于等于，答案从 2 变 3。山峰题仍不能这样改</td>
+</tr>
+<tr>
+<td>同一商品价格 2、价值 4，预算 6</td>
+<td>限 1 件、不限、限 2 件</td>
+<td>对应 4、12、8。若第一种也得到 12，检查是否读了本轮刚写过的格子</td>
+</tr>
+<tr>
+<td>小绵羊把名额从 3 改为 2</td>
+<td>还能选原来的最优方案吗？</td>
+<td>不能。原来选 1、2、3 得 162，现在改选 3、4 得 110</td>
+</tr>
+<tr>
+<td>求最长公共子序列改成最长公共子串</td>
+<td>ABC 和 AC</td>
+<td>子序列长度 2，连续子串长度 1。不匹配时清零，并在全表取最大值</td>
+</tr>
+</tbody></table>
+<p>如果做错了，不必立刻重写所有循环。先在两份记录里找到第一处不同的格子，依次检查它的初值、它读的下标、读到的是旧表还是新表，最后检查答案取自哪一格。</p>
 <h2 id="六、考前复习顺序"><a href="#六、考前复习顺序" class="headerlink" title="六、考前复习顺序"></a>六、考前复习顺序</h2><p><strong>第一轮，独立写出 8 道题。</strong> 素数区间、击鼓传花、巧克力工厂、山峰、木棍拼正方形、论文分配、幸运数字、二十四点。先手推一个样例，重点解释递归返回后接着执行哪一行。</p>
 <p><strong>第二轮，集中练 7 道状态设计题。</strong> 定长子串排序、数字重排、括号序列、大尾巴狼、YY and Shop I、o 和 x 的替换、攻防战。写代码前先说明数组下标、返回值和循环方向。</p>
 <p><strong>第三轮，复盘 6 道提高题。</strong> 小绵羊、钢板切割、魔法卡、Joyvan 的难题、YY and One、YY and Pair。先写小数据做法，再找重复计算或可剪掉的分支。</p>
