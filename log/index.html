@@ -1134,6 +1134,7 @@
 <p><a id="dp-lab"></a></p>
 <h2 id="动态规划专题：跟着-Java-看每一格怎么变"><a href="#动态规划专题：跟着-Java-看每一格怎么变" class="headerlink" title="动态规划专题：跟着 Java 看每一格怎么变"></a>动态规划专题：跟着 Java 看每一格怎么变</h2><p>同样是把 5 接在 2 后面，最长递增子序列加的是 <strong>1 个元素</strong>，不是把 5 加进答案。买一件商品时，背包加的却是 <strong>商品价值</strong>。落笔前先补完这句话：“这格的下标代表什么，里面的数字又是什么单位？”</p>
 <p><a href="/log/dp-lab-java.zip">下载 12 题 Java 实验包（含输入、输出、逐步记录）</a> · <a href="#practice21">回到原来的 21 道例题</a></p>
+<p><a href="#dp-rolling">进阶附加：从数组到滚动变量，巧克力、爬楼梯和山峰对照讲解</a></p>
 <h3 id="第一次做-DP，先在草稿纸上写五行"><a href="#第一次做-DP，先在草稿纸上写五行" class="headerlink" title="第一次做 DP，先在草稿纸上写五行"></a>第一次做 DP，先在草稿纸上写五行</h3><table>
 <thead>
 <tr>
@@ -1641,6 +1642,221 @@
 </tr>
 </tbody></table>
 <p>如果做错了，不必立刻重写所有循环。先在两份记录里找到第一处不同的格子，依次检查它的初值、它读的下标、读到的是旧表还是新表，最后检查答案取自哪一格。</p>
+<p><a id="dp-rolling"></a></p>
+<h2 id="进阶附加：动态规划怎样从-O-n-空间压到-O-1-？"><a href="#进阶附加：动态规划怎样从-O-n-空间压到-O-1-？" class="headerlink" title="进阶附加：动态规划怎样从 O(n) 空间压到 O(1)？"></a>进阶附加：动态规划怎样从 O(n) 空间压到 O(1)？</h2><p>做完 <a href="#dp-ex-02">巧克力工厂</a>，先想一个问题：<strong>第三天交货时，用的明明是第一天生产的巧克力，为什么程序可以忘掉第一天的价格？</strong></p>
+<h3 id="1-先把数组版算清楚"><a href="#1-先把数组版算清楚" class="headerlink" title="1. 先把数组版算清楚"></a>1. 先把数组版算清楚</h3><p>第一行是天数 n 和每天每块的储存费 c。接下来每行是当天生产单价 a 和当天交货数量 b。每天的产能和库存容量都不限。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">5 2</span><br><span class="line">3 2</span><br><span class="line">8 3</span><br><span class="line">10 1</span><br><span class="line">2 4</span><br><span class="line">9 2</span><br></pre></td></tr></table></figure>
+
+<p>先不考虑优化。定义 <code>dp[i]</code> 为第 i 天能交付一块巧克力的最低成本，单位是元&#x2F;块。第 1 天只能当天生产。此后每一天的货，按生产时间可以分成两类：</p>
+<ul>
+<li>今天生产，每块付今天的单价。</li>
+<li>今天之前生产。不管是哪一天生产的，到昨天为止已经有一个最低成本，今天只需再付一天储存费。</li>
+</ul>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">dp[<span class="number">1</span>] = a[<span class="number">1</span>];</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">2</span>; i &lt;= n; i++) &#123;</span><br><span class="line">    dp[i] = Math.min(a[i], dp[i - <span class="number">1</span>] + c);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>看第三天，直接把三种选择列出来：</p>
+<table>
+<thead>
+<tr>
+<th>什么时候生产</th>
+<th align="right">第三天交付一块的成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一天</td>
+<td align="right">3 + 2 + 2 &#x3D; 7</td>
+</tr>
+<tr>
+<td>第二天</td>
+<td align="right">8 + 2 &#x3D; 10</td>
+</tr>
+<tr>
+<td>第三天</td>
+<td align="right">10</td>
+</tr>
+</tbody></table>
+<p>前两种方案，昨天已经比过一次：<code>dp[2] = min(3 + 2, 8) = 5</code>。今天它们都多付 2 元，便宜的那个仍然便宜。于是第三天只要比较 <code>min(5 + 2, 10)</code>。</p>
+<p><strong>第一天的优势已经保存在昨天的最低单价 5 里。</strong> 如果只存昨天的生产价 8，就会算出 10 而不是 7。能覆盖的是旧的数组格子，不能丢的是格子代表的最优结果。</p>
+<h3 id="2-从数组改成变量，分两步做"><a href="#2-从数组改成变量，分两步做" class="headerlink" title="2. 从数组改成变量，分两步做"></a>2. 从数组改成变量，分两步做</h3><p><strong>第一步，把读旧值和写新值拆开。</strong> 第 i 天开始前，让 best 代表昨天的 dp[i−1]。下面两行只用于第二天及以后。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="variable">today</span> <span class="operator">=</span> Math.min(a, best + c); <span class="comment">// 读昨天的 best</span></span><br><span class="line">best = today;                      <span class="comment">// 今天的结果留给明天</span></span><br></pre></td></tr></table></figure>
+
+<p>Java 先算右边，再给左边赋值。所以这两行可以写成一行：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">best = Math.min(a, best + c);</span><br></pre></td></tr></table></figure>
+
+<p>例如第三天开始时 best 是 5。右边先算出 7，赋值后 best 才从 5 变成 7。第四天再也不会单独读取那个 5。</p>
+<p><strong>第二步，读完一天就结算一天。</strong> 如果最后才遍历数组求和，前面的单价就还不能丢。把 <code>total += (long) best * b</code> 放进当天的循环，并且当场读入 a、b，才可以把三个长度为 n 的数组一起去掉。</p>
+<h3 id="3-完整-Java-程序"><a href="#3-完整-Java-程序" class="headerlink" title="3. 完整 Java 程序"></a>3. 完整 Java 程序</h3><p>下面使用缓冲输入，适合原题最多一百万天的数据。变量名 best 对应数组版的 dp[i]，total 才是最后要输出的总费用。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">                <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="type">int</span> <span class="variable">n</span> <span class="operator">=</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="type">int</span> <span class="variable">c</span> <span class="operator">=</span> (<span class="type">int</span>) in.nval;</span><br><span class="line"></span><br><span class="line">        <span class="type">int</span> <span class="variable">best</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="type">long</span> <span class="variable">total</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">1</span>; i &lt;= n; i++) &#123;</span><br><span class="line">            in.nextToken();</span><br><span class="line">            <span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> (<span class="type">int</span>) in.nval;  <span class="comment">// 今天生产一块的价格</span></span><br><span class="line">            in.nextToken();</span><br><span class="line">            <span class="type">int</span> <span class="variable">b</span> <span class="operator">=</span> (<span class="type">int</span>) in.nval;  <span class="comment">// 今天要交的块数</span></span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (i == <span class="number">1</span>) &#123;</span><br><span class="line">                best = a;         <span class="comment">// 第一天没有旧库存</span></span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                best = Math.min(a, best + c);</span><br><span class="line">            &#125;</span><br><span class="line">            total += (<span class="type">long</span>) best * b;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(total);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-并排看两种写法的每一次更新"><a href="#4-并排看两种写法的每一次更新" class="headerlink" title="4. 并排看两种写法的每一次更新"></a>4. 并排看两种写法的每一次更新</h3><p>表里的数组只列已经算好的部分。每行最后一个数组元素，正好等于同一行更新后的 best。</p>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>数组版已填的部分</th>
+<th>读入 a、b</th>
+<th>更新 best 的过程</th>
+<th>累计 total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>[3]</td>
+<td>3，2</td>
+<td>直接取 3</td>
+<td>0 + 3×2 &#x3D; 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[3, 5]</td>
+<td>8，3</td>
+<td>min(8, 3+2) &#x3D; 5</td>
+<td>6 + 5×3 &#x3D; 21</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[3, 5, 7]</td>
+<td>10，1</td>
+<td>min(10, 5+2) &#x3D; 7</td>
+<td>21 + 7×1 &#x3D; 28</td>
+</tr>
+<tr>
+<td>4</td>
+<td>[3, 5, 7, 2]</td>
+<td>2，4</td>
+<td>min(2, 7+2) &#x3D; 2</td>
+<td>28 + 2×4 &#x3D; 36</td>
+</tr>
+<tr>
+<td>5</td>
+<td>[3, 5, 7, 2, 4]</td>
+<td>9，2</td>
+<td>min(9, 2+2) &#x3D; 4</td>
+<td>36 + 4×2 &#x3D; 44</td>
+</tr>
+</tbody></table>
+<p>最终输出 <strong>44</strong>，不是最后一天的单价 4。两个版本都要看 n 天，时间都是 O(n)。滚动版只保留固定数量的变量，额外空间从 O(n) 降到 O(1)。</p>
+<p><strong>两个容易写错的地方：</strong> 第一天不能拿初始值 0 加储存费来比较，否则相当于第 0 天免费生产。另一个是总费用可能达到 10¹²，要使用 long。</p>
+<h3 id="5-换一道题：爬楼梯为什么要保留两个数？"><a href="#5-换一道题：爬楼梯为什么要保留两个数？" class="headerlink" title="5. 换一道题：爬楼梯为什么要保留两个数？"></a>5. 换一道题：爬楼梯为什么要保留两个数？</h3><p><a href="#dp-ex-01">爬楼梯</a> 每次走 1 阶或 2 阶。算第 i 阶要同时读取前两阶，因此一个昨天的答案不够。令 prev2 表示 dp[i−2]，prev1 表示 dp[i−1]。起点和第 1 阶各有一种走法。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="variable">n</span> <span class="operator">=</span> <span class="number">5</span>;</span><br><span class="line"><span class="type">long</span> <span class="variable">prev2</span> <span class="operator">=</span> <span class="number">1</span>, prev1 = <span class="number">1</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">2</span>; i &lt;= n; i++) &#123;</span><br><span class="line">    <span class="type">long</span> <span class="variable">current</span> <span class="operator">=</span> prev2 + prev1;</span><br><span class="line">    prev2 = prev1;</span><br><span class="line">    prev1 = current;</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(prev1); <span class="comment">// 8</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>目标台阶</th>
+<th>计算前 (prev2, prev1)</th>
+<th align="right">current</th>
+<th>更新后 (prev2, prev1)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>(1, 1)</td>
+<td align="right">2</td>
+<td>(1, 2)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(1, 2)</td>
+<td align="right">3</td>
+<td>(2, 3)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(2, 3)</td>
+<td align="right">5</td>
+<td>(3, 5)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>(3, 5)</td>
+<td align="right">8</td>
+<td>(5, 8)</td>
+</tr>
+</tbody></table>
+<p>如果先写 <code>prev2 = prev1</code>，再求和，算第 3 阶时就会把 (1,2) 改成 (2,2)，错算成 4。<strong>旧值最后一次被读完，才能覆盖。</strong></p>
+<h3 id="6-山峰题也能只留两个变量吗？"><a href="#6-山峰题也能只留两个变量吗？" class="headerlink" title="6. 山峰题也能只留两个变量吗？"></a>6. 山峰题也能只留两个变量吗？</h3><p>看 <a href="#dp-ex-04">原来的山峰 DP</a>。它枚举所有 j，要求结果必须以第 i 个数结尾。不能不改定义就把 j 全换成 i−1。比如 1、7、4、9、9，最后两个数相等，但最后的 9 仍能跳过前一个 9，接到 4 后面。</p>
+<p>如果只求最长长度，可以改成记录<strong>整个前缀中</strong>最后上升、最后下降的最好长度。连续上升时，把上升段的终点替换成更高的点，长度不变，之后反而更容易往下接。连续下降时同理，保留更低的终点。只有方向改变时才延长，相等就跳过。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="variable">prev</span> <span class="operator">=</span> sc.nextInt(); <span class="comment">// 假设已读入 n，且 n 至少是 1</span></span><br><span class="line"><span class="type">int</span> <span class="variable">up</span> <span class="operator">=</span> <span class="number">1</span>, down = <span class="number">1</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">1</span>; i &lt; n; i++) &#123;</span><br><span class="line">    <span class="type">int</span> <span class="variable">x</span> <span class="operator">=</span> sc.nextInt();</span><br><span class="line">    <span class="keyword">if</span> (x &gt; prev) up = down + <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">else</span> <span class="keyword">if</span> (x &lt; prev) down = up + <span class="number">1</span>;</span><br><span class="line">    prev = x;</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(Math.max(up, down));</span><br></pre></td></tr></table></figure>
+
+<p>试着读入 1、7、4、6、9、9。特意加了一个 6，观察连续上升时会发生什么。</p>
+<table>
+<thead>
+<tr>
+<th>读到</th>
+<th>比较</th>
+<th>(up, down)</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>起点</td>
+<td>(1, 1)</td>
+<td>单个数可以向任一方向延伸</td>
+</tr>
+<tr>
+<td>7</td>
+<td>上升</td>
+<td>(2, 1)</td>
+<td>1 → 7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>下降</td>
+<td>(2, 3)</td>
+<td>1 → 7 → 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>上升</td>
+<td>(4, 3)</td>
+<td>1 → 7 → 4 → 6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>仍上升</td>
+<td>(4, 3)</td>
+<td>把末尾 6 换成 9，down 仍为 3，所以 up 还是 4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>相等</td>
+<td>(4, 3)</td>
+<td>不产生新的方向</td>
+</tr>
+</tbody></table>
+<p>巧克力和楼梯沿用了原来的转移，只是少存几格。山峰则要先改变状态含义，再利用峰谷替换的性质，才得到 O(n) 时间、O(1) 额外空间的算法。</p>
+<h3 id="7-考场判断：删掉这格以后，谁还要读它？"><a href="#7-考场判断：删掉这格以后，谁还要读它？" class="headerlink" title="7. 考场判断：删掉这格以后，谁还要读它？"></a>7. 考场判断：删掉这格以后，谁还要读它？</h3><table>
+<thead>
+<tr>
+<th>下一轮要读什么</th>
+<th>可以保留什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅前一格</td>
+<td>一个滚动变量，例如巧克力最低单价</td>
+</tr>
+<tr>
+<td>前两格</td>
+<td>两个旧值，先算新值再移动，例如爬楼梯</td>
+</tr>
+<tr>
+<td>前 k 格</td>
+<td>大小为 k 的循环数组，空间 O(k)，只有 k 固定时才是 O(1)</td>
+</tr>
+<tr>
+<td>上一行和本行</td>
+<td>可先用两行。若压成一行，要按依赖确定方向；若还用左上角，先暂存它</td>
+</tr>
+<tr>
+<td>任意更早的位置</td>
+<td>不能直接只留上一格。先证明哪些状态可以被替代，否则保留原表</td>
+</tr>
+</tbody></table>
+<p>最后还要看输出要求。如果题目要还原具体选择、查询任意一天的历史答案，而不是只求最终数值，覆盖之前要考虑如何记录路径或重新计算。</p>
+<p><a href="#dp-lab">返回动态规划专题</a></p>
 <h2 id="六、考前复习顺序"><a href="#六、考前复习顺序" class="headerlink" title="六、考前复习顺序"></a>六、考前复习顺序</h2><p><strong>第一轮，独立写出 8 道题。</strong> 素数区间、击鼓传花、巧克力工厂、山峰、木棍拼正方形、论文分配、幸运数字、二十四点。先手推一个样例，重点解释递归返回后接着执行哪一行。</p>
 <p><strong>第二轮，集中练 7 道状态设计题。</strong> 定长子串排序、数字重排、括号序列、大尾巴狼、YY and Shop I、o 和 x 的替换、攻防战。写代码前先说明数组下标、返回值和循环方向。</p>
 <p><strong>第三轮，复盘 6 道提高题。</strong> 小绵羊、钢板切割、魔法卡、Joyvan 的难题、YY and One、YY and Pair。先写小数据做法，再找重复计算或可剪掉的分支。</p>
