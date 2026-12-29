@@ -352,6 +352,7 @@
 <p><a href="#dp-lab">新增：动态规划专题 · 12 个 Java 例题与逐步数组记录</a> · <a href="/log/dp-lab-java.zip">下载动态规划实验包</a></p>
 <p><a href="#dfs-lab">DFS 专题 · 10 类通用模板与递归跟踪</a> · <a href="/log/dfs-lab-java.zip">下载 DFS 实验包</a></p>
 <p><a href="#knapsack-lab">背包专题 · 14 个模板及逐步推演</a> · <a href="#knapsack-order">正序和倒序对照</a> · <a href="/log/knapsack-lab-java.zip">下载背包实验包</a></p>
+<p><a href="#greedy-lab">贪心专题 · 12 类模板及例题</a> · <a href="#greedy-proof">怎么判断与证明</a> · <a href="/log/greedy-lab-java.zip">下载贪心实验包</a></p>
 <h2 id="考场上怎么选算法"><a href="#考场上怎么选算法" class="headerlink" title="考场上怎么选算法"></a>考场上怎么选算法</h2><p>先把问题改写成一句可以验证的话。比如“最少”到底是最少操作次数、最少花费，还是让最忙的人尽量轻松？这三种问法的写法不同。</p>
 <table>
 <thead>
@@ -3120,6 +3121,1023 @@
 <p><strong>自测 3：把第 14 题的名额从 3 改成 2。</strong> 对比最后一轮的第 2 格和第 3 格。两件时选 3、4 号得 110，三件时选 1、2、3 号得 162。只保留每棵子树最值、不记录用了几个名额，就不能回答这两个问题。</p>
 <p>如果一道题答案不对，先找数组中第一格不符合预期的地方。写下它的来源下标，再标出来源属于哪一轮。这个检查比反复交换正序和倒序更容易发现错误。</p>
 <p><a href="#knapsack-lab">返回背包专题开头</a> · <a href="#dp-lab">动态规划专题</a> · <a href="#dfs-lab">DFS 专题</a></p>
+<p><a id="greedy-lab"></a></p>
+<h2 id="贪心算法专题：这一步凭什么可以直接选？"><a href="#贪心算法专题：这一步凭什么可以直接选？" class="headerlink" title="贪心算法专题：这一步凭什么可以直接选？"></a>贪心算法专题：这一步凭什么可以直接选？</h2><p>同样给你一组区间，参加最多场活动时选结束最早的，铺满整条路时却选能接上且延伸最远的。<strong>决定策略的是选完之后要给下一步留下什么，不是题目里出现了哪一个关键词。</strong></p>
+<p><a href="/log/greedy-lab-java.zip">下载贪心实验包：12 份 Java 程序、通用模板、输入输出和运行记录</a> · <a href="#greedy-proof">如何判断与证明</a> · <a href="#greedy-java">排序和堆的写法</a> · <a href="#greedy-quiz">考前自测</a></p>
+<h3 id="导航：先看题型，再看证明方法"><a href="#导航：先看题型，再看证明方法" class="headerlink" title="导航：先看题型，再看证明方法"></a>导航：先看题型，再看证明方法</h3><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>每一步要做什么</th>
+<th>为什么可以这样选</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#greedy-01">01 分发饼干</a></td>
+<td>小需求配刚好够用的小饼干</td>
+<td>交换配对</td>
+</tr>
+<tr>
+<td><a href="#greedy-02">02 最短排队时间</a></td>
+<td>让耗时短的先做</td>
+<td>交换相邻任务</td>
+</tr>
+<tr>
+<td><a href="#greedy-03">03 活动安排</a></td>
+<td>从可接活动中选结束最早的</td>
+<td>留给后面的时间不减少</td>
+</tr>
+<tr>
+<td><a href="#greedy-04">04 最少区间覆盖</a></td>
+<td>同样用一段，尽量往右延伸</td>
+<td>覆盖进度不落后</td>
+</tr>
+<tr>
+<td><a href="#greedy-05">05 救生艇</a></td>
+<td>最重的人先决定能否带最轻者</td>
+<td>排除不可能，再换配对</td>
+</tr>
+<tr>
+<td><a href="#greedy-06">06 分数背包</a></td>
+<td>优先拿单位价值最高的部分</td>
+<td>等重交换</td>
+</tr>
+<tr>
+<td><a href="#greedy-07">07 攻防战</a></td>
+<td>交叉相乘，比较两种顺序的损失</td>
+<td>相邻交换，推出比值</td>
+</tr>
+<tr>
+<td><a href="#greedy-08">08 星号替换</a></td>
+<td>前缀不合法时改动最便宜的一颗星</td>
+<td>当前前缀必须修复</td>
+</tr>
+<tr>
+<td><a href="#greedy-09">09 合并果子</a></td>
+<td>每轮取最小的两堆</td>
+<td>最深叶子交换与收缩</td>
+</tr>
+<tr>
+<td><a href="#greedy-10">10 山峰</a></td>
+<td>只在方向改变时增加长度</td>
+<td>找到上界并达到它</td>
+</tr>
+<tr>
+<td><a href="#greedy-11">11 巧克力工厂</a></td>
+<td>每天独立选择最低交付成本</td>
+<td>找到下界并同时达到它</td>
+</tr>
+<tr>
+<td><a href="#greedy-12">12 魔法卡</a></td>
+<td>枚举关键位置，再试两种优先级</td>
+<td>固定约束后交换</td>
+</tr>
+</tbody></table>
+<p><a id="greedy-proof"></a></p>
+<h3 id="一、什么时候该尝试贪心？"><a href="#一、什么时候该尝试贪心？" class="headerlink" title="一、什么时候该尝试贪心？"></a>一、什么时候该尝试贪心？</h3><p>先问：“做完这一步，我打算永远放弃哪些选择？”如果说不清为什么放弃它们也不会损失最优答案，就先别急着删掉分支。求最小值、最大值，甚至数据规模达到十万，都不能单独说明可以用贪心。</p>
+<p><strong>用四步判断，以活动安排为例。</strong></p>
+<ol>
+<li><strong>说清目标和约束。</strong> 一个教室，同一时刻只用一次。比的是活动数量，不是占用总时长，也不是收入。</li>
+<li><strong>列出候选规则。</strong> 开始最早、持续最短、结束最早，看起来都有道理。现在给每个规则找最容易出错的小例子。</li>
+<li><strong>看能否替换。</strong> 假设最优解没按我的规则选第一场。把它的第一场换成我的选择，会不会挤掉后面某场？若不会，就证明至少有一个最优解可以这样开头。</li>
+<li><strong>说明余下问题没变。</strong> 选定第一场后，删去所有与它冲突的活动。剩下仍是同一类题，可以重复以上论证，直到无活动可选。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>猜测</th>
+<th>用三场活动检验</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>先开始的优先</td>
+<td>[0,10)、[1,3)、[3,5)</td>
+<td>选第一场只能得 1，后两场能得 2</td>
+</tr>
+<tr>
+<td>耗时最短的优先</td>
+<td>[0,4)、[3,5)、[4,8)</td>
+<td>中间那场时长最短，却挡住两边各一场</td>
+</tr>
+<tr>
+<td>先结束的优先</td>
+<td>设最优解第一场结束于 t</td>
+<td>贪心第一场结束不晚于 t，后面每场仍然能接上</td>
+</tr>
+</tbody></table>
+<p>前两行用具体反例否定策略。第三行用任意一个最优解证明策略。<strong>反例只需要一个，证明却必须覆盖所有合法输入。</strong> 多跑几组数据能检查代码，但不能代替证明。</p>
+<h3 id="二、考试时怎样把证明写完整？"><a href="#二、考试时怎样把证明写完整？" class="headerlink" title="二、考试时怎样把证明写完整？"></a>二、考试时怎样把证明写完整？</h3><p><strong>方法 A：交换法。</strong> 设最优解 O 在第一个不同位置选择了 A，而我的算法选择 G。把 A 换成 G 后，先说明限制仍满足，再比较目标值不会变差。最后说明固定这一步后，余下仍是同类问题。关键是“存在一个这样选的最优解”，不需要证明每个最优解都和贪心一模一样。</p>
+<p><strong>方法 B：比较两种顺序。</strong> 如果在排队，写出 AB 和 BA 各自带来的额外费用。共同的前缀费用删掉，后面的人若开始时间相同也删掉。剩下的不等式就是比较器。第 02 题推导出按时长排，第 07 题推导出按单位时间损失排。</p>
+<p><strong>方法 C：进度不落后。</strong> 对连续覆盖，先说明用了 0 段时大家都从 L 出发。假设用了 k 段贪心已经不比别人短，对方下一段若能超过贪心边界，则它的起点一定也能被贪心接到。贪心选所有能接上的段中最远的一段，所以用 k+1 段仍不落后。对方若能用 m 段覆盖完，贪心至多也用 m 段。</p>
+<p><strong>方法 D：先给答案划界。</strong> 最大化问题先说明任何方案都不能超过某个数，再构造恰好达到它的方案。最小化问题则先求下界。第 10 题的方向段数和第 11 题的每日最低成本分别对应这两种证明。</p>
+<p><strong>方法 E：反悔选择。</strong> 当前前缀第一次出错时，先证明未来的元素救不了当前前缀，再证明已有候选中替换成代价最小的那个不会破坏以前的条件。仅说“优先队列能取最小值”还不是正确性证明。</p>
+<h3 id="三、DFS、DP-和贪心怎样选择？"><a href="#三、DFS、DP-和贪心怎样选择？" class="headerlink" title="三、DFS、DP 和贪心怎样选择？"></a>三、DFS、DP 和贪心怎样选择？</h3><p>假设一件商品可能选，也可能不选。三种做法的区别是如何处理这两条路。</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>如何处理分支</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DFS</td>
+<td>都尝试，只有能证明不会有用时才剪枝</td>
+<td><a href="#dfs-ex-06">论文分配</a></td>
+</tr>
+<tr>
+<td>DP</td>
+<td>状态相同、后续选择相同时合并历史，仍保留不同状态</td>
+<td><a href="#bag-01">0-1 背包</a></td>
+</tr>
+<tr>
+<td>贪心</td>
+<td>有替换或界限证明后，只保留不会损失最优解的决定</td>
+<td><a href="#greedy-06">分数背包</a></td>
+</tr>
+</tbody></table>
+<p><strong>练习判断。</strong> 背包里一件物品能切走半块吗？能切，等重交换就有意义；必须整件拿，换成高单价的小件可能留下填不满的空隙。不要只看到“背包”就选 DP，也不要只看到“单位价值”就选贪心。若很难直接证明，可先用 DFS 穷举几组小数据，拿来找反例。</p>
+<p><a id="greedy-java"></a></p>
+<h3 id="四、Java-中最容易看反的两处代码"><a href="#四、Java-中最容易看反的两处代码" class="headerlink" title="四、Java 中最容易看反的两处代码"></a>四、Java 中最容易看反的两处代码</h3><p><strong>比较器拿到的是数组中的两个元素。</strong> 如果数组类型是 int[][]，x、y 就是两整行，不是行号。比较器返回负数表示 x 在 y 前面，正数表示 y 在前面，0 表示当前规则下并列。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>[][] a = &#123;&#123;<span class="number">3</span>, <span class="number">8</span>&#125;, &#123;<span class="number">1</span>, <span class="number">4</span>&#125;, &#123;<span class="number">2</span>, <span class="number">4</span>&#125;&#125;;</span><br><span class="line"><span class="comment">// 先按结束时间升序；并列时按开始时间升序</span></span><br><span class="line">Arrays.sort(a, (x, y) -&gt; &#123;</span><br><span class="line">    <span class="type">int</span> <span class="variable">cmp</span> <span class="operator">=</span> Integer.compare(x[<span class="number">1</span>], y[<span class="number">1</span>]);</span><br><span class="line">    <span class="keyword">if</span> (cmp != <span class="number">0</span>) <span class="keyword">return</span> cmp;</span><br><span class="line">    <span class="keyword">return</span> Integer.compare(x[<span class="number">0</span>], y[<span class="number">0</span>]);</span><br><span class="line">&#125;);</span><br><span class="line"><span class="comment">// 结果：[[1, 4], [2, 4], [3, 8]]</span></span><br></pre></td></tr></table></figure>
+
+<p>若要按价值 v 除以重量 w 降序，不要直接做整数除法。对于 (w&#x3D;3,v&#x3D;5) 和 (w&#x3D;2,v&#x3D;3)，整数相除都得到 1。交叉相乘得到 5×2&#x3D;10 大于 3×3&#x3D;9，第一件的真实单位价值才是更高的。乘之前转 long，别等 int 溢出后再转。</p>
+<p><strong>堆顶与保留的元素经常是相反的。</strong> 两个模板都只需 import java.util.*。offer 加入，peek 查看堆顶，poll 取出并删除堆顶。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">PriorityQueue&lt;Integer&gt; big = <span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">PriorityQueue&lt;Integer&gt; small = <span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;(Comparator.reverseOrder());</span><br><span class="line"><span class="type">int</span> <span class="variable">k</span> <span class="operator">=</span> <span class="number">2</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> x : <span class="keyword">new</span> <span class="title class_">int</span>[]&#123;<span class="number">4</span>, <span class="number">1</span>, <span class="number">7</span>&#125;) &#123;</span><br><span class="line">    big.offer(x);</span><br><span class="line">    <span class="keyword">if</span> (big.size() &gt; k) big.poll();     <span class="comment">// 淘汰最小的</span></span><br><span class="line">    small.offer(x);</span><br><span class="line">    <span class="keyword">if</span> (small.size() &gt; k) small.poll(); <span class="comment">// 淘汰最大的</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>新数</th>
+<th>big 留最大的两个</th>
+<th>small 留最小的两个</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4</td>
+<td>[4]</td>
+<td>[4]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>[1,4]</td>
+<td>[1,4]</td>
+</tr>
+<tr>
+<td>7</td>
+<td>删除 1，剩 [4,7]</td>
+<td>删除 7，剩 [1,4]</td>
+</tr>
+</tbody></table>
+<p>big 用小根堆，peek 得到 4，即最大的两个数里较小的那个。small 用大根堆，peek 也得到 4，它在这里是最小的两个数里较大的那个。表格按数值排好方便阅读，堆本身不是有序数组。</p>
+<h3 id="五、逐题跟着程序走"><a href="#五、逐题跟着程序走" class="headerlink" title="五、逐题跟着程序走"></a>五、逐题跟着程序走</h3><p>每题先给去掉输入和调试的核心方法，再给可独立运行的完整 Java 程序。示例默认正整数输入与中间结果不超过代码中的数据类型范围。下载解压后进入相应编号目录，运行 <code>javac -encoding UTF-8 Main.java</code> 编译，<code>java Main</code> 只输出答案，<code>java Main trace</code> 会额外向标准错误流打印变量变化。粘贴对应样例即可复现。复杂度不计调试输出。</p>
+<p>排序题会先给出排序后的数组，之后若没有写回数组，就只跟踪指针、边界或累计值。堆题会展示加入和取出后的候选集合。每份程序还配有一组补充测试。</p>
+<p><a id="greedy-01"></a></p>
+<h3 id="贪心-01-基础匹配｜分发饼干"><a href="#贪心-01-基础匹配｜分发饼干" class="headerlink" title="贪心 01　基础匹配｜分发饼干"></a>贪心 01　基础匹配｜分发饼干</h3><p><strong>例题与输入</strong>　第一行是孩子数 n 和饼干数 m，第二行给每个孩子的最低需求，第三行给每块饼干的大小。一个孩子最多拿一块，一块饼干最多给一人。问最多能满足几人。</p>
+<p><strong>怎么判断</strong>　每次匹配只看是否达到门槛，满足任何一个孩子都只加 1。将两组数据升序排列，用能满足最小需求的最小饼干。</p>
+<p><strong>为什么正确</strong>　若最小饼干连需求最小的孩子都喂不饱，留给其他人也没用。否则看一个最优分配：若最小孩子拿了更大的饼干，而最小饼干给了别人，就交换两块。别人拿到更大的仍能满足。如果有一方闲置，重新分配也不会减少人数。因此总有一个最优方案包含当前配对。移除这一对，剩下的问题不变。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] need,<span class="type">int</span>[] cookie)</span> &#123;</span><br><span class="line">    Arrays.sort(need);</span><br><span class="line">    Arrays.sort(cookie);</span><br><span class="line">    <span class="type">int</span> i=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>;j&lt;cookie.length &amp;&amp; i&lt;need.length;j++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (cookie[j]&gt;=need[i]) i++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> i;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">3 4</span><br><span class="line">4 2 3</span><br><span class="line">3 1 5 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 01 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] need,<span class="type">int</span>[] cookie)</span> &#123;</span><br><span class="line">        Arrays.sort(need);</span><br><span class="line">        Arrays.sort(cookie);</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;需求=&quot;</span>+Arrays.toString(need)+<span class="string">&quot; 饼干=&quot;</span>+Arrays.toString(cookie));</span><br><span class="line">        <span class="type">int</span> i=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>;j&lt;cookie.length &amp;&amp; i&lt;need.length;j++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.print(<span class="string">&quot;j=&quot;</span>+j+<span class="string">&quot; 比较 &quot;</span>+cookie[j]+<span class="string">&quot; 和 need[&quot;</span>+i+<span class="string">&quot;]=&quot;</span>+need[i]);</span><br><span class="line">            <span class="keyword">if</span> (cookie[j]&gt;=need[i]) i++;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot; 满足人数=&quot;</span>+i);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> i;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read(),m=read();</span><br><span class="line">        <span class="type">int</span>[] need=<span class="keyword">new</span> <span class="title class_">int</span>[n],cookie=<span class="keyword">new</span> <span class="title class_">int</span>[m];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) need[i]=read();</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;m;i++) cookie[i]=read();</span><br><span class="line">        System.out.println(solve(need,cookie));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>排序后 need&#x3D;[2,3,4]，cookie&#x3D;[1,2,3,5]。i 同时表示已满足人数和下一个孩子下标。</p>
+<table>
+<thead>
+<tr>
+<th>j</th>
+<th align="right">饼干</th>
+<th align="right">需求</th>
+<th>决定</th>
+<th>i 的变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td>太小，只移动饼干指针</td>
+<td>0 → 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td>刚好满足</td>
+<td>0 → 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>刚好满足</td>
+<td>1 → 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td>满足最后一个孩子</td>
+<td>2 → 3</td>
+</tr>
+</tbody></table>
+<p>数组只在排序时发生变化。之后移动 i、j 就表示从剩余问题里删掉元素，不需要真的删除数组内容。</p>
+<details>
+<summary>贪心 01 · 逐步运行记录（5 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">需求=[2, 3, 4] 饼干=[1, 2, 3, 5]</span><br><span class="line">j=0 比较 1 和 need[0]=2 满足人数=0</span><br><span class="line">j=1 比较 2 和 need[0]=2 满足人数=1</span><br><span class="line">j=2 比较 3 和 need[1]=3 满足人数=2</span><br><span class="line">j=3 比较 5 和 need[2]=4 满足人数=3</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n + m log m)。如果满足不同孩子的收益不同，就不能只按人数来证明。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-02"></a></p>
+<h3 id="贪心-02-排序贪心｜怎样让排队总等待时间最短？"><a href="#贪心-02-排序贪心｜怎样让排队总等待时间最短？" class="headerlink" title="贪心 02　排序贪心｜怎样让排队总等待时间最短？"></a>贪心 02　排序贪心｜怎样让排队总等待时间最短？</h3><p><strong>例题与输入</strong>　一个窗口，所有人同时到达。第一行 n，第二行 n 个正服务时长。一个人的等待时间不包括自己的服务时间。求所有人的等待时间之和的最小值。</p>
+<p><strong>怎么判断</strong>　每个人多等一分钟的损失相同，而且先服务的人会让后面所有人等待。服务时间从小到大排。</p>
+<p><strong>为什么正确</strong>　只看相邻的两个人，进入这段之前已过去 T 分钟。若 A 用时 a，B 用时 b，A 先时两人的等待和是 T+(T+a)，B 先则是 T+(T+b)。两者之后的人都从 T+a+b 开始，不受交换影响。只要 a&gt;b，交换就能减少 a−b。一直消除逆序对，最后就是升序。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">    Arrays.sort(a);</span><br><span class="line">    <span class="type">long</span> time=<span class="number">0</span>,total=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> t:a) &#123;</span><br><span class="line">        total+=time;</span><br><span class="line">        time+=t;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> total;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">4</span><br><span class="line">4 1 3 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">10</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 02 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">        Arrays.sort(a);</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;排队顺序=&quot;</span>+Arrays.toString(a));</span><br><span class="line">        <span class="type">long</span> time=<span class="number">0</span>,total=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> t:a) &#123;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.print(<span class="string">&quot;服务=&quot;</span>+t+<span class="string">&quot; 开始=&quot;</span>+time);</span><br><span class="line">            total+=time;</span><br><span class="line">            time+=t;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot; 结束=&quot;</span>+time+<span class="string">&quot; 总等待=&quot;</span>+total);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> total;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=read();</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>原顺序 [4,1,3,2] 的等待时间是 [0,4,5,8]，合计 17。排序后 [1,2,3,4]：</p>
+<table>
+<thead>
+<tr>
+<th align="right">服务时长</th>
+<th align="right">处理前 time</th>
+<th>total 先加等待时间</th>
+<th align="right">time 再加服务时长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">0</td>
+<td>0+0&#x3D;0</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">1</td>
+<td>0+1&#x3D;1</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>1+3&#x3D;4</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">6</td>
+<td>4+6&#x3D;10</td>
+<td align="right">10</td>
+</tr>
+</tbody></table>
+<p>两个变量最后碰巧都是 10，含义却不同。如果先增加 time 再加到 total，上例会得到完成时间之和 20。</p>
+<details>
+<summary>贪心 02 · 逐步运行记录（5 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">排队顺序=[1, 2, 3, 4]</span><br><span class="line">服务=1 开始=0 结束=1 总等待=0</span><br><span class="line">服务=2 开始=1 结束=3 总等待=1</span><br><span class="line">服务=3 开始=3 结束=6 总等待=4</span><br><span class="line">服务=4 开始=6 结束=10 总等待=10</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)。不同人的每分钟损失不一样时，转到第 07 题。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-03"></a></p>
+<h3 id="贪心-03-区间选择｜活动安排为什么选结束最早的？"><a href="#贪心-03-区间选择｜活动安排为什么选结束最早的？" class="headerlink" title="贪心 03　区间选择｜活动安排为什么选结束最早的？"></a>贪心 03　区间选择｜活动安排为什么选结束最早的？</h3><p><strong>例题与输入</strong>　第一行 n，之后每行一个活动的开始、结束时间，开始严格早于结束。只有一个教室，前一个结束时下一个可以立刻开始。求最多参加多少个活动。</p>
+<p><strong>怎么判断</strong>　每个活动价值相同，选中后只需要知道教室什么时候空出来。按结束时间升序，从中选第一个能接上的活动。</p>
+<p><strong>为什么正确</strong>　设某个最优安排的第一个活动是 A，贪心选 G。因为 G 结束不晚于 A，原来能接在 A 后面的活动仍然可以接在 G 后面。把 A 换成 G 后活动数不变。对余下空闲时段反复使用同样的理由。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a)</span> &#123;</span><br><span class="line">    Arrays.sort(a,(x,y)-&gt;Integer.compare(x[<span class="number">1</span>],y[<span class="number">1</span>]));</span><br><span class="line">    <span class="type">int</span> end=Integer.MIN_VALUE,count=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>[] p:a) &#123;</span><br><span class="line">        <span class="type">boolean</span> take=p[<span class="number">0</span>]&gt;=end;</span><br><span class="line">        <span class="keyword">if</span> (take) &#123;</span><br><span class="line">            end=p[<span class="number">1</span>];</span><br><span class="line">            count++;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> count;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">5</span><br><span class="line">1 6</span><br><span class="line">5 7</span><br><span class="line">2 3</span><br><span class="line">4 6</span><br><span class="line">3 5</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 03 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a)</span> &#123;</span><br><span class="line">        Arrays.sort(a,(x,y)-&gt;Integer.compare(x[<span class="number">1</span>],y[<span class="number">1</span>]));</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;按结束时间排序=&quot;</span>+Arrays.deepToString(a));</span><br><span class="line">        <span class="type">int</span> end=Integer.MIN_VALUE,count=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] p:a) &#123;</span><br><span class="line">            <span class="type">boolean</span> take=p[<span class="number">0</span>]&gt;=end;</span><br><span class="line">            <span class="keyword">if</span> (take) &#123;</span><br><span class="line">                end=p[<span class="number">1</span>];</span><br><span class="line">                count++;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(Arrays.toString(p)+<span class="string">&quot; 接受=&quot;</span>+take+<span class="string">&quot; end=&quot;</span>+end+<span class="string">&quot; count=&quot;</span>+count);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> count;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read();</span><br><span class="line">        <span class="type">int</span>[][] a=<span class="keyword">new</span> <span class="title class_">int</span>[n][<span class="number">2</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            row[<span class="number">0</span>]=read();</span><br><span class="line">            row[<span class="number">1</span>]=read();</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<table>
+<thead>
+<tr>
+<th>排序后逐个读</th>
+<th>判断</th>
+<th align="right">end</th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[2,3)</td>
+<td>教室空闲，选</td>
+<td align="right">3</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>[3,5)</td>
+<td>3≥3，选</td>
+<td align="right">5</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>[1,6)</td>
+<td>1&lt;5，跳过</td>
+<td align="right">5</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>[4,6)</td>
+<td>4&lt;5，跳过</td>
+<td align="right">5</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>[5,7)</td>
+<td>5≥5，选</td>
+<td align="right">7</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>若先选开始最早的 [1,6)，剩下活动没有一个能接上，只能参加 1 个。跳过活动时不要更新 end。</p>
+<details>
+<summary>贪心 03 · 逐步运行记录（6 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">按结束时间排序=[[2, 3], [3, 5], [1, 6], [4, 6], [5, 7]]</span><br><span class="line">[2, 3] 接受=true end=3 count=1</span><br><span class="line">[3, 5] 接受=true end=5 count=2</span><br><span class="line">[1, 6] 接受=false end=5 count=2</span><br><span class="line">[4, 6] 接受=false end=5 count=2</span><br><span class="line">[5, 7] 接受=true end=7 count=3</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)。若不同活动有不同收入，最早结束可能丢掉高收益活动，需要比较选和不选的总收益。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-04"></a></p>
+<h3 id="贪心-04-区间覆盖｜为什么反而要把右端点推得最远？"><a href="#贪心-04-区间覆盖｜为什么反而要把右端点推得最远？" class="headerlink" title="贪心 04　区间覆盖｜为什么反而要把右端点推得最远？"></a>贪心 04　区间覆盖｜为什么反而要把右端点推得最远？</h3><p><strong>例题与输入</strong>　第一行 n、L、R，L&lt;R。之后 n 行是闭区间的左右端点，问覆盖整个连续区间 [L,R] 至少用几段。有缺口输出 −1。</p>
+<p><strong>怎么判断</strong>　本题要覆盖所有位置，不是选最多场活动。当前已连续覆盖到 reach，只能从左端点不大于 reach 的区间里选，取右端点最大的。</p>
+<p><strong>为什么正确</strong>　假设某种最少段数的延伸方案，下一段只能到 p。贪心可到 far，且 far≥p。替换后原来已覆盖的部分没有缺口，后面的段仍能接上，甚至可能有些段不再需要。反过来，如果所有可接的区间都不能越过 reach，剩余区间起点又在它右边，就一定存在缺口。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a,<span class="type">int</span> L,<span class="type">int</span> R)</span> &#123;</span><br><span class="line">    Arrays.sort(a,(x,y)-&gt;Integer.compare(x[<span class="number">0</span>],y[<span class="number">0</span>]));</span><br><span class="line">    <span class="type">int</span> i=<span class="number">0</span>,reach=L,ans=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (reach&lt;R) &#123;</span><br><span class="line">        <span class="type">int</span> far=reach;</span><br><span class="line">        <span class="keyword">while</span> (i&lt;a.length &amp;&amp; a[i][<span class="number">0</span>]&lt;=reach) &#123;</span><br><span class="line">            far=Math.max(far,a[i][<span class="number">1</span>]);</span><br><span class="line">            i++;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (far==reach) &#123;</span><br><span class="line">            <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        reach=far;</span><br><span class="line">        ans++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">5 0 10</span><br><span class="line">4 8</span><br><span class="line">0 3</span><br><span class="line">7 10</span><br><span class="line">0 5</span><br><span class="line">3 6</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 04 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a,<span class="type">int</span> L,<span class="type">int</span> R)</span> &#123;</span><br><span class="line">        Arrays.sort(a,(x,y)-&gt;Integer.compare(x[<span class="number">0</span>],y[<span class="number">0</span>]));</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;按起点排序=&quot;</span>+Arrays.deepToString(a));</span><br><span class="line">        <span class="type">int</span> i=<span class="number">0</span>,reach=L,ans=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">while</span> (reach&lt;R) &#123;</span><br><span class="line">            <span class="type">int</span> far=reach;</span><br><span class="line">            <span class="keyword">while</span> (i&lt;a.length &amp;&amp; a[i][<span class="number">0</span>]&lt;=reach) &#123;</span><br><span class="line">                far=Math.max(far,a[i][<span class="number">1</span>]);</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; reach=&quot;</span>+reach+<span class="string">&quot; far=&quot;</span>+far);</span><br><span class="line">                i++;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (far==reach) &#123;</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;无法延伸&quot;</span>);</span><br><span class="line">                <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">            &#125;</span><br><span class="line">            reach=far;</span><br><span class="line">            ans++;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;确定一段 reach=&quot;</span>+reach+<span class="string">&quot; ans=&quot;</span>+ans);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> ans;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read(),L=read(),R=read();</span><br><span class="line">        <span class="type">int</span>[][] a=<span class="keyword">new</span> <span class="title class_">int</span>[n][<span class="number">2</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            row[<span class="number">0</span>]=read();</span><br><span class="line">            row[<span class="number">1</span>]=read();</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(solve(a,L,R));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>排序后 [[0,3],[0,5],[3,6],[4,8],[7,10]]。reach 是本轮开始时已覆盖的边界，far 是试选时的最远边界。</p>
+<ol>
+<li>reach&#x3D;0，i 从 0 到 2，far 依次变成 3、5。只确定一段，reach&#x3D;5，ans&#x3D;1。</li>
+<li>reach&#x3D;5，i 从 2 到 4，读 [3,6]、[4,8]，far 从 5 变 6 再变 8。reach&#x3D;8，ans&#x3D;2。</li>
+<li>reach&#x3D;8，读 [7,10]，i&#x3D;5，reach&#x3D;10，ans&#x3D;3。以前扫过的区间都到不了更远，所以 i 不回退。</li>
+</ol>
+<p>如果把内层条件写成起点不超过 far，刚延伸出的边界会立刻参与下一次接力，可能把三段错算成一段。</p>
+<details>
+<summary>贪心 04 · 逐步运行记录（9 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">按起点排序=[[0, 3], [0, 5], [3, 6], [4, 8], [7, 10]]</span><br><span class="line">i=0 reach=0 far=3</span><br><span class="line">i=1 reach=0 far=5</span><br><span class="line">确定一段 reach=5 ans=1</span><br><span class="line">i=2 reach=5 far=6</span><br><span class="line">i=3 reach=5 far=8</span><br><span class="line">确定一段 reach=8 ans=2</span><br><span class="line">i=4 reach=8 far=10</span><br><span class="line">确定一段 reach=10 ans=3</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)，排序后只扫描一遍。连续区间不能把 reach+1 当成下一个可接位置。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-05"></a></p>
+<h3 id="贪心-05-双指针｜救生艇先安排谁？"><a href="#贪心-05-双指针｜救生艇先安排谁？" class="headerlink" title="贪心 05　双指针｜救生艇先安排谁？"></a>贪心 05　双指针｜救生艇先安排谁？</h3><p><strong>例题与输入</strong>　第一行人数 n、每艘船的载重上限，第二行给每个人的体重。每人均不超重，每艘船最多两人，求最少船数。</p>
+<p><strong>怎么判断</strong>　先处理最重的人。若能与最轻者同船就配对，否则最重者单独走。排序后只需要左右两个指针。</p>
+<p><strong>为什么正确</strong>　最重者连最轻者都带不上，就不可能和其他人一起走。若能同船，设最重者原配 A，最轻者原配 B。改成最重与最轻同船，A 与 B 同船也安全，因为 B 不重于最重者，A+B 不超过原来的 A+最重者。若原来有人单独坐船，改配后让被换下的人单独走即可，船数也不会增加。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a,<span class="type">int</span> limit)</span> &#123;</span><br><span class="line">    Arrays.sort(a);</span><br><span class="line">    <span class="type">int</span> l=<span class="number">0</span>,r=a.length-<span class="number">1</span>,boats=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (l&lt;=r) &#123;</span><br><span class="line">        <span class="type">boolean</span> pair=l&lt;r &amp;&amp; (<span class="type">long</span>)a[l]+a[r]&lt;=limit;</span><br><span class="line">        <span class="keyword">if</span> (pair) l++;</span><br><span class="line">        r--;</span><br><span class="line">        boats++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> boats;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">5 5</span><br><span class="line">4 2 1 5 3</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 05 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a,<span class="type">int</span> limit)</span> &#123;</span><br><span class="line">        Arrays.sort(a);</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;体重=&quot;</span>+Arrays.toString(a));</span><br><span class="line">        <span class="type">int</span> l=<span class="number">0</span>,r=a.length-<span class="number">1</span>,boats=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">while</span> (l&lt;=r) &#123;</span><br><span class="line">            <span class="type">boolean</span> pair=l&lt;r &amp;&amp; (<span class="type">long</span>)a[l]+a[r]&lt;=limit;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.print(<span class="string">&quot;l=&quot;</span>+l+<span class="string">&quot; r=&quot;</span>+r+<span class="string">&quot; 同船=&quot;</span>+pair);</span><br><span class="line">            <span class="keyword">if</span> (pair) l++;</span><br><span class="line">            r--;</span><br><span class="line">            boats++;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot; 更新后 l=&quot;</span>+l+<span class="string">&quot; r=&quot;</span>+r+<span class="string">&quot; boats=&quot;</span>+boats);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> boats;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read(),limit=read();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=read();</span><br><span class="line">        System.out.println(solve(a,limit));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>数组变成 [1,2,3,4,5]，之后数组不再变化。只有下标 l 到 r 的人还没走。</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>原 (l,r)</th>
+<th>上船的人</th>
+<th>新 (l,r)</th>
+<th align="right">boats</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>(0,4)</td>
+<td>1+5 超重，5 单独走</td>
+<td>(0,3)</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(0,3)</td>
+<td>1 和 4</td>
+<td>(1,2)</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(1,2)</td>
+<td>2 和 3</td>
+<td>(2,1)</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>外层用 l≤r 是因为最后只剩一个人也需要一艘船；配对前用 l&lt;r，防止把这个人算两遍。</p>
+<details>
+<summary>贪心 05 · 逐步运行记录（4 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">体重=[1, 2, 3, 4, 5]</span><br><span class="line">l=0 r=4 同船=false 更新后 l=0 r=3 boats=1</span><br><span class="line">l=0 r=3 同船=true 更新后 l=1 r=2 boats=2</span><br><span class="line">l=1 r=2 同船=true 更新后 l=2 r=1 boats=3</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)。若每船最多三人，上面的两两交换证明就不够了。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-06"></a></p>
+<h3 id="贪心-06-比值贪心｜分数背包为何可以按单位价值排序？"><a href="#贪心-06-比值贪心｜分数背包为何可以按单位价值排序？" class="headerlink" title="贪心 06　比值贪心｜分数背包为何可以按单位价值排序？"></a>贪心 06　比值贪心｜分数背包为何可以按单位价值排序？</h3><p><strong>例题与输入</strong>　第一行 n、容量 B，之后每行给正重量和非负价值。物品可以切分，价值按重量等比例计算。求最大价值，输出两位小数。</p>
+<p><strong>怎么判断</strong>　每一单位容量可以自由分配。按单位重量价值从高到低拿，优先拿整件，最后一件可能只取一部分。</p>
+<p><strong>为什么正确</strong>　假如方案仍有高单价物品没取完，却取了低单价物品，就把低价部分换成等重的高价部分。重量不变，价值不减。一直换到前面的高单价物品取完或背包装满，就得到贪心解。交换成立的前提是可以取任意重量。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">double</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a,<span class="type">int</span> left)</span> &#123;</span><br><span class="line">    Arrays.sort(a,(x,y)-&gt;Long.compare((<span class="type">long</span>)y[<span class="number">1</span>]*x[<span class="number">0</span>],(<span class="type">long</span>)x[<span class="number">1</span>]*y[<span class="number">0</span>]));</span><br><span class="line">    <span class="type">double</span> total=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>[] p:a) &#123;</span><br><span class="line">        <span class="keyword">if</span> (left==<span class="number">0</span>) <span class="keyword">break</span>;</span><br><span class="line">        <span class="type">int</span> take=Math.min(left,p[<span class="number">0</span>]);</span><br><span class="line">        total+=(<span class="type">double</span>)take*p[<span class="number">1</span>]/p[<span class="number">0</span>];</span><br><span class="line">        left-=take;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> total;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">3 50</span><br><span class="line">30 120</span><br><span class="line">10 60</span><br><span class="line">20 100</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">240.00</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 06 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">double</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a,<span class="type">int</span> left)</span> &#123;</span><br><span class="line">        Arrays.sort(a,(x,y)-&gt;Long.compare((<span class="type">long</span>)y[<span class="number">1</span>]*x[<span class="number">0</span>],(<span class="type">long</span>)x[<span class="number">1</span>]*y[<span class="number">0</span>]));</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;按单价降序=&quot;</span>+Arrays.deepToString(a));</span><br><span class="line">        <span class="type">double</span> total=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] p:a) &#123;</span><br><span class="line">            <span class="keyword">if</span> (left==<span class="number">0</span>) <span class="keyword">break</span>;</span><br><span class="line">            <span class="type">int</span> take=Math.min(left,p[<span class="number">0</span>]);</span><br><span class="line">            total+=(<span class="type">double</span>)take*p[<span class="number">1</span>]/p[<span class="number">0</span>];</span><br><span class="line">            left-=take;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;取重量=&quot;</span>+take+<span class="string">&quot; 剩余=&quot;</span>+left+<span class="string">&quot; 总价值=&quot;</span>+total);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> total;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read(),B=read();</span><br><span class="line">        <span class="type">int</span>[][] a=<span class="keyword">new</span> <span class="title class_">int</span>[n][<span class="number">2</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            row[<span class="number">0</span>]=read();</span><br><span class="line">            row[<span class="number">1</span>]=read();</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.printf(Locale.ROOT,<span class="string">&quot;%.2f%n&quot;</span>,solve(a,B));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>排序后是 [(10,60),(20,100),(30,120)]，单位价值分别为 6、5、4。</p>
+<ol>
+<li>left&#x3D;50，第一件拿 10，剩 40，total&#x3D;60。</li>
+<li>第二件拿 20，剩 20，total&#x3D;60+100&#x3D;160。</li>
+<li>最后一件只拿 20，增加 120×20÷30&#x3D;80，剩 0，total&#x3D;240。</li>
+</ol>
+<p><strong>只改一个条件就能推翻贪心。</strong> 若不准切分，照这个顺序会拿 10 和 20，得到 160；实际选 20 和 30 能得到 220。此时要改用 <a href="#bag-01">0-1 背包</a>。</p>
+<details>
+<summary>贪心 06 · 逐步运行记录（4 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">按单价降序=[[10, 60], [20, 100], [30, 120]]</span><br><span class="line">取重量=10 剩余=40 总价值=60.0</span><br><span class="line">取重量=20 剩余=20 总价值=160.0</span><br><span class="line">取重量=20 剩余=0 总价值=240.0</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)。比较器用交叉相乘比较正分母的分数，计算收入时则要先转 double。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-07"></a></p>
+<h3 id="贪心-07-相邻交换｜攻防战该先处理损失大的人吗？"><a href="#贪心-07-相邻交换｜攻防战该先处理损失大的人吗？" class="headerlink" title="贪心 07　相邻交换｜攻防战该先处理损失大的人吗？"></a>贪心 07　相邻交换｜攻防战该先处理损失大的人吗？</h3><p><strong>例题与输入</strong>　第一行 n，之后每行 c、a。c 为每分钟损失。本题原截图的攻击时长与输入不一致，下面沿用原笔记的样例假设：防守和攻击各需 a 分钟，故总时长 t&#x3D;2a。开始处理即停止该人的损失。若正式题面另给 s，应将时长改为 a+s 并按实际格式读入。</p>
+<p><strong>怎么判断</strong>　每个人都有等待损失速度 c 和处理时长 t。排序时既不能只看 c，也不能只看 t。比较相邻两人的额外损失，按 c&#x2F;t 从大到小排。</p>
+<p><strong>为什么正确</strong>　若 A 先做，B 多等 tA 分钟，增加 tA×cB；若 B 先做，增加 tB×cA。之前已经等待的费用相同，后面的人也都要等 tA+tB。只要 tA×cB≤tB×cA，就可以把 A 放在 B 前且不增加损失。消掉所有这样的逆序对就得到最优顺序。这个证明并不依赖 t 一定等于 2a。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] jobs)</span> &#123;</span><br><span class="line">    <span class="comment">// 每行已经转换成 [每分钟损失, 总时长]</span></span><br><span class="line">    Arrays.sort(jobs,(x,y)-&gt;Long.compare((<span class="type">long</span>)x[<span class="number">1</span>]*y[<span class="number">0</span>],(<span class="type">long</span>)y[<span class="number">1</span>]*x[<span class="number">0</span>]));</span><br><span class="line">    <span class="type">long</span> time=<span class="number">0</span>,loss=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>[] job:jobs) &#123;</span><br><span class="line">        <span class="type">long</span> extra=time*job[<span class="number">0</span>];</span><br><span class="line">        loss+=extra;</span><br><span class="line">        time+=job[<span class="number">1</span>];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> loss;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">3</span><br><span class="line">9 5</span><br><span class="line">5 1</span><br><span class="line">2 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">42</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 07 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] jobs)</span> &#123;</span><br><span class="line">        <span class="comment">// 每行已经转换成 [每分钟损失, 总时长]</span></span><br><span class="line">        Arrays.sort(jobs,(x,y)-&gt;Long.compare((<span class="type">long</span>)x[<span class="number">1</span>]*y[<span class="number">0</span>],(<span class="type">long</span>)y[<span class="number">1</span>]*x[<span class="number">0</span>]));</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;顺序 [c,t]=&quot;</span>+Arrays.deepToString(jobs));</span><br><span class="line">        <span class="type">long</span> time=<span class="number">0</span>,loss=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] job:jobs) &#123;</span><br><span class="line">            <span class="type">long</span> extra=time*job[<span class="number">0</span>];</span><br><span class="line">            loss+=extra;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;开始=&quot;</span>+time+<span class="string">&quot; 增加=&quot;</span>+extra+<span class="string">&quot; 总损失=&quot;</span>+loss);</span><br><span class="line">            time+=job[<span class="number">1</span>];</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> loss;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read();</span><br><span class="line">        <span class="type">int</span>[][] a=<span class="keyword">new</span> <span class="title class_">int</span>[n][<span class="number">2</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            row[<span class="number">0</span>]=read();</span><br><span class="line">            row[<span class="number">1</span>]=<span class="number">2</span>*read(); <span class="comment">// 本例假设 t=2a</span></span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>转换为 [c,t] 后是 A&#x3D;[9,10]、B&#x3D;[5,2]、C&#x3D;[2,4]。让 A 先做会让 B 多损失 10×5&#x3D;50；让 B 先做只会让 A 多损失 2×9&#x3D;18。尽管 A 损失速度高，仍要先处理 B。</p>
+<table>
+<thead>
+<tr>
+<th>处理对象</th>
+<th align="right">开始时间</th>
+<th align="right">本人损失</th>
+<th align="right">累计损失</th>
+<th align="right">下一人开始时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td align="right">0</td>
+<td align="right">0×5&#x3D;0</td>
+<td align="right">0</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>A</td>
+<td align="right">2</td>
+<td align="right">2×9&#x3D;18</td>
+<td align="right">18</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>C</td>
+<td align="right">12</td>
+<td align="right">12×2&#x3D;24</td>
+<td align="right">42</td>
+<td align="right">16</td>
+</tr>
+</tbody></table>
+<p>若只按 c 排序，顺序是 A、B、C，总损失为 0+50+24&#x3D;74。注意先算损失再加处理时长，因为开始处理就停止损失。</p>
+<details>
+<summary>贪心 07 · 逐步运行记录（4 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">顺序 [c,t]=[[5, 2], [9, 10], [2, 4]]</span><br><span class="line">开始=0 增加=0 总损失=0</span><br><span class="line">开始=2 增加=18 总损失=18</span><br><span class="line">开始=12 增加=24 总损失=42</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)。本例假设单个总时长在 int 范围内，累计损失在 long 范围内。所有 c 相同就退化为第 02 题。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-08"></a></p>
+<h3 id="贪心-08-反悔贪心｜星号替换为什么只在前缀出错时改？"><a href="#贪心-08-反悔贪心｜星号替换为什么只在前缀出错时改？" class="headerlink" title="贪心 08　反悔贪心｜星号替换为什么只在前缀出错时改？"></a>贪心 08　反悔贪心｜星号替换为什么只在前缀出错时改？</h3><p><strong>例题与输入</strong>　输入一行由 o、x、星号组成的串。每颗星对应一行 a、b，分别为填 o、x 的费用。任意前缀都要满足 o 不少于 x，最后两者相等，求最小费用。无解输出 −1。</p>
+<p><strong>怎么判断</strong>　先把每颗星当成 x，记下改成 o 需要补的差价 a−b。某个前缀第一次不够用时，只有已经出现的星号能救它。用小根堆选差价最低的一个。</p>
+<p><strong>为什么正确</strong>　设已有贪心改动在某个最优解里都被保留。现在余额为负，这个最优解必须在当前前缀中另外改至少一颗星。若它没选堆中最便宜的那颗，就把它选的某颗换成最便宜的。当前之前的前缀只靠先前已确定的改动就已合法，额外改动只会增加余额；当前及之后的改动总数不变，费用不会更高。若最优解已经选了它，则无需交换。最终平衡还固定了必须修改的总次数，所以即使差价为负也不能随意多改。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(String s,<span class="type">int</span>[][] price)</span> &#123;</span><br><span class="line">    PriorityQueue&lt;Integer&gt; q=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">    <span class="type">int</span> b=<span class="number">0</span>,k=<span class="number">0</span>;</span><br><span class="line">    <span class="type">long</span> cost=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;s.length();i++) &#123;</span><br><span class="line">        <span class="type">char</span> c=s.charAt(i);</span><br><span class="line">        <span class="keyword">if</span> (c==<span class="string">&#x27;o&#x27;</span>) b++;</span><br><span class="line">        <span class="keyword">else</span> &#123;</span><br><span class="line">            b--;</span><br><span class="line">            <span class="keyword">if</span> (c==<span class="string">&#x27;*&#x27;</span>) &#123;</span><br><span class="line">                <span class="type">int</span>[] p=price[k++];</span><br><span class="line">                cost+=p[<span class="number">1</span>];</span><br><span class="line">                q.offer(p[<span class="number">0</span>]-p[<span class="number">1</span>]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (b&lt;<span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (q.isEmpty()) <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">            <span class="type">int</span> delta=q.poll();</span><br><span class="line">            cost+=delta;</span><br><span class="line">            b+=<span class="number">2</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> b==<span class="number">0</span> ? cost : -<span class="number">1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">o**x</span><br><span class="line">1 2</span><br><span class="line">3 5</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">5</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 08 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> String <span class="title function_">view</span><span class="params">(PriorityQueue&lt;Integer&gt; q)</span> &#123;</span><br><span class="line">        Integer[] a=q.toArray(<span class="keyword">new</span> <span class="title class_">Integer</span>[<span class="number">0</span>]);</span><br><span class="line">        Arrays.sort(a);</span><br><span class="line">        <span class="keyword">return</span> Arrays.toString(a);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(String s,<span class="type">int</span>[][] price)</span> &#123;</span><br><span class="line">        PriorityQueue&lt;Integer&gt; q=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">        <span class="type">int</span> b=<span class="number">0</span>,k=<span class="number">0</span>;</span><br><span class="line">        <span class="type">long</span> cost=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;s.length();i++) &#123;</span><br><span class="line">            <span class="type">char</span> c=s.charAt(i);</span><br><span class="line">            <span class="keyword">if</span> (c==<span class="string">&#x27;o&#x27;</span>) b++;</span><br><span class="line">            <span class="keyword">else</span> &#123;</span><br><span class="line">                b--;</span><br><span class="line">                <span class="keyword">if</span> (c==<span class="string">&#x27;*&#x27;</span>) &#123;</span><br><span class="line">                    <span class="type">int</span>[] p=price[k++];</span><br><span class="line">                    cost+=p[<span class="number">1</span>];</span><br><span class="line">                    q.offer(p[<span class="number">0</span>]-p[<span class="number">1</span>]);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; b=&quot;</span>+b+<span class="string">&quot; k=&quot;</span>+k+<span class="string">&quot; cost=&quot;</span>+cost+<span class="string">&quot; 候选=&quot;</span>+view(q));</span><br><span class="line">            <span class="keyword">if</span> (b&lt;<span class="number">0</span>) &#123;</span><br><span class="line">                <span class="keyword">if</span> (q.isEmpty()) <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">                <span class="type">int</span> delta=q.poll();</span><br><span class="line">                cost+=delta;</span><br><span class="line">                b+=<span class="number">2</span>;</span><br><span class="line">                <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;修改差价=&quot;</span>+delta+<span class="string">&quot; b=&quot;</span>+b+<span class="string">&quot; cost=&quot;</span>+cost+<span class="string">&quot; 剩余=&quot;</span>+view(q));</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> b==<span class="number">0</span> ? cost : -<span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        in.wordChars(<span class="number">42</span>,<span class="number">42</span>);</span><br><span class="line">        in.nextToken();</span><br><span class="line">        String s=in.sval;</span><br><span class="line">        <span class="keyword">if</span> (s==<span class="literal">null</span>) s=String.valueOf((<span class="type">char</span>)in.ttype);</span><br><span class="line">        <span class="type">int</span>[][] price=<span class="keyword">new</span> <span class="title class_">int</span>[s.length()][<span class="number">2</span>];</span><br><span class="line">        <span class="type">int</span> k=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">char</span> c:s.toCharArray()) &#123;</span><br><span class="line">            <span class="keyword">if</span> (c==<span class="string">&#x27;*&#x27;</span>) &#123;</span><br><span class="line">                price[k][<span class="number">0</span>]=read();</span><br><span class="line">                price[k++][<span class="number">1</span>]=read();</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(solve(s,price));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>b 是 o 的数量减 x 的数量。把 x 改成 o，贡献从 −1 变为 +1，所以余额一次加 2。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th align="right">b</th>
+<th>候选差价，从小到大</th>
+<th align="right">cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读 o</td>
+<td align="right">1</td>
+<td>[]</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>第一颗星暂填 x</td>
+<td align="right">0</td>
+<td>[−1]</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>第二颗星暂填 x</td>
+<td align="right">−1</td>
+<td>[−2,−1]</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>取出 −2，把第二颗星改成 o</td>
+<td align="right">1</td>
+<td>[−1]</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>最后读 x</td>
+<td align="right">0</td>
+<td>[−1]</td>
+<td align="right">5</td>
+</tr>
+</tbody></table>
+<p>所以填成 oxox。若直接把两颗星都填成各自更便宜的 o，将得到 ooox，费用虽低却不平衡。</p>
+<details>
+<summary>贪心 08 · 逐步运行记录（5 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">i=0 b=1 k=0 cost=0 候选=[]</span><br><span class="line">i=1 b=0 k=1 cost=2 候选=[-1]</span><br><span class="line">i=2 b=-1 k=2 cost=7 候选=[-2, -1]</span><br><span class="line">修改差价=-2 b=1 cost=5 剩余=[-1]</span><br><span class="line">i=3 b=0 k=2 cost=5 候选=[-1]</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)，空间 O(n)。堆里存的是差价，不是 o 的原始价格。若需要输出字符串，还要一并保存下标。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-09"></a></p>
+<h3 id="贪心-09-小根堆贪心｜合并果子为什么每次取最小两堆？"><a href="#贪心-09-小根堆贪心｜合并果子为什么每次取最小两堆？" class="headerlink" title="贪心 09　小根堆贪心｜合并果子为什么每次取最小两堆？"></a>贪心 09　小根堆贪心｜合并果子为什么每次取最小两堆？</h3><p><strong>例题与输入</strong>　第一行堆数 n，第二行每堆的正重量。一次可以任选两堆，合并花费是它们的重量之和，新堆还要参与后续合并。求最小总费用。</p>
+<p><strong>怎么判断</strong>　越早合并的重量可能被反复付费。每次弹出当前最小的两个数，累加它们的和，再把和放回堆。</p>
+<p><strong>为什么正确</strong>　把最后一次合并画成根，每个原始果堆画成叶子。一个叶子的重量被加了几次，正好等于它的深度。最深的叶子有一个同深度的叶子兄弟，否则兄弟还有孩子就会出现更深的叶子。把最轻的两堆交换到这一对位置不会增大费用，因为小重量放在更深处不吃亏。于是存在一个最优方案先合并它们。把这一对收缩成一个新叶子，先付的费用固定，剩下仍是同样的问题。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">    PriorityQueue&lt;Long&gt; q=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> v:a) q.offer((<span class="type">long</span>)v);</span><br><span class="line">    <span class="type">long</span> total=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (q.size()&gt;<span class="number">1</span>) &#123;</span><br><span class="line">        <span class="type">long</span> x=q.poll(),y=q.poll();</span><br><span class="line">        total+=x+y;</span><br><span class="line">        q.offer(x+y);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> total;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">4</span><br><span class="line">8 1 3 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">23</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 09 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">        PriorityQueue&lt;Long&gt; q=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> v:a) q.offer((<span class="type">long</span>)v);</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;初始候选=&quot;</span>+q+<span class="string">&quot; 堆数=&quot;</span>+q.size());</span><br><span class="line">        <span class="type">long</span> total=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">while</span> (q.size()&gt;<span class="number">1</span>) &#123;</span><br><span class="line">            <span class="type">long</span> x=q.poll(),y=q.poll();</span><br><span class="line">            total+=x+y;</span><br><span class="line">            q.offer(x+y);</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;取 &quot;</span>+x+<span class="string">&quot; 和 &quot;</span>+y+<span class="string">&quot; 放回 &quot;</span>+(x+y)+<span class="string">&quot; 当前堆=&quot;</span>+q+<span class="string">&quot; total=&quot;</span>+total);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> total;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=read();</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>手算表把堆内容排好方便阅读。Java 直接打印 PriorityQueue 时只保证堆顶最小，不保证整行有序。</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>取出</th>
+<th align="right">放回</th>
+<th>剩余候选</th>
+<th align="right">total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始</td>
+<td>—</td>
+<td align="right">—</td>
+<td>[1,2,3,8]</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1、2</td>
+<td align="right">3</td>
+<td>[3,3,8]</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3、3</td>
+<td align="right">6</td>
+<td>[6,8]</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6、8</td>
+<td align="right">14</td>
+<td>[14]</td>
+<td align="right">23</td>
+</tr>
+</tbody></table>
+<p>最后堆顶 14 是总重量，不是累计费用。若先合并最大的 8 和 3，再把 1、2 合起来，最后合并 11 和 3，要付 11+3+14&#x3D;28。</p>
+<details>
+<summary>贪心 09 · 逐步运行记录（4 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">初始候选=[1, 2, 3, 8] 堆数=4</span><br><span class="line">取 1 和 2 放回 3 当前堆=[3, 8, 3] total=3</span><br><span class="line">取 3 和 3 放回 6 当前堆=[6, 8] total=9</span><br><span class="line">取 6 和 8 放回 14 当前堆=[14] total=23</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n log n)，空间 O(n)。如果只能合并相邻的两堆，就不能随意交换叶子位置，参考 <a href="#dp-ex-11">区间 DP 合并石子</a>。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-10"></a></p>
+<h3 id="贪心-10-峰谷贪心｜山峰序列为什么只在方向改变时加一？"><a href="#贪心-10-峰谷贪心｜山峰序列为什么只在方向改变时加一？" class="headerlink" title="贪心 10　峰谷贪心｜山峰序列为什么只在方向改变时加一？"></a>贪心 10　峰谷贪心｜山峰序列为什么只在方向改变时加一？</h3><p><strong>例题与输入</strong>　输入 n 个高度（先给 n，再给数组），求相邻差值正负交替的最长子序列。可以删项，不能改变顺序。相同高度不能产生新的方向。</p>
+<p><strong>怎么判断</strong>　记住上一次非零变化的方向。第一次出现非零差值时计入第二个数；以后转向才加一，连续同向时只更新端点。</p>
+<p><strong>为什么正确</strong>　忽略相等的相邻项，把连续同方向的变化视为一段。任意合法子序列里，每次上升至少要跨过一个向上的原始变化，下降同理。连续两次选出的变化方向相反，且跨过的原始变化不重叠，因此必须来自不同的方向段。若有 r 段，长度最多 r+1。选起点和每段末端正好达到这个上界。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (a.length==<span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="type">int</span> last=<span class="number">0</span>,len=<span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;a.length;i++) &#123;</span><br><span class="line">        <span class="type">int</span> dir=Integer.compare(a[i],a[i-<span class="number">1</span>]);</span><br><span class="line">        <span class="keyword">if</span> (dir!=<span class="number">0</span> &amp;&amp; dir!=last) &#123;</span><br><span class="line">            len++;</span><br><span class="line">            last=dir;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> len;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">6</span><br><span class="line">1 7 4 6 9 9</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">4</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 10 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[] a)</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (a.length==<span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> last=<span class="number">0</span>,len=<span class="number">1</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">1</span>;i&lt;a.length;i++) &#123;</span><br><span class="line">            <span class="type">int</span> dir=Integer.compare(a[i],a[i-<span class="number">1</span>]);</span><br><span class="line">            <span class="keyword">if</span> (dir!=<span class="number">0</span> &amp;&amp; dir!=last) &#123;</span><br><span class="line">                len++;</span><br><span class="line">                last=dir;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; 当前=&quot;</span>+a[i]+<span class="string">&quot; dir=&quot;</span>+dir+<span class="string">&quot; last=&quot;</span>+last+<span class="string">&quot; len=&quot;</span>+len);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> len;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read();</span><br><span class="line">        <span class="type">int</span>[] a=<span class="keyword">new</span> <span class="title class_">int</span>[n];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) a[i]=read();</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<table>
+<thead>
+<tr>
+<th>读到</th>
+<th align="right">dir</th>
+<th align="right">last 更新后</th>
+<th align="right">len</th>
+<th>保留的代表序列</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>7</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td>[1,7]</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">3</td>
+<td>[1,7,4]</td>
+</tr>
+<tr>
+<td>6</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td>[1,7,4,6]</td>
+</tr>
+<tr>
+<td>9</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td>[1,7,4,9]</td>
+</tr>
+<tr>
+<td>9</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td>[1,7,4,9]</td>
+</tr>
+</tbody></table>
+<p>6 换成 9 后更容易接下降，但没有新转折。表中代表序列用于解释，程序只存方向和长度。</p>
+<details>
+<summary>贪心 10 · 逐步运行记录（5 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">i=1 当前=7 dir=1 last=1 len=2</span><br><span class="line">i=2 当前=4 dir=-1 last=-1 len=3</span><br><span class="line">i=3 当前=6 dir=1 last=1 len=4</span><br><span class="line">i=4 当前=9 dir=1 last=1 len=4</span><br><span class="line">i=5 当前=9 dir=0 last=1 len=4</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n)，输入数组之外额外空间 O(1)。可对照 <a href="#dp-ex-04">双状态 DP</a>。如果要输出子序列，还要记录转折位置。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-11"></a></p>
+<h3 id="贪心-11-线性贪心｜巧克力工厂为什么可以每天单独选最低价？"><a href="#贪心-11-线性贪心｜巧克力工厂为什么可以每天单独选最低价？" class="headerlink" title="贪心 11　线性贪心｜巧克力工厂为什么可以每天单独选最低价？"></a>贪心 11　线性贪心｜巧克力工厂为什么可以每天单独选最低价？</h3><p><strong>例题与输入</strong>　第一行天数 n 和每块每天储存费 s，之后每行生产单价与交货数量。产能、库存均无限，产品不会坏。求按期完成全部订单的最小总费用。</p>
+<p><strong>怎么判断</strong>　旧方案跨一天都增加同一个 s。昨天最便宜的旧方案仍然不比其他旧方案贵。今天只比较当天生产和昨天最低单价再加 s。</p>
+<p><strong>为什么正确</strong>　先给每一天单独算一块巧克力能达到的最低成本。任何可行生产计划交给这一天的每一块，都不可能比这个下界更便宜。把所有订单的下界相加，得到全局下界。又因为没有产能和仓储上限，各天都选各自的最低价来源，不会争用资源，能同时实现这些下界。所以结果一定最优。单价递推本身也是线性 DP，这两种理解并不冲突。</p>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span> n,<span class="type">int</span> s)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">    <span class="type">long</span> best=<span class="number">0</span>,total=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> day=<span class="number">1</span>;day&lt;=n;day++) &#123;</span><br><span class="line">        <span class="type">int</span> price=read(),qty=read();</span><br><span class="line">        <span class="type">long</span> yesterday=best;</span><br><span class="line">        best=day==<span class="number">1</span> ? price : Math.min(price,yesterday+s);</span><br><span class="line">        total+=best*qty;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> total;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">5 2</span><br><span class="line">3 2</span><br><span class="line">8 3</span><br><span class="line">10 1</span><br><span class="line">2 4</span><br><span class="line">9 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">44</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 11 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span> n,<span class="type">int</span> s)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        <span class="type">long</span> best=<span class="number">0</span>,total=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> day=<span class="number">1</span>;day&lt;=n;day++) &#123;</span><br><span class="line">            <span class="type">int</span> price=read(),qty=read();</span><br><span class="line">            <span class="type">long</span> yesterday=best;</span><br><span class="line">            best=day==<span class="number">1</span> ? price : Math.min(price,yesterday+s);</span><br><span class="line">            total+=best*qty;</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;day=&quot;</span>+day+<span class="string">&quot; price=&quot;</span>+price+<span class="string">&quot; qty=&quot;</span>+qty+<span class="string">&quot; best=&quot;</span>+best+<span class="string">&quot; total=&quot;</span>+total);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> total;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=read(),s=read();</span><br><span class="line">        System.out.println(solve(n,s));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th align="right">当日价格</th>
+<th align="right">昨天单价加 2</th>
+<th align="right">best</th>
+<th align="right">需求</th>
+<th align="right">total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">3</td>
+<td align="right">无</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">8</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">21</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">10</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">28</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">2</td>
+<td align="right">9</td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td align="right">36</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">9</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">44</td>
+</tr>
+</tbody></table>
+<p>第三天的 7 实际来自第一天生产，再存两天。只记昨天生产价 8 会错过这个方案。模板中的 read() 是完整程序的整数输入函数。</p>
+<details>
+<summary>贪心 11 · 逐步运行记录（5 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">day=1 price=3 qty=2 best=3 total=6</span><br><span class="line">day=2 price=8 qty=3 best=5 total=21</span><br><span class="line">day=3 price=10 qty=1 best=7 total=28</span><br><span class="line">day=4 price=2 qty=4 best=2 total=36</span><br><span class="line">day=5 price=9 qty=2 best=4 total=44</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　时间 O(n)，额外空间 O(1)。如果第一天最多生产两块，且第一天就需要两块，第二天不能再借用第一天的最低价。此时各天独立的假设不成立。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-12"></a></p>
+<h3 id="贪心-12-排序与分组｜魔法卡为什么只试两种分法？"><a href="#贪心-12-排序与分组｜魔法卡为什么只试两种分法？" class="headerlink" title="贪心 12　排序与分组｜魔法卡为什么只试两种分法？"></a>贪心 12　排序与分组｜魔法卡为什么只试两种分法？</h3><p><strong>例题与输入</strong>　第一行 n，随后 2n 行每张卡两个正整数。每张卡的两数可互换。分成两堆，各 n 张；每堆得分为两列最小值的乘积，求总分最大值。</p>
+<p><strong>怎么判断</strong>　先让每张卡较小的数在左边，记为 (x,y)，按 x 升序排列。规定第 0 张在 A，枚举 B 的第一张下标 i。固定 i 后，两堆的最小 x 就固定了。此时只需尝试让 A 或 B 优先拿走剩余卡中最大的若干个 y。</p>
+<p><strong>为什么正确</strong>　分三步证明，不能只凭样例猜分法。</p>
+<ol>
+<li><strong>统一朝向。</strong> 假设原来一堆的两个列最小值从小到大是 p、q。每张卡两数都至少是 p，且至少有一个数不小于 q。把小数放左边后，两列最小值分别至少是 p 和 q，乘积不降。</li>
+<li><strong>不漏分组。</strong> 两堆名字可互换，让第 0 张归 A。B 的第一张只能在 1 到 n 之间，因为在它前面的卡都归 A，而 A 最多容纳 n 张。选定 i 后，A 还缺 n−i 张，B 还缺 n−1 张。</li>
+<li><strong>为什么只有两种优先级？</strong> 全局最小的 y 必在某一堆。假设在 A，那么 A 的最小 y 已经低到不能再低。若 B 有一张可换的小 y，而 A 有一张更大的可换 y，把它们交换，B 的最小值不会下降，A 也不可能更差。重复交换可让 B 拿走最大的 n−1 张。若全局最小 y 在 B，就反过来优先满足 A。代码中把非优先堆按全局最小 y 计分，即使它实际更高，这也是可达分数的下界；对最优解对应的那种优先级，下界已不小于最优值，故取最大不会漏解。</li>
+</ol>
+<p><strong>通用模板</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a)</span> &#123;</span><br><span class="line">    <span class="type">int</span> n=a.length/<span class="number">2</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">        <span class="type">int</span> x=row[<span class="number">0</span>],y=row[<span class="number">1</span>];</span><br><span class="line">        row[<span class="number">0</span>]=Math.min(x,y);</span><br><span class="line">        row[<span class="number">1</span>]=Math.max(x,y);</span><br><span class="line">    &#125;</span><br><span class="line">    Arrays.sort(a,(p,q)-&gt;Integer.compare(p[<span class="number">0</span>],q[<span class="number">0</span>]));</span><br><span class="line">    <span class="type">int</span>[] pref=<span class="keyword">new</span> <span class="title class_">int</span>[n+<span class="number">1</span>];</span><br><span class="line">    pref[<span class="number">0</span>]=Integer.MAX_VALUE;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) &#123;</span><br><span class="line">        pref[i+<span class="number">1</span>]=Math.min(pref[i],a[i][<span class="number">1</span>]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="type">int</span> right=Integer.MAX_VALUE;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=n;i&lt;<span class="number">2</span>*n;i++) &#123;</span><br><span class="line">        right=Math.min(right,a[i][<span class="number">1</span>]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="type">long</span> first=a[<span class="number">0</span>][<span class="number">0</span>];</span><br><span class="line">    <span class="type">int</span> low=Math.min(pref[n],right);</span><br><span class="line">    <span class="type">long</span> ans=first*pref[n]+(<span class="type">long</span>)a[n][<span class="number">0</span>]*right;</span><br><span class="line">    PriorityQueue&lt;Integer&gt; big=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">    PriorityQueue&lt;Integer&gt; small=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;(Comparator.reverseOrder());</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">2</span>*n-<span class="number">2</span>;i&gt;=<span class="number">1</span>;i--) &#123;</span><br><span class="line">        <span class="type">int</span> y=a[i+<span class="number">1</span>][<span class="number">1</span>];</span><br><span class="line">        big.offer(y);</span><br><span class="line">        <span class="keyword">if</span> (big.size()&gt;n-<span class="number">1</span>) big.poll();</span><br><span class="line">        small.offer(y);</span><br><span class="line">        <span class="keyword">if</span> (small.size()&gt;n) small.poll();</span><br><span class="line">        <span class="keyword">if</span> (i&gt;=n) <span class="keyword">continue</span>;</span><br><span class="line">        <span class="type">long</span> second=a[i][<span class="number">0</span>];</span><br><span class="line">        <span class="type">int</span> bestB=Math.min(a[i][<span class="number">1</span>],big.peek());</span><br><span class="line">        <span class="type">int</span> bestA=Math.min(pref[i],small.peek());</span><br><span class="line">        <span class="type">long</span> giveB=first*low+second*bestB;</span><br><span class="line">        <span class="type">long</span> giveA=first*bestA+second*low;</span><br><span class="line">        ans=Math.max(ans,Math.max(giveA,giveB));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输入</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">3</span><br><span class="line">1 9</span><br><span class="line">2 8</span><br><span class="line">3 10</span><br><span class="line">4 5</span><br><span class="line">5 12</span><br><span class="line">6 11</span><br></pre></td></tr></table></figure>
+
+<p><strong>样例输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">35</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>贪心 12 · 查看完整 Java 程序</summary>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.*;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Main</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">boolean</span> trace;</span><br><span class="line">    <span class="keyword">static</span> <span class="type">StreamTokenizer</span> <span class="variable">in</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StreamTokenizer</span>(</span><br><span class="line">            <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(System.in)));</span><br><span class="line">    <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">read</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        in.nextToken();</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>) in.nval;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> String <span class="title function_">view</span><span class="params">(PriorityQueue&lt;Integer&gt; q)</span> &#123;</span><br><span class="line">        Integer[] a=q.toArray(<span class="keyword">new</span> <span class="title class_">Integer</span>[<span class="number">0</span>]);</span><br><span class="line">        Arrays.sort(a);</span><br><span class="line">        <span class="keyword">return</span> Arrays.toString(a);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">solve</span><span class="params">(<span class="type">int</span>[][] a)</span> &#123;</span><br><span class="line">        <span class="type">int</span> n=a.length/<span class="number">2</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            <span class="type">int</span> x=row[<span class="number">0</span>],y=row[<span class="number">1</span>];</span><br><span class="line">            row[<span class="number">0</span>]=Math.min(x,y);</span><br><span class="line">            row[<span class="number">1</span>]=Math.max(x,y);</span><br><span class="line">        &#125;</span><br><span class="line">        Arrays.sort(a,(p,q)-&gt;Integer.compare(p[<span class="number">0</span>],q[<span class="number">0</span>]));</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;排序=&quot;</span>+Arrays.deepToString(a));</span><br><span class="line">        <span class="type">int</span>[] pref=<span class="keyword">new</span> <span class="title class_">int</span>[n+<span class="number">1</span>];</span><br><span class="line">        pref[<span class="number">0</span>]=Integer.MAX_VALUE;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;n;i++) &#123;</span><br><span class="line">            pref[i+<span class="number">1</span>]=Math.min(pref[i],a[i][<span class="number">1</span>]);</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;pref[&quot;</span>+(i+<span class="number">1</span>)+<span class="string">&quot;]=&quot;</span>+pref[i+<span class="number">1</span>]);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> right=Integer.MAX_VALUE;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=n;i&lt;<span class="number">2</span>*n;i++) &#123;</span><br><span class="line">            right=Math.min(right,a[i][<span class="number">1</span>]);</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; right=&quot;</span>+right);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">long</span> first=a[<span class="number">0</span>][<span class="number">0</span>];</span><br><span class="line">        <span class="type">int</span> low=Math.min(pref[n],right);</span><br><span class="line">        <span class="type">long</span> ans=first*pref[n]+(<span class="type">long</span>)a[n][<span class="number">0</span>]*right;</span><br><span class="line">        <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=n 初始 ans=&quot;</span>+ans+<span class="string">&quot; low=&quot;</span>+low);</span><br><span class="line">        PriorityQueue&lt;Integer&gt; big=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;();</span><br><span class="line">        PriorityQueue&lt;Integer&gt; small=<span class="keyword">new</span> <span class="title class_">PriorityQueue</span>&lt;&gt;(Comparator.reverseOrder());</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">2</span>*n-<span class="number">2</span>;i&gt;=<span class="number">1</span>;i--) &#123;</span><br><span class="line">            <span class="type">int</span> y=a[i+<span class="number">1</span>][<span class="number">1</span>];</span><br><span class="line">            big.offer(y);</span><br><span class="line">            <span class="keyword">if</span> (big.size()&gt;n-<span class="number">1</span>) big.poll();</span><br><span class="line">            small.offer(y);</span><br><span class="line">            <span class="keyword">if</span> (small.size()&gt;n) small.poll();</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;i=&quot;</span>+i+<span class="string">&quot; 加入=&quot;</span>+y+<span class="string">&quot; big=&quot;</span>+view(big)+<span class="string">&quot; small=&quot;</span>+view(small));</span><br><span class="line">            <span class="keyword">if</span> (i&gt;=n) <span class="keyword">continue</span>;</span><br><span class="line">            <span class="type">long</span> second=a[i][<span class="number">0</span>];</span><br><span class="line">            <span class="type">int</span> bestB=Math.min(a[i][<span class="number">1</span>],big.peek());</span><br><span class="line">            <span class="type">int</span> bestA=Math.min(pref[i],small.peek());</span><br><span class="line">            <span class="type">long</span> giveB=first*low+second*bestB;</span><br><span class="line">            <span class="type">long</span> giveA=first*bestA+second*low;</span><br><span class="line">            ans=Math.max(ans,Math.max(giveA,giveB));</span><br><span class="line">            <span class="keyword">if</span> (trace) System.err.println(<span class="string">&quot;优先B=&quot;</span>+giveB+<span class="string">&quot; 优先A=&quot;</span>+giveA+<span class="string">&quot; ans=&quot;</span>+ans);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> ans;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        trace = args.length &gt; <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> n=<span class="number">2</span>*read();</span><br><span class="line">        <span class="type">int</span>[][] a=<span class="keyword">new</span> <span class="title class_">int</span>[n][<span class="number">2</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span>[] row:a) &#123;</span><br><span class="line">            row[<span class="number">0</span>]=read();</span><br><span class="line">            row[<span class="number">1</span>]=read();</span><br><span class="line">        &#125;</span><br><span class="line">        System.out.println(solve(a));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>数组和变量怎样变化</strong></p>
+<p>先手算，不急着看堆。排序后的 x 是 [1,2,3,4,5,6]，y 是 [9,8,10,5,12,11]。pref[i] 是前 i 张最小 y，所以 pref[1..3]&#x3D;[9,8,8]。全局最小 y 是 5。</p>
+<ul>
+<li>i&#x3D;3：两堆都已经确定。前 3 张一堆，后 3 张一堆，得 1×8+4×5&#x3D;28。</li>
+<li>i&#x3D;2：A 固定前两张，B 固定 (3,10)。剩余 y 是 5、12、11。先满足 B，把 12、11 给 B，A 收下 5，得 1×5+3×10&#x3D;35。先满足 A，把 12 给 A，B 收下 5、11，得 1×8+3×5&#x3D;23。</li>
+<li>i&#x3D;1：A 固定 (1,9)，B 固定 (2,8)。优先 B 得 1×5+2×8&#x3D;21，优先 A 得 1×9+2×5&#x3D;19。最大值仍是 35。</li>
+</ul>
+<p><strong>再对照两个堆。</strong> 每次 i 减一，将 a[i+1] 的 y 加入候选，保证候选只来自下标严格大于 i 的位置。下表把堆内容按升序展示。</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th align="right">加入 y</th>
+<th>big 保留最大 2 个</th>
+<th>small 保留最小 3 个</th>
+<th align="right">当前答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4</td>
+<td align="right">11</td>
+<td>[11]</td>
+<td>[11]</td>
+<td align="right">28，只维护</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">12</td>
+<td>[11,12]</td>
+<td>[11,12]</td>
+<td align="right">28，已经单算过</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">5</td>
+<td>[11,12]</td>
+<td>[5,11,12]</td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>1</td>
+<td align="right">10</td>
+<td>[11,12]</td>
+<td>[5,10,11]</td>
+<td align="right">35</td>
+</tr>
+</tbody></table>
+<p>big 是小根堆，堆顶是 B 能分到的最大 n−1 张中的最小值。A 要后缀最大的 n−i 张，候选共 2n−i−1 张，舍掉最小的 n−1 张后，保留部分的最小值恰好是第 n 小。small 是大根堆，留下最小的 n 张，堆顶正好提供第 n 小。两者都要和各自固定卡的最小 y 再取一次 min。</p>
+<details>
+<summary>贪心 12 · 逐步运行记录（14 行）</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">排序=[[1, 9], [2, 8], [3, 10], [4, 5], [5, 12], [6, 11]]</span><br><span class="line">pref[1]=9</span><br><span class="line">pref[2]=8</span><br><span class="line">pref[3]=8</span><br><span class="line">i=3 right=5</span><br><span class="line">i=4 right=5</span><br><span class="line">i=5 right=5</span><br><span class="line">i=n 初始 ans=28 low=5</span><br><span class="line">i=4 加入=11 big=[11] small=[11]</span><br><span class="line">i=3 加入=12 big=[11, 12] small=[11, 12]</span><br><span class="line">i=2 加入=5 big=[11, 12] small=[5, 11, 12]</span><br><span class="line">优先B=35 优先A=23 ans=35</span><br><span class="line">i=1 加入=10 big=[11, 12] small=[5, 10, 11]</span><br><span class="line">优先B=21 优先A=19 ans=35</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p><strong>复杂度与适用条件</strong>　排序及维护堆共 O(n log n) 时间，O(n) 空间。枚举的是 B 的第一张，不是在枚举所有分组。只按 x 排序后直接对半分，本例只能得到 28。</p>
+<p><a href="#greedy-lab">返回贪心目录</a></p>
+<p><a id="greedy-quiz"></a></p>
+<h3 id="六、考前自测：改一个条件，原来的证明还成立吗？"><a href="#六、考前自测：改一个条件，原来的证明还成立吗？" class="headerlink" title="六、考前自测：改一个条件，原来的证明还成立吗？"></a>六、考前自测：改一个条件，原来的证明还成立吗？</h3><p>先遮住右边两列，找到原证明中失效的那一步。</p>
+<table>
+<thead>
+<tr>
+<th>新条件</th>
+<th>一个小反例或检验</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>活动改成求最高收入</td>
+<td>两场相接的短活动各收益 1，一场覆盖它们的长活动收益 10</td>
+<td>替换后数量不减但收益可能下降，要考虑带权区间 DP</td>
+</tr>
+<tr>
+<td>分数背包改成整件购买</td>
+<td>容量 50，按单价选得 160，整件最优为 220</td>
+<td>不能等重交换，改用 0-1 背包</td>
+</tr>
+<tr>
+<td>果堆只能合并相邻两堆</td>
+<td>[1,100,1] 中最小的两堆不相邻</td>
+<td>自由交换叶子已不合法，改用区间 DP</td>
+</tr>
+<tr>
+<td>区间只要求选最多个而不是覆盖</td>
+<td>[0,10)、[1,2)、[2,3)</td>
+<td>选最远会占满时间，要改成结束最早</td>
+</tr>
+<tr>
+<td>巧克力每天有生产上限</td>
+<td>最便宜那天的产能可能已被当日订单用完</td>
+<td>各订单不再独立，单价递推不够</td>
+</tr>
+<tr>
+<td>最少硬币数总是先拿大面额？</td>
+<td>面额 1、3、4，金额 6。4+1+1 要 3 枚，3+3 只要 2 枚</td>
+<td>优先大面额不是通用规则，参考 <a href="#bag-09">最小代价背包</a></td>
+</tr>
+</tbody></table>
+<p>写证明时可以用这段话自检：“我选的是 ___。任取一个最优方案，若它和我不同，我把 ___ 换成 ___。换完仍满足 ___，且目标值不变差，因为 ___。接下来只需在 ___ 上继续。”如果填不出限制为什么仍成立，就回去找反例，或换一种方法求解。</p>
+<p><a href="#greedy-lab">返回贪心专题</a> · <a href="#dfs-lab">DFS</a> · <a href="#dp-lab">动态规划</a> · <a href="#knapsack-lab">背包</a></p>
 <h2 id="六、考前复习顺序"><a href="#六、考前复习顺序" class="headerlink" title="六、考前复习顺序"></a>六、考前复习顺序</h2><p><strong>第一轮，独立写出 8 道题。</strong> 素数区间、击鼓传花、巧克力工厂、山峰、木棍拼正方形、论文分配、幸运数字、二十四点。先手推一个样例，重点解释递归返回后接着执行哪一行。</p>
 <p><strong>第二轮，集中练 7 道状态设计题。</strong> 定长子串排序、数字重排、括号序列、大尾巴狼、YY and Shop I、o 和 x 的替换、攻防战。写代码前先说明数组下标、返回值和循环方向。</p>
 <p><strong>第三轮，复盘 6 道提高题。</strong> 小绵羊、钢板切割、魔法卡、Joyvan 的难题、YY and One、YY and Pair。先写小数据做法，再找重复计算或可剪掉的分支。</p>
