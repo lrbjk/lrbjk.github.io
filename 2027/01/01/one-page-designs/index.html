@@ -360,44 +360,132 @@
           
           <p class="article-info--date">日期：2027-01-01 16:01:00</p>
         </div>
-        <img src="/2027/01/01/one-page-designs/65.png" alt="" class="article-cover">
+        <img src="/2027/01/01/one-page-designs/69.png" alt="" class="article-cover">
       </div>
     </div>
     <article class="article-content markdown-body">
-      <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近看了下Stone Librande在GDC 2010上分享的《One-Page Designs》，里面放了不少他在做《暗黑破坏神3》和《孢子》时画的策划案，挑了几张比较感兴趣的图记录一下。</p>
-<p>他在讲一页式设计的时候提到一个问题，策划案写了几十上百页，实际拿到手可能也就看了第一页。索性把一个系统单独拿出来，相关的设计都放在这一页上。至于这一页有多大，他做《辛普森一家》的地图时连绘图仪都用上了。</p>
-<h2 id="《暗黑破坏神3》的攻击方式"><a href="#《暗黑破坏神3》的攻击方式" class="headerlink" title="《暗黑破坏神3》的攻击方式"></a>《暗黑破坏神3》的攻击方式</h2><img src="/2027/01/01/one-page-designs/30.png" alt="《暗黑破坏神3》中不同攻击方式的示意图，PPT第30页" style="zoom:75%;">
+      <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近看了下Stone Librande在GDC 2010上的分享《One-Page Designs》。里面有张《孢子》细胞阶段的表格，个人感觉挺适合拿来做动作游戏的技能交互设计。</p>
+<p>比如两个带电的细胞互相攻击，电不死对方。写成策划案的话，“免疫电属性伤害”和“放电时不选取带电的目标”好像都说得通。但旁边再放一个普通细胞，假设一次只能电一个，前者有可能把这次攻击浪费掉，后者就直接电到旁边那个了。</p>
+<h2 id="《孢子》细胞间的交互"><a href="#《孢子》细胞间的交互" class="headerlink" title="《孢子》细胞间的交互"></a>《孢子》细胞间的交互</h2><img src="/2027/01/01/one-page-designs/59.png" alt="细胞部件之间及部件与食物之间的交互表，第59页" style="zoom:75%;">
 
-<p>比较喜欢这张图的分类方式。左边主要看攻击是怎么打到玩家的，右边看攻击判定的范围。</p>
-<p>拿远程攻击举例，直射、抛射、追踪这几种攻击都可以用同一个火球的特效来做。直射的火球可以靠掩体挡掉，抛射则可以越过掩体，直接砸到玩家所在的位置。</p>
-<p>追踪弹这边除了飞行速度，还单独标了个转弯半径。玩动作游戏经常会碰到这类招式，离怪越远，左右跑反而越不好躲，迎着弹道往怪身边一钻就躲过去了。玩家已经绕到身后了，弹还没转过来。</p>
-<h2 id="《孢子》的职业判定"><a href="#《孢子》的职业判定" class="headerlink" title="《孢子》的职业判定"></a>《孢子》的职业判定</h2><p>《孢子》中玩家在细胞、生物、部落、文明这四个阶段的玩法会影响到太空阶段的职业。这里放几张不同版本的职业判定图。</p>
-<img src="/2027/01/01/one-page-designs/61.png" alt="从圆心出发，依次记录四个阶段的选择，PPT第61页" style="zoom:75%;">
+<p>上面是当时的设计稿。横竖分别列出两个细胞身上装的部件，交叉的地方写两者碰到一起会发生什么。比较有意思的是他用红框标出来的这条对角线。</p>
+<ul>
+<li>颚对颚、吸管对吸管、尖刺对尖刺，双方弹开。</li>
+<li>装了毒腺的细胞免疫中毒。</li>
+<li>带电的细胞不会选取其他带电的细胞作为放电目标。</li>
+</ul>
+<p>同类互相打不掉血，分别在<strong>碰撞、受击和选取目标</strong>三个地方处理。单独列一张属性克制表，这几个格子大概都会填个0。</p>
+<p>再看第一行颚和毒腺的交互。颚碰到毒雾，毒雾占优；直接咬到分泌毒雾的部件，颚占优。按这个设计，绕开毒雾去咬放毒的细胞是可行的。假如只给整个细胞挂一个“毒”属性，判定的时候连咬到的是什么都区分不了。</p>
+<h3 id="放到动作游戏里"><a href="#放到动作游戏里" class="headerlink" title="放到动作游戏里"></a>放到动作游戏里</h3><p>拿弹反举个例子。下面是我按这个表的写法列的几种判定，假设都在弹反的有效帧内，弹反成功可以中断怪物的近战攻击。</p>
+<table>
+<thead>
+<tr>
+<th>接触到玩家的判定</th>
+<th>玩家</th>
+<th>怪物</th>
+<th>剩下的攻击怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>三连斩的第一刀</td>
+<td>弹反成功</td>
+<td>进入硬直</td>
+<td>后两刀随动作中断取消</td>
+</tr>
+<tr>
+<td>已经射出的三支箭中的第一支</td>
+<td>弹反成功</td>
+<td>继续原动作</td>
+<td>第一支反射，另外两支继续飞行</td>
+</tr>
+<tr>
+<td>砸地后往外扩散的冲击波</td>
+<td>弹反成功</td>
+<td>继续收招</td>
+<td>波继续扩散，对这名玩家不再判定</td>
+</tr>
+</tbody></table>
+<p>这里我比较在意最后一列。比如三支箭间隔很短，弹掉第一支之后，第二支在弹反成功的动作结束前就打到了玩家。此时玩家还不能操作，第一支明明弹成功了，后两支照吃。</p>
+<p>如果希望玩家连续弹三下，就得允许成功动作提前取消，重新进入弹反。要是希望按一次就能处理这一轮齐射，可以给同一轮的箭编个组，成功后只忽略这一组剩下的命中。直接给玩家一段无敌时间也行，不过这时候旁边另一只怪砍过来的一刀也会被躲掉。</p>
+<p>这几种做法对单发箭都没影响。<strong>把单发改成三连发，再往场上加一只怪，区别就出来了。</strong></p>
+<h2 id="《暗黑破坏神3》的范围判定"><a href="#《暗黑破坏神3》的范围判定" class="headerlink" title="《暗黑破坏神3》的范围判定"></a>《暗黑破坏神3》的范围判定</h2><img src="/2027/01/01/one-page-designs/30.png" alt="《暗黑破坏神3》攻击的传递方式、范围及参数，第30页" style="zoom:75%;">
 
-<p>从圆心往外看，每一圈对应一个阶段，红、绿、蓝三种颜色代表不同的玩法，沿着分支走到最外圈就能查到对应的职业。</p>
-<p>按这种画法，玩法差别最大的战士和萨满刚好挨在了一起。于是有了下面这版扇形图。</p>
-<img src="/2027/01/01/one-page-designs/62.png" alt="将圆形展开为扇形，战士和萨满分居两端，PPT第62页" style="zoom:75%;">
+<p>这张图右边最上面是圆形范围攻击（Area - Circle），最下面是冲击波（Nova）。从俯视角看都可以画成一个圆，但拿来做技能的时候要填的参数差别很大。</p>
+<p>圆形区域要填内外半径、高度、伤害结算频率等。冲击波要填扩散速度、扩散角度、是否贴地等，波经过目标时命中一次。</p>
+<p>举个例子，假设冲击波从怪脚下开始往外扩散，速度为每秒6米，最远12米。站在3米和9米处不动的两个玩家，分别在0.5秒和1.5秒时被打到。</p>
+<p>如果实现的时候每帧把圆形攻击的半径放大，到第1秒半径就是6米。这个时候从外面闪进怪脚下，<strong>地上的波已经过去了，玩家却还在攻击范围内。</strong></p>
+<p>按图里冲击波的设计，应该检查这一帧波扫过了哪一段。假设上一帧半径5.9米，这一帧6米，对站着不动的目标，只用检查这两圈之间的区域。玩家也在移动时，还得把玩家上一帧的位置一起考虑进来，避免双方相向移动直接穿过去。</p>
+<p>所以这页如果交给程序，我会在图旁边再补一条验收条件：闪避穿过冲击波以后，停在波内侧，等无敌帧结束不应再受伤。</p>
+<h2 id="《孢子》生物阶段的关卡节奏"><a href="#《孢子》生物阶段的关卡节奏" class="headerlink" title="《孢子》生物阶段的关卡节奏"></a>《孢子》生物阶段的关卡节奏</h2><img src="/2027/01/01/one-page-designs/51.png" alt="迁徙路线、战斗和社交难度与底部时间轴，第51页" style="zoom:75%;">
 
-<p>战士和萨满分到了两端。不过同一个职业在最外圈还是出现了很多次。</p>
-<p>拿两红两绿举例，红红绿绿、红绿红绿、绿绿红红……一共6种排列，对应图上的6条路线，最后都是狂热者（Zealot）。</p>
-<img src="/2027/01/01/one-page-designs/65.png" alt="将不同阶段的选择表示为三个方向的位移，PPT第65页" style="zoom:75%;">
+<p>这张地图可以先看最下面的时间轴。生物阶段预计玩一个小时，按大脑等级分成四段，分别是6、12、18、24分钟。图上几条蓝色竖线对应第6、18、36、60分钟。</p>
+<p>再看左下角，玩家从海里爬上岸，起始巢穴旁边就是第一次迁徙的目的地。注释里专门写了，<strong>从起始巢穴就能看到第一个迁徙点</strong>。后面的迁徙点也尽量安排在地标附近，比如上面的石柱、下面的喷泉。</p>
+<p>中间那条路线还标了步行时间，从1到2大概1分钟，2到3是1分半，3到4是2分钟。刚好可以和下面的时间轴对着看。</p>
+<table>
+<thead>
+<tr>
+<th>大脑等级</th>
+<th align="right">这阶段预计游玩时间</th>
+<th align="right">沿中路直接走到下个点</th>
+<th align="right">直走用时占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td align="right">12分钟</td>
+<td align="right">1分钟</td>
+<td align="right">8.3%</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">18分钟</td>
+<td align="right">1.5分钟</td>
+<td align="right">8.3%</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">24分钟</td>
+<td align="right">2分钟</td>
+<td align="right">8.3%</td>
+</tr>
+</tbody></table>
+<p>最后一列是我自己算的。只看中路这三段，后面两个巢穴之间的路程虽然越来越长，直接跑过去花的时间占比倒是一样的。当然实际玩的时候要找其他生物战斗、社交，还会绕路找化石，不能说玩家只有8.3%的时间在跑图。</p>
+<p>假如试玩时发现第二段玩了12分钟，其中有4分钟都在赶路，我会先把玩家实际走过的路线画回来。直走只要1分钟，多出来的3分钟，如果是为了捡旁边的化石特意绕了一圈，和找不到下一个巢穴来回跑了三趟，改法就差太多了。后者我会先回到上一个巢穴，看看从那里能不能看到下一处地标。</p>
+<h2 id="《孢子》太空阶段的职业判定"><a href="#《孢子》太空阶段的职业判定" class="headerlink" title="《孢子》太空阶段的职业判定"></a>《孢子》太空阶段的职业判定</h2><p>玩家在细胞、生物、部落、文明四个阶段的玩法会影响到太空阶段的职业。这里有个挺麻烦的地方，<strong>按游玩顺序查职业</strong>和<strong>想玩某个职业，反过来查前面几个阶段该怎么玩</strong>，用同一张图查起来方便程度差很多。</p>
+<img src="/2027/01/01/one-page-designs/61.png" alt="从圆心逐层往外查职业，第61页" style="zoom:75%;">
 
-<p>后面这版就很好理解了。把每个阶段的选择看成一次位移，红色向上，绿色向右下，蓝色向左下。</p>
-<p>两次向上，两次向右下，先走哪一步都不影响最后的位置。之前要画6条分支的地方，现在用一个点就能表示。</p>
-<img src="/2027/01/01/one-page-designs/66.png" alt="《孢子》各个职业的分布及特殊判定，PPT第66页" style="zoom:75%;">
+<p>从圆心出发，每个阶段按自己的玩法选红、绿、蓝中的一条分支，走四次就能查到结果。但要是想玩狂热者，就得沿着最外圈找全所有狂热者，再一条一条往回推。</p>
+<img src="/2027/01/01/one-page-designs/62.png" alt="展开成扇形的职业分支，第62页" style="zoom:75%;">
 
-<p>特别看下最下面一行，红绿蓝白各一个的情况需要单独拿出来判定，<strong>最后一个阶段的选择会影响职业</strong>。同样是这四种颜色，最后选红色是战士，选绿色则是萨满。</p>
-<p>我觉得《孢子》这个例子比较有意思的地方在于，前两张图顺着路线查职业其实已经够用了。但如果要自己写这部分逻辑，我肯定更愿意拿最后这张图来写，哪些情况只需要统计颜色的个数，哪些情况还得记录选择的先后顺序，都标得很清楚。</p>
-<h2 id="关卡设计"><a href="#关卡设计" class="headerlink" title="关卡设计"></a>关卡设计</h2><p>最后放两张同一个关卡的策划案。第一张是刚打印出来的，第二张是交给关卡设计师一天之后的。</p>
-<img src="/2027/01/01/one-page-designs/68.png" alt="刚打印出来的关卡设计图，PPT第68页" style="zoom:75%;">
+<p>改成扇形以后，玩法差别最大的战士和萨满分到了两端，同一个职业仍然会出现很多次。</p>
+<img src="/2027/01/01/one-page-designs/65.png" alt="将三种选择分别画成三个方向的位移，第65页" style="zoom:75%;">
 
-<img src="/2027/01/01/one-page-designs/69.png" alt="关卡设计师在原图上留下的路线和手写批注，PPT第69页" style="zoom:75%;">
+<p>后面这版把每次选择看成一次位移。红色向上，绿色向右下，蓝色向左下。拿两红两绿来说，四个阶段里任选两个阶段走红色，剩下的走绿色，一共6种走法，最后落在同一个点上。</p>
+<img src="/2027/01/01/one-page-designs/66.png" alt="职业分布、颜色组合及底部的特殊判定，第66页" style="zoom:75%;">
 
-<p>这张图中间是地图，左右两边分别标注了场景里的物件和各个阶段的任务。对比着看，右边任务流程改了好几处，地图上也直接画出了修改后的路线。</p>
-<p>像这种需要来回对着地图看的任务流程，放在同一页确实方便。尤其是改到一半，发现还得让玩家原路跑回去交个任务，拿笔在图上顺着跑一遍就知道有多绕了。</p>
+<p>现在反过来查狂热者（Zealot），看右边列在一起的几组颜色就行了。只考虑四个阶段都玩了、每个阶段有三种选择的情况，原本有3×3×3×3＝81条路线。按颜色数量来分：</p>
+<ul>
+<li>四次同色，3种。</li>
+<li>三次同色加一次其他颜色，6种。</li>
+<li>两种颜色各两次，3种。</li>
+<li>一种颜色两次，另外两种各一次，3种。</li>
+</ul>
+<p>总共15种组合，正好对应图上最外圈的12个点和里面的3个点。这个15是颜色组合数，同一个职业可能占好几个点。</p>
+<p>不过直接把颜色排序后查表会漏掉一个情况。图里白色表示跳过某个阶段，当红绿蓝白各有一个时，三个位移正好抵消，都会回到原点。看最下面的补充规则，同样这四个颜色，最后是红色判战士，最后是绿色判萨满。</p>
+<p>所以如果自己写这块逻辑，可以先拿“红红绿绿”和“绿绿红红”测一下，结果应该相同；再拿“白蓝绿红”和“白蓝红绿”测一下，结果必须不同。只存每种颜色出现的次数，后一组肯定过不了。</p>
+<h2 id="一页式设计怎么画"><a href="#一页式设计怎么画" class="headerlink" title="一页式设计怎么画"></a>一页式设计怎么画</h2><img src="/2027/01/01/one-page-designs/45.png" alt="Stone给出的一页式设计排版示例，第45页" style="zoom:75%;">
+
+<p>Stone给的排版很简单，中间放主图，参数和说明就近标在图旁边，局部看不清再单独放大。左上角留给标题和日期。具体中间放什么，得看这页给谁用。</p>
+<p>比如同样是做一个怪物，动画要看起手、出招、收招分别是什么姿势，我会画分镜；程序要看刀挥到一半被弹反，剩下的攻击怎么处理，我会列前面那张交互表。两页可以用同一个招式编号，没必要把所有东西都塞进一张怪物设定图里。</p>
+<p>最后放一下他给关卡设计师的那张图，和一天以后拿回来的样子。</p>
+<img src="/2027/01/01/one-page-designs/68.png" alt="刚打印出来的关卡图，第68页" style="zoom:75%;">
+
+<img src="/2027/01/01/one-page-designs/69.png" alt="关卡设计师一天后交回的批注稿，第69页" style="zoom:75%;">
+
+<p>右边改任务，旁边就能改路线。拿回来以后把这些修改整理进下一版，再把旧图收回来。相比于一页到底能写多少内容，我觉得这个办法更值得学。下次做战斗的时候，拿弹反那张表给负责怪物的人填最后一列，估计就能发现不少双方理解不一样的地方。</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=E9_wLks1kAg">Stone Librande：One-Page Designs，GDC 2010</a></li>
-<li><a target="_blank" rel="noopener" href="https://stonetronix.com/gdc-2010/">Stone Librande：演讲PPT及备注</a>（文中配图均截自该PPT，第30、61、62、65、66、68、69页）</li>
+<li><a target="_blank" rel="noopener" href="https://stonetronix.com/gdc-2010/">原版PPT及演讲备注</a>（配图按文中顺序取自第59、30、51、61、62、65、66、45、68、69页，均为当时的设计稿。弹反举例、冲击波参数和时间占比为个人推演。）</li>
 </ul>
 
     </article>
@@ -420,7 +508,7 @@
     <div class="article-catelogue--wrapper">
       <div class="catelogue catelogue-1">
         <h3>目录</h3>
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E6%9A%97%E9%BB%91%E7%A0%B4%E5%9D%8F%E7%A5%9E3%E3%80%8B%E7%9A%84%E6%94%BB%E5%87%BB%E6%96%B9%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">《暗黑破坏神3》的攻击方式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E5%AD%A2%E5%AD%90%E3%80%8B%E7%9A%84%E8%81%8C%E4%B8%9A%E5%88%A4%E5%AE%9A"><span class="toc-number">3.</span> <span class="toc-text">《孢子》的职业判定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E5%8D%A1%E8%AE%BE%E8%AE%A1"><span class="toc-number">4.</span> <span class="toc-text">关卡设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">5.</span> <span class="toc-text">参考</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E5%AD%A2%E5%AD%90%E3%80%8B%E7%BB%86%E8%83%9E%E9%97%B4%E7%9A%84%E4%BA%A4%E4%BA%92"><span class="toc-number">2.</span> <span class="toc-text">《孢子》细胞间的交互</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%BE%E5%88%B0%E5%8A%A8%E4%BD%9C%E6%B8%B8%E6%88%8F%E9%87%8C"><span class="toc-number">2.1.</span> <span class="toc-text">放到动作游戏里</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E6%9A%97%E9%BB%91%E7%A0%B4%E5%9D%8F%E7%A5%9E3%E3%80%8B%E7%9A%84%E8%8C%83%E5%9B%B4%E5%88%A4%E5%AE%9A"><span class="toc-number">3.</span> <span class="toc-text">《暗黑破坏神3》的范围判定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E5%AD%A2%E5%AD%90%E3%80%8B%E7%94%9F%E7%89%A9%E9%98%B6%E6%AE%B5%E7%9A%84%E5%85%B3%E5%8D%A1%E8%8A%82%E5%A5%8F"><span class="toc-number">4.</span> <span class="toc-text">《孢子》生物阶段的关卡节奏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E5%AD%A2%E5%AD%90%E3%80%8B%E5%A4%AA%E7%A9%BA%E9%98%B6%E6%AE%B5%E7%9A%84%E8%81%8C%E4%B8%9A%E5%88%A4%E5%AE%9A"><span class="toc-number">5.</span> <span class="toc-text">《孢子》太空阶段的职业判定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%A1%B5%E5%BC%8F%E8%AE%BE%E8%AE%A1%E6%80%8E%E4%B9%88%E7%94%BB"><span class="toc-number">6.</span> <span class="toc-text">一页式设计怎么画</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">7.</span> <span class="toc-text">参考</span></a></li></ol>
       </div>
       
         <div class="catelogue catelogue-2">
