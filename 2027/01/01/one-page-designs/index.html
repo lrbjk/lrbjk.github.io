@@ -364,78 +364,37 @@
       </div>
     </div>
     <article class="article-content markdown-body">
-      <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>上一篇写《漫威蜘蛛侠2》Boss战的时候，提到了Boss的攻击前摇、攻击帧和后摇。</p>
-<p>假如现在要给Boss设计一个招式。</p>
-<p>Boss举起武器，短暂蓄力后向玩家所在的位置砸下，对周围的玩家造成伤害。</p>
-<p>好像也没什么问题。</p>
-<p>那我在Boss举起武器的时候绕到它背后，这一下还会不会砸到我？</p>
-<p>最近看了Stone Librande在GDC 2010上的演讲资料，讲的就是游戏策划案该怎么写。</p>
-<p><strong>One-Page Designs——一页式设计。</strong></p>
-<h2 id="一页纸够用吗？"><a href="#一页纸够用吗？" class="headerlink" title="一页纸够用吗？"></a>一页纸够用吗？</h2><p>最开始看到这个标题，我还在想，一个游戏那么多的系统，光是把这些系统的名字列出来估计都得写一页了。</p>
-<p>结果他在演讲中分享了一个很实用的技巧。</p>
-<p><strong>找一张大一点的纸。</strong></p>
-<p>他还真用上了绘图仪。</p>
-<p>当然，这里的一页可以是一个关卡、一场战斗，甚至可以只是游戏中几种不同的攻击方式。</p>
-<img src="/2027/01/01/one-page-designs/30.png" alt="《暗黑破坏神3》中不同攻击方式的示意图，PPT第30页" style="zoom:75%;">
+      <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近看了下Stone Librande在GDC 2010上分享的《One-Page Designs》，里面放了不少他在做《暗黑破坏神3》和《孢子》时画的策划案，挑了几张比较感兴趣的图记录一下。</p>
+<p>他在讲一页式设计的时候提到一个问题，策划案写了几十上百页，实际拿到手可能也就看了第一页。索性把一个系统单独拿出来，相关的设计都放在这一页上。至于这一页有多大，他做《辛普森一家》的地图时连绘图仪都用上了。</p>
+<h2 id="《暗黑破坏神3》的攻击方式"><a href="#《暗黑破坏神3》的攻击方式" class="headerlink" title="《暗黑破坏神3》的攻击方式"></a>《暗黑破坏神3》的攻击方式</h2><img src="/2027/01/01/one-page-designs/30.png" alt="《暗黑破坏神3》中不同攻击方式的示意图，PPT第30页" style="zoom:75%;">
 
-<p>上图是《暗黑破坏神3》中各种攻击方式的示意图。</p>
-<p>拿左边的几种远程攻击举例，同样是从一个位置攻击另一个位置，有的直接命中，有的需要发射一个飞行物，飞行物又可以沿直线飞行、抛射或者追踪敌人。</p>
-<p>对于玩家来说，这几种攻击的处理方式完全不同。</p>
-<p>看到敌人扔过来一个火球，往旁边走两步躲掉了。结果这个火球拐了个弯又回来了。</p>
-<p>这时候再看图中拐弯的那根箭头，就很好理解为什么旁边还要标注一个转弯半径了。</p>
-<h3 id="再回到最开始的下砸"><a href="#再回到最开始的下砸" class="headerlink" title="再回到最开始的下砸"></a>再回到最开始的下砸</h3><p>假如是我来设计这个招式，我会画三张俯视图。</p>
-<ul>
-<li>举起武器，Boss跟随玩家转向。</li>
-<li>武器举到最高点，Boss停止转向，确定落点。</li>
-<li>武器砸下，以落点为圆心进行一次范围判定。</li>
-</ul>
-<p>三张图中玩家一直在移动，到了第二张图，地上的圆就不动了。</p>
-<p>这样一来，玩家在Boss刚抬手的时候绕背，Boss会跟着转过来。等武器举过头顶再绕背，就可以趁着Boss收招的时候打上一套。</p>
-<p>假如把停止转向的时间往后挪，一直挪到武器落地前，玩家可能就得老老实实地交翻滚了。</p>
-<p>同一个下砸动作，伤害、攻击范围甚至前摇时间都没变，玩家的打法却变了。</p>
-<h2 id="画着画着，设计也跟着变了"><a href="#画着画着，设计也跟着变了" class="headerlink" title="画着画着，设计也跟着变了"></a>画着画着，设计也跟着变了</h2><p>我个人最喜欢的是《孢子》的这个例子。</p>
-<p>《孢子》中玩家从一个细胞开始，经历生物、部落、文明阶段，最后进入太空。前面几个阶段的玩法会影响玩家进入太空后的职业。</p>
-<p>那么怎么知道自己最后会变成什么职业呢？</p>
+<p>比较喜欢这张图的分类方式。左边主要看攻击是怎么打到玩家的，右边看攻击判定的范围。</p>
+<p>拿远程攻击举例，直射、抛射、追踪这几种攻击都可以用同一个火球的特效来做。直射的火球可以靠掩体挡掉，抛射则可以越过掩体，直接砸到玩家所在的位置。</p>
+<p>追踪弹这边除了飞行速度，还单独标了个转弯半径。玩动作游戏经常会碰到这类招式，离怪越远，左右跑反而越不好躲，迎着弹道往怪身边一钻就躲过去了。玩家已经绕到身后了，弹还没转过来。</p>
+<h2 id="《孢子》的职业判定"><a href="#《孢子》的职业判定" class="headerlink" title="《孢子》的职业判定"></a>《孢子》的职业判定</h2><p>《孢子》中玩家在细胞、生物、部落、文明这四个阶段的玩法会影响到太空阶段的职业。这里放几张不同版本的职业判定图。</p>
 <img src="/2027/01/01/one-page-designs/61.png" alt="从圆心出发，依次记录四个阶段的选择，PPT第61页" style="zoom:75%;">
 
-<p>从圆心出发，每经历一个阶段就往外走一圈。红、绿、蓝分别代表三种不同的玩法，走到最外圈就能看到最后的结果。</p>
-<p>这张图看起来还挺漂亮的，不过有一个问题。</p>
-<p><strong>圆的两头是连在一起的。</strong></p>
-<p>原本处在两个极端的战士和萨满，绕了一圈反而成了邻居。</p>
+<p>从圆心往外看，每一圈对应一个阶段，红、绿、蓝三种颜色代表不同的玩法，沿着分支走到最外圈就能查到对应的职业。</p>
+<p>按这种画法，玩法差别最大的战士和萨满刚好挨在了一起。于是有了下面这版扇形图。</p>
 <img src="/2027/01/01/one-page-designs/62.png" alt="将圆形展开为扇形，战士和萨满分居两端，PPT第62页" style="zoom:75%;">
 
-<p>于是他把圆压成了一个扇形。</p>
-<p>这下两边分开了，不过再看看最外面一圈，颜色的分布还是很乱。</p>
-<p>这里大家可以先想一下，假如我前两个阶段选了红色，后两个阶段选了绿色。另一个玩家刚好跟我反过来，先选了两次绿色，后选了两次红色。</p>
-<p>在上面的图里，我俩得分别走两条路，走到最后才能对比结果。</p>
-<p>后来他换了个思路。</p>
+<p>战士和萨满分到了两端。不过同一个职业在最外圈还是出现了很多次。</p>
+<p>拿两红两绿举例，红红绿绿、红绿红绿、绿绿红红……一共6种排列，对应图上的6条路线，最后都是狂热者（Zealot）。</p>
 <img src="/2027/01/01/one-page-designs/65.png" alt="将不同阶段的选择表示为三个方向的位移，PPT第65页" style="zoom:75%;">
 
-<p>每选一次红色就往上走一步，绿色往右下走一步，蓝色往左下走一步。</p>
-<p>那刚才的两名玩家，一个先往上走两步再往右下走两步，另一个先往右下走两步再往上走两步。</p>
-<p><strong>走着走着，两个人走到一起去了。</strong></p>
+<p>后面这版就很好理解了。把每个阶段的选择看成一次位移，红色向上，绿色向右下，蓝色向左下。</p>
+<p>两次向上，两次向右下，先走哪一步都不影响最后的位置。之前要画6条分支的地方，现在用一个点就能表示。</p>
 <img src="/2027/01/01/one-page-designs/66.png" alt="《孢子》各个职业的分布及特殊判定，PPT第66页" style="zoom:75%;">
 
-<p>再看这张图，最上面是战士，右下角是萨满。刚才两红两绿的两名玩家，正好落在两者中间的狂热者（Zealot）上。</p>
-<p>比较有意思的是，图的最下面还专门留了一行写特殊情况。当红、绿、蓝和白色各有一个时，还得看最后一个阶段选了什么。</p>
-<p>前面还在想怎么把一大堆不同的路线画清楚，画到最后，连哪些路线可以合并，哪些情况需要单独处理都能看出来了。</p>
-<p>这也是我认为整场演讲最有意思的地方。</p>
-<p><strong>原本是为了把设计讲给别人听，结果自己在画图的过程中，又把这个系统重新设计了一遍。</strong></p>
-<h2 id="一张被画得乱七八糟的策划案"><a href="#一张被画得乱七八糟的策划案" class="headerlink" title="一张被画得乱七八糟的策划案"></a>一张被画得乱七八糟的策划案</h2><p>最后再放两张图。</p>
-<p>这是刚打印出来的关卡设计图。</p>
+<p>特别看下最下面一行，红绿蓝白各一个的情况需要单独拿出来判定，<strong>最后一个阶段的选择会影响职业</strong>。同样是这四种颜色，最后选红色是战士，选绿色则是萨满。</p>
+<p>我觉得《孢子》这个例子比较有意思的地方在于，前两张图顺着路线查职业其实已经够用了。但如果要自己写这部分逻辑，我肯定更愿意拿最后这张图来写，哪些情况只需要统计颜色的个数，哪些情况还得记录选择的先后顺序，都标得很清楚。</p>
+<h2 id="关卡设计"><a href="#关卡设计" class="headerlink" title="关卡设计"></a>关卡设计</h2><p>最后放两张同一个关卡的策划案。第一张是刚打印出来的，第二张是交给关卡设计师一天之后的。</p>
 <img src="/2027/01/01/one-page-designs/68.png" alt="刚打印出来的关卡设计图，PPT第68页" style="zoom:75%;">
 
-<p>这是交给关卡设计师一天之后的样子。</p>
 <img src="/2027/01/01/one-page-designs/69.png" alt="关卡设计师在原图上留下的路线和手写批注，PPT第69页" style="zoom:75%;">
 
-<p>地图上多了不少线，右边的任务也被改得乱七八糟。</p>
-<p>而这恰恰是他想要的效果。</p>
-<p>平时说一个关卡绕路，可能还得先跟对方解释半天，我说的是从哪个门出来，经过哪个路口，再往哪边走。</p>
-<p>现在拿支笔在上面划一下就行了。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>我觉得一页式设计对于自己一个人做游戏也挺有用的。</p>
-<p>就拿前面那个下砸来说，写一句“Boss朝玩家所在的位置砸下去”，过两天再来看，我大概率还是觉得没什么问题。</p>
-<p>但是当我把玩家画到Boss背后，准备画下一张图的时候，就得停下来想一下了。</p>
-<p><strong>Boss这一下，到底朝哪砸？</strong></p>
+<p>这张图中间是地图，左右两边分别标注了场景里的物件和各个阶段的任务。对比着看，右边任务流程改了好几处，地图上也直接画出了修改后的路线。</p>
+<p>像这种需要来回对着地图看的任务流程，放在同一页确实方便。尤其是改到一半，发现还得让玩家原路跑回去交个任务，拿笔在图上顺着跑一遍就知道有多绕了。</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=E9_wLks1kAg">Stone Librande：One-Page Designs，GDC 2010</a></li>
 <li><a target="_blank" rel="noopener" href="https://stonetronix.com/gdc-2010/">Stone Librande：演讲PPT及备注</a>（文中配图均截自该PPT，第30、61、62、65、66、68、69页）</li>
@@ -461,7 +420,7 @@
     <div class="article-catelogue--wrapper">
       <div class="catelogue catelogue-1">
         <h3>目录</h3>
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%A1%B5%E7%BA%B8%E5%A4%9F%E7%94%A8%E5%90%97%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">一页纸够用吗？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%8D%E5%9B%9E%E5%88%B0%E6%9C%80%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%8B%E7%A0%B8"><span class="toc-number">2.1.</span> <span class="toc-text">再回到最开始的下砸</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%BB%E7%9D%80%E7%94%BB%E7%9D%80%EF%BC%8C%E8%AE%BE%E8%AE%A1%E4%B9%9F%E8%B7%9F%E7%9D%80%E5%8F%98%E4%BA%86"><span class="toc-number">3.</span> <span class="toc-text">画着画着，设计也跟着变了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%BC%A0%E8%A2%AB%E7%94%BB%E5%BE%97%E4%B9%B1%E4%B8%83%E5%85%AB%E7%B3%9F%E7%9A%84%E7%AD%96%E5%88%92%E6%A1%88"><span class="toc-number">4.</span> <span class="toc-text">一张被画得乱七八糟的策划案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">5.</span> <span class="toc-text">总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">6.</span> <span class="toc-text">参考</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E6%9A%97%E9%BB%91%E7%A0%B4%E5%9D%8F%E7%A5%9E3%E3%80%8B%E7%9A%84%E6%94%BB%E5%87%BB%E6%96%B9%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">《暗黑破坏神3》的攻击方式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8A%E5%AD%A2%E5%AD%90%E3%80%8B%E7%9A%84%E8%81%8C%E4%B8%9A%E5%88%A4%E5%AE%9A"><span class="toc-number">3.</span> <span class="toc-text">《孢子》的职业判定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E5%8D%A1%E8%AE%BE%E8%AE%A1"><span class="toc-number">4.</span> <span class="toc-text">关卡设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">5.</span> <span class="toc-text">参考</span></a></li></ol>
       </div>
       
         <div class="catelogue catelogue-2">
@@ -525,7 +484,7 @@
   </select></label>
   
 <div class="activity-year-panel" data-year="2027" >
-  <p class="activity-summary"><strong>1</strong> 条更新 <span>2027 年</span></p>
+  <p class="activity-summary"><strong>2</strong> 条更新 <span>2027 年</span></p>
   <div class="activity-months" aria-hidden="true"><span>1 月</span><span>12 月</span></div>
   <div class="activity-grid" style="--activity-weeks:53" aria-label="2027 年更新热力图">
     
@@ -544,7 +503,7 @@
       <span class="activity-day outside" aria-hidden="true"></span>
       
     
-      <button type="button" class="activity-day level-1" title="2027-01-01 · 1 条更新：文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" aria-label="2027-01-01 · 1 条更新：文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" data-activity-detail="2027-01-01 · 1 条更新：文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计"></button>
+      <button type="button" class="activity-day level-2" title="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" aria-label="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" data-activity-detail="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计"></button>
       
     
       <span class="activity-day" title="2027-01-02 · 0 条更新" aria-hidden="true"></span>
@@ -1285,6 +1244,8 @@
   <details class="activity-history"><summary>查看本年日志</summary><ul>
     
       <li><time>2027-01-01</time> <b>文章发布</b><p>一页纸能写清楚多少东西？——游戏的一页式设计</p></li>
+    
+      <li><time>2027-01-01</time> <b>文章修改</b><p>一页纸能写清楚多少东西？——游戏的一页式设计</p></li>
     
     
   </ul></details>
