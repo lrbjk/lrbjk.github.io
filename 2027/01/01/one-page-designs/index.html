@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   
-  <title>lirb的博客小站——一页纸能写清楚多少东西？——游戏的一页式设计 | Hexo</title>
+  <title>lirb的博客小站——一页式游戏设计——为什么这么做，具体怎么画 | Hexo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="shortcut icon" href="/imgs/shortcut-icon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/css/public.css?v=20260506-dark" />
@@ -17,7 +17,7 @@
 
   <script src='//unpkg.com/valine/dist/Valine.min.js'></script>
   <script>
-    document.title = `lirb的博客小站——一页纸能写清楚多少东西？——游戏的一页式设计`
+    document.title = `lirb的博客小站——一页式游戏设计——为什么这么做，具体怎么画`
   </script>
 <meta name="generator" content="Hexo 7.1.1"></head>
 
@@ -177,7 +177,7 @@
   const ipt = document.querySelector('#search-input')
   const btn = document.querySelector('#search-btn')
   const layer = document.querySelector('#search-layer')
-  const posts = [{"title":"【从零开始的ARPG】角色基本运动","path":"/2024/08/29/Unity-2/"},{"title":"【从零开始的ARPG】角色基本连招","path":"/2024/09/11/Unity-3/"},{"title":"【更高级的运动系统】关于在Unity中如何处理角色急停","path":"/2025/01/27/Unity-4/"},{"title":"独具风格的怪物——雷狼龙解析","path":"/2025/08/17/blog-2/"},{"title":"为什么说卡普空是动作天尊——《鬼泣5》战斗分析#1","path":"/2024/09/17/blog-1/"},{"title":"这两周Unity两作品","path":"/2024/02/08/first-blog/"},{"title":"Unity2D俯视角敌人巡逻以及追击玩家","path":"/2024/07/29/unity-1/"},{"title":"让Boss与玩家真正“打起来”——《漫威蜘蛛侠2》Boss战设计分析","path":"/2026/07/29/spider-man-2-boss-design/"},{"title":"一页纸能写清楚多少东西？——游戏的一页式设计","path":"/2027/01/01/one-page-designs/"}]
+  const posts = [{"title":"【从零开始的ARPG】角色基本运动","path":"/2024/08/29/Unity-2/"},{"title":"【从零开始的ARPG】角色基本连招","path":"/2024/09/11/Unity-3/"},{"title":"【更高级的运动系统】关于在Unity中如何处理角色急停","path":"/2025/01/27/Unity-4/"},{"title":"独具风格的怪物——雷狼龙解析","path":"/2025/08/17/blog-2/"},{"title":"为什么说卡普空是动作天尊——《鬼泣5》战斗分析#1","path":"/2024/09/17/blog-1/"},{"title":"这两周Unity两作品","path":"/2024/02/08/first-blog/"},{"title":"Unity2D俯视角敌人巡逻以及追击玩家","path":"/2024/07/29/unity-1/"},{"title":"让Boss与玩家真正“打起来”——《漫威蜘蛛侠2》Boss战设计分析","path":"/2026/07/29/spider-man-2-boss-design/"},{"title":"一页式游戏设计——为什么这么做，具体怎么画","path":"/2027/01/01/one-page-designs/"}]
   ipt.addEventListener('keyup', e => {
     if (e.key === 'Enter') {
       handleSearch()
@@ -342,7 +342,7 @@
 <div class="article-container">
   <div class="article">
     <div class="feed-heading"><span>READ / JOURNAL</span><span>▪</span></div>
-    <h1 class="article-title">一页纸能写清楚多少东西？——游戏的一页式设计</h1>
+    <h1 class="article-title">一页式游戏设计——为什么这么做，具体怎么画</h1>
     <div class="article-info">
       <div class="article-info--item">
         <div class="article-info--info">
@@ -360,71 +360,160 @@
           
           <p class="article-info--date">日期：2027-01-01 16:01:00</p>
         </div>
-        <img src="/2027/01/01/one-page-designs/69.png" alt="" class="article-cover">
+        <img src="/2027/01/01/one-page-designs/30.png" alt="" class="article-cover">
       </div>
     </div>
     <article class="article-content markdown-body">
-      <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>Stone Librande在GDC 2010的分享《One-Page Designs》里，放了一张《暗黑破坏神3》第一幕的策划案。</p>
-<img src="/2027/01/01/one-page-designs/26.png" alt="《暗黑破坏神3》早期第一幕设计全图，PPT第26页" style="zoom:85%;">
+      <h2 id="什么是一页式设计"><a href="#什么是一页式设计" class="headerlink" title="什么是一页式设计"></a>什么是一页式设计</h2><p>写策划案的时候，按系统分章节很方便。想查一个道具卖多少钱，直接去翻道具表就行了。要是想知道玩家第一次走到商店的时候买不买得起，得把前面几场战斗的奖励、沿路能捡到的钱、必须花掉的钱和商店的价格放到一起算。</p>
+<p>这时候我会单独拿一张纸，按玩家走过来的顺序，把钱从哪来、在哪花、走到商店还剩多少标在路线上。最右边写上商品价格。至于道具的模型、描述、使用效果，这张纸上都用不到。</p>
+<p>这就是我对Stone Librande在GDC 2010上分享的<strong>一页式设计（One-Page Designs）</strong>的理解。选一件需要想清楚的事，把影响它的条件、彼此的关系和最后的结果，放在一张能同时看全的图上。</p>
+<p>一页可以讲整个游戏的核心循环，也可以只讲一次操作。这里的“一页”有个很实际的限制：<strong>看结果的时候，最好还能同时看到它是怎么来的。</strong> 如果得来回翻页，或者把画布拖到另一头，记住几个数再拖回来，这一页就还有调整的余地。</p>
+<h2 id="为什么要多画这一页"><a href="#为什么要多画这一页" class="headerlink" title="为什么要多画这一页"></a>为什么要多画这一页</h2><p>原来的策划案和数值表都在，再画一遍图也要花时间。我觉得下面几种情况下比较值。</p>
+<p><strong>自己还没想清楚的时候。</strong> 文字里写一句“失败后可以重试”很顺。画流程时，重试这根线得连回某个具体位置。回到进入关卡前，还是回到扣除入场券之后？线往哪儿连，决定了重试要不要再扣一次。这个问题在动手画之前，很容易就这么略过去了。</p>
+<p><strong>几个人要一起改同一个设计的时候。</strong> 关卡、数值和程序各自手上都有一部分资料。放到同一页上，改一个条件，大家能顺着图看到改动影响到哪儿。讨论中意见不一致，也能具体到某一条线、某一个格子。</p>
+<p><strong>需要反复检查的时候。</strong> 规则写成几段文字，读完只能检查已经写出的内容。把两组互相作用的对象横竖一排，空格也能看见。评审的时候拿它补规则，做完以后还可以逐格测试。</p>
+<p>反过来，如果只想查某个道具的价格，原来的表格就很好用。多抄一份，下次调价还得记得改两个地方。</p>
+<h2 id="从一张白纸开始怎么画"><a href="#从一张白纸开始怎么画" class="headerlink" title="从一张白纸开始怎么画"></a>从一张白纸开始怎么画</h2><p>下面是Stone给的排版参考。中间留给主图，周围放标注、局部放大图和补充说明。具体动手的时候，我会把排版放到后面再做，先拿纸笔把关系理一遍。</p>
+<img src="/2027/01/01/one-page-designs/45.png" alt="Stone的一页式设计排版参考：标题与日期、主图、标注、侧栏和局部详图" style="zoom:80%;">
 
-<p>第一眼看过去，感觉这一页比起看十几页文档也轻松不到哪去。中间一张地图，周围密密麻麻排了一圈怪物，缩到博客里连名字都看不清。Stone自己也提到，做这种一页式设计有个很实用的技巧，找张大点的纸打印。</p>
-<p>把上面一小块放大看一下。</p>
-<img src="/2027/01/01/one-page-designs/27.png" alt="第一幕设计局部，区域上方标有预计等级、停留时长和累计时间，PPT第27页" style="zoom:80%;" loading="lazy">
+<p><a href="/2027/01/01/one-page-designs/one-page.drawio">下载一页式设计空白模板（draw.io）</a>　我按自己的习惯整理了一份，下载后用 <a target="_blank" rel="noopener" href="https://app.diagrams.net/">diagrams.net</a> 打开。中间放了一组可以直接改的节点，画地图或表格时删掉就行。</p>
+<h3 id="1-先把这页准备用来干什么写在最上面"><a href="#1-先把这页准备用来干什么写在最上面" class="headerlink" title="1. 先把这页准备用来干什么写在最上面"></a>1. 先把这页准备用来干什么写在最上面</h3><p>可以试着填完这句话：</p>
+<blockquote>
+<p>这页给____看。看完以后，他能根据____，决定____。</p>
+</blockquote>
+<p>比如“给关卡和数值策划看，根据玩家第一次到店时手上的钱，决定第一把武器的定价”。这时标题写“首次到店的购买力”就比“商店系统”好用。画到一半纠结要不要把出售、回购也放进来，回头看一眼标题就能决定。</p>
+<p>如果一句话里写了好几个“还有”，先拆开看看。这几个问题需要对照同一批信息，就留在一起。连看图的人和要做的决定都换了，干脆另起一页。</p>
+<h3 id="2-把手上的资料分一下"><a href="#2-把手上的资料分一下" class="headerlink" title="2. 把手上的资料分一下"></a>2. 把手上的资料分一下</h3><p>我会先把相关的东西随手列在旁边，再分成三类。</p>
+<table>
+<thead>
+<tr>
+<th>放在哪</th>
+<th>怎么判断</th>
+<th>以首次到店为例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主图</td>
+<td>少了它就推不出结果</td>
+<td>初始金额、必经路线的收支、到店余额、售价</td>
+</tr>
+<tr>
+<td>就近标注</td>
+<td>只在某种情况下会改变结果</td>
+<td>支路宝箱可以漏拿，重复战斗有没有奖励</td>
+</tr>
+<tr>
+<td>原文档</td>
+<td>这次不用，之后可能要查</td>
+<td>完整掉落表、其他商店库存、道具说明</td>
+</tr>
+</tbody></table>
+<p>还有一种最容易被删掉的内容：<strong>暂时没定的规则。</strong> 比如还没决定路上的怪能不能绕过，我会在那场战斗旁边写“必打？”，而不是先把奖励算进保底收入里。拿这页去讨论，最先要解决的往往就是这些问号。</p>
+<h3 id="3-根据要看的关系选画法"><a href="#3-根据要看的关系选画法" class="headerlink" title="3. 根据要看的关系选画法"></a>3. 根据要看的关系选画法</h3><p>主图不一定要会画画。几行表格、几个方框有时比一张画得很细的场景图更方便。</p>
+<table>
+<thead>
+<tr>
+<th>要看什么</th>
+<th>适合的画法</th>
+<th>第一笔画什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前后顺序、分支和循环</td>
+<td>流程图</td>
+<td>先连起点和终点，再补中间的选择</td>
+</tr>
+<tr>
+<td>两个对象碰到一起的结果</td>
+<td>交互表</td>
+<td>把两组对象分别写在第一行和第一列</td>
+</tr>
+<tr>
+<td>距离、位置、走哪条路</td>
+<td>地图或俯视图</td>
+<td>先定入口、出口和绕不开的地标</td>
+</tr>
+<tr>
+<td>几件事在时间上怎么配合</td>
+<td>时间轴</td>
+<td>先统一刻度，再把不同事件上下对齐</td>
+</tr>
+<tr>
+<td>玩家每一步看到了什么</td>
+<td>分镜</td>
+<td>先画操作前和操作后，中间补反馈</td>
+</tr>
+<tr>
+<td>几个方案差在哪</td>
+<td>并排的小图</td>
+<td>固定比例和观察角度，只改要比较的部分</td>
+</tr>
+</tbody></table>
+<p>有时一页里确实需要两种图。比如地图要对照时间，可以直接在沿途标时间，也可以在地图下方加时间轴。关键是两边能对上。地图用地点名，时间轴全是任务编号，还得另找一张表翻译，放在一起也没省多少事。</p>
+<h3 id="4-先走通一种情况，再补会改变结论的分支"><a href="#4-先走通一种情况，再补会改变结论的分支" class="headerlink" title="4. 先走通一种情况，再补会改变结论的分支"></a>4. 先走通一种情况，再补会改变结论的分支</h3><p>还是开头的商店，随手定几个数。初始20，必经战斗奖励30，过桥花10，支路有个20的宝箱，武器卖50。</p>
+<p>先画一条不走支路也能走完的路线，再从岔路口拉一条线出去，把两条路接回同一家商店。用表格写出来也一样：</p>
+<table>
+<thead>
+<tr>
+<th>到店路线</th>
+<th align="right">出发</th>
+<th align="right">战斗后</th>
+<th align="right">岔路后</th>
+<th align="right">过桥后</th>
+<th>买50的武器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直走</td>
+<td align="right">20</td>
+<td align="right">50</td>
+<td align="right">50</td>
+<td align="right">40</td>
+<td>差10</td>
+</tr>
+<tr>
+<td>绕路开箱</td>
+<td align="right">20</td>
+<td align="right">50</td>
+<td align="right">70</td>
+<td align="right">60</td>
+<td>剩10</td>
+</tr>
+</tbody></table>
+<p>表里每一列都写<strong>经过该处后的余额</strong>。如果一列写奖励，一列写余额，读的人还得自己重新算一遍。</p>
+<p>到这里能直接讨论定价了。想让走主路的玩家也买得起，售价上限就是40。想让探索支路的玩家提前买到，按这两条路线算，价格就得高于40、不超过60。</p>
+<p>如果开会时有人提到这场战斗可以绕过，那就回到上一张表加一行。画到哪一步还缺资料，哪一步就有了具体的修改位置。</p>
+<h3 id="5-最后再排版"><a href="#5-最后再排版" class="headerlink" title="5. 最后再排版"></a>5. 最后再排版</h3><p>我会把图缩到能看全的大小，先看一眼自己最先注意到的是哪里。</p>
+<ul>
+<li><strong>远看能找到主线。</strong> 面积最大、对比最强的位置留给这次要讨论的内容。日期和版本要有，别比标题还抢眼。</li>
+<li><strong>近看能查到依据。</strong> 条件写在线旁边，数值贴着对象放。一个地方挤了好几条说明，就拉出来画张局部放大图。</li>
+<li><strong>同样的符号表达同一件事。</strong> 箭头如果既表示先后顺序，又表示资源消耗，最好分开画，或在线上写清楚动作。需要对比的几块内容，尽量用相同的顺序和单位。</li>
+<li><strong>留点能改的地方。</strong> 两块内容隔开一点，既能看出分组，讨论时也有地方写字。</li>
+</ul>
+<p>Stone提到自己画流程图时，线一交叉就会停下来想想是不是画得太复杂了。这个习惯挺实用。可以先试着挪位置，还是绕就把重复出现的部分收成一个节点，另外开一页讲内部细节。要是两边本来就得同时看，宁可把纸换大点，也别为了凑一页把字缩小。</p>
+<h3 id="6-拿给别人用一次"><a href="#6-拿给别人用一次" class="headerlink" title="6. 拿给别人用一次"></a>6. 拿给别人用一次</h3><p>把标题里要解决的问题交给对方，先别急着讲图。看他从哪里开始，在哪儿停下来，又要翻什么资料。</p>
+<p>找不到起点，就改阅读顺序。能顺着图走完，但两个人算出了不同的结果，检查单位、条件和箭头的含义。两个人都看懂了，最后对价格有不同意见，那就可以直接讨论希望玩家获得什么体验了。</p>
+<p>讨论完把决定改回图里，标上日期，换掉旧版。数值经常变的地方，注明取自哪张表、哪个版本。自己一个人做也可以隔几天再打开，只看图重新走一遍。</p>
+<h2 id="对照演讲里的几张成稿"><a href="#对照演讲里的几张成稿" class="headerlink" title="对照演讲里的几张成稿"></a>对照演讲里的几张成稿</h2><p>前面是我根据演讲整理的做法。下面几张图可以分别对照着看，尤其是同一个设计师在不同情况下留下了哪些信息。</p>
+<p><strong>把需要同时看的东西放在一起。</strong> 《暗黑破坏神3》第一幕设计稿中间是区域连接，周围是对应的怪物。放大看，每块上面还有一行预计等级、停留时间和累计时间。沿地图走一遍，就能对着看玩家什么时候到、到这里会碰上什么。</p>
+<img src="/2027/01/01/one-page-designs/26.png" alt="《暗黑破坏神3》第一幕设计全图" style="zoom:80%;" loading="lazy">
 
-<p>10号区域WidowsTier，预计玩家到这里时13级，从游戏开始算已经玩了一个半小时，在这里玩20分钟。接下来的Winterstone也是13级，预计玩10分钟，打完刚好两个小时。</p>
-<p>这半个小时里，前面能碰到会吃尸体回血的近战怪、远程放电的怪、放追踪毒云的怪。到了下个区域，列出来的几种小怪以近战为主，下面还单独标了个Boss。</p>
-<p>这些都是当时的设计稿，和后来玩到的成品有出入。这里我比较感兴趣的是，<strong>为什么要在一张地图上写玩家玩了多长时间，还要把每种怪物的攻击方式都标出来？</strong></p>
-<h2 id="按玩家玩的顺序看一遍策划案"><a href="#按玩家玩的顺序看一遍策划案" class="headerlink" title="按玩家玩的顺序看一遍策划案"></a>按玩家玩的顺序看一遍策划案</h2><p>平时习惯把地图放在关卡设计里，怪物的攻击方式写到怪物设计里，多少经验升一级又有一张数值表。单独改一只怪，按名字找到对应的表格就行了。</p>
-<p>但如果想看一下玩家升到13级以后，到打这个Boss之前，已经连续打了多久的近战怪，这几份文档就得摊在一起看。</p>
-<p>回过头看第一张图，中间的地图交代先去哪、再去哪。顺着连线找到对应的区域，抬头看等级和时间，往下看这段时间安排了哪些怪。把相邻两块放在一起，还能对比前后两段战斗的变化。</p>
-<p>这里也能看出这张图能回答到什么程度。图上列了有哪些怪，没标每一波刷几只、先刷谁。要算出连续打近战怪的准确时长，还得把具体的遭遇安排拿出来。<strong>拿这页过第一幕的整体节奏够用了，拿它去配每一波怪就差了点。</strong></p>
-<p>下面是早期的版本。</p>
-<img src="/2027/01/01/one-page-designs/25.png" alt="早期区域连接和怪物分布草图，PPT第25页" style="zoom:80%;" loading="lazy">
+<img src="/2027/01/01/one-page-designs/27.png" alt="区域局部：同一位置排列预计等级、用时和怪物行为" style="zoom:75%;" loading="lazy">
 
-<p>早期图里已经有区域之间的连接、地下城入口和部分怪物名单。经过两年的迭代，才有了开头那张图。多出来的内容里，我觉得最划算的就是区域上面那行蓝字。</p>
-<p>只写“20分钟”，知道这块地方有多长。再加上“1:30—1:50”，就知道这20分钟在整幕的什么位置。旁边再写上13级，就可以拿玩家这时候已经学会的技能，去对照下面安排的敌人。</p>
-<p>同样的几行字分开写在三份文档里，信息一点都没少。每次讨论的时候，却都得有人先把它们对起来。</p>
-<p><strong>我理解的一页式设计，就是把大家做判断时需要反复对照的东西，事先替大家对好。</strong></p>
-<h2 id="一页里该留什么"><a href="#一页里该留什么" class="headerlink" title="一页里该留什么"></a>一页里该留什么</h2><p>还是《暗黑破坏神3》，这次要讨论的是攻击方式。</p>
-<img src="/2027/01/01/one-page-designs/30.png" alt="用统一符号对比攻击的传递方式与作用范围，PPT第30页" style="zoom:75%;" loading="lazy">
+<p><strong>把不需要对比的部分画成一样。</strong> 同样是《暗黑破坏神3》，改成比较攻击方式以后，上一页的怪物模型都换成了圆圈和叉号。看左边几格，同一套符号反复用，最容易注意到的就是箭头怎么走、会不会被中间的障碍挡住。</p>
+<img src="/2027/01/01/one-page-designs/30.png" alt="用相同的符号比较攻击路径和作用范围" style="zoom:75%;" loading="lazy">
 
-<p>上一张图里每只怪都放了模型缩略图，到了这里，攻击者和目标只剩下圆圈和叉号。</p>
-<p>看左边中间几格，直射、抛射、追踪用的都是同一套符号。中间多放一个障碍物，箭头是被挡住、从上方越过还是从旁边绕过去，区别就出来了。</p>
-<p>第一幕那张图要认出哪个区域放了哪只怪，模型缩略图有用。到了这张图，换成十几只不同的怪，反而得花时间分辨它们的动作。把角色都画成一样的，视线自然就落到每格不同的那根箭头上。</p>
-<p>所以我觉得做一页式设计，最难的地方在于取舍。同样一只怪，讨论整幕流程时用一张小图和一行行为说明就够了，讨论攻击判定时，连这张小图都可以删掉，反而要把原来没画的障碍物补上。</p>
-<h2 id="画图的过程也是在做设计"><a href="#画图的过程也是在做设计" class="headerlink" title="画图的过程也是在做设计"></a>画图的过程也是在做设计</h2><p>《暗黑破坏神3》有张现成的地图，其他内容可以往地图上挂。《孢子》细胞阶段要处理的是两个细胞身上不同部件碰到一起会发生什么，这时候用一张表就很合适。</p>
-<img src="/2027/01/01/one-page-designs/59.png" alt="横竖分别列出两个细胞的部件，交叉处填写交互规则，PPT第59页" style="zoom:75%;" loading="lazy">
+<p><strong>图没填完就能拿来讨论。</strong> 《孢子》的细胞交互表，Stone先排好行和列，再和程序一起开会填格子。之前是试玩碰到一种情况改一种，后来程序拿这张表查漏，测试也拿它逐项验证。</p>
+<img src="/2027/01/01/one-page-designs/59.png" alt="《孢子》细胞部件交互表" style="zoom:75%;" loading="lazy">
 
-<p>原先是每天试玩，碰到哪种交互不对就改哪种。后来Stone把部件横竖各排了一遍，和程序开了次会，把每个格子填完。程序照着这份表查漏，之后测试也拿它对照游戏里的实际表现。</p>
-<p>这张表最有用的时候可能是刚写完表头，里面一个字都没填的时候。比如对角线上全是相同部件互相接触，前面几格可以填双方弹开，到了毒和电，分别是免疫中毒和不选取同样带电的细胞为目标。只要把表画出来，哪几种情况还没想过就有了具体的位置。</p>
-<p>另一种情况是东西都列全了，反而看不出规律。《孢子》太空阶段的职业判定就改过好几版。</p>
-<img src="/2027/01/01/one-page-designs/61.png" alt="从圆心依次选择四个阶段的玩法，PPT第61页" style="zoom:75%;" loading="lazy">
+<p>最后两张是同一页关卡设计，刚打印出来的样子和交给关卡设计师一天以后的样子。中间改路线，右边改任务。前面说给图留点空，差不多就是留给这些批注的。</p>
+<img src="/2027/01/01/one-page-designs/68.png" alt="刚打印出来的关卡设计稿" style="zoom:75%;" loading="lazy">
 
-<p>第一版从圆心往外走，按前面四个阶段的玩法选分支，最后查到职业。假如想倒过来看，哪些玩法最后会变成同一个职业，就得绕着外圈找一遍。</p>
-<img src="/2027/01/01/one-page-designs/66.png" alt="把不同路线按结果重新组织，特殊条件写在下方，PPT第66页" style="zoom:75%;" loading="lazy">
+<img src="/2027/01/01/one-page-designs/69.png" alt="关卡设计师批注后的路线和任务" style="zoom:75%;" loading="lazy">
 
-<p>后来他尝试把三种颜色画成三个方向的位移。拿两红两绿来说，一共有6种先后顺序，走完都落在同一个点上。原先散在外圈的6条路线可以合起来表示，少数还需要看最后一次选择的情况单独写在图下面。</p>
-<p>这两个例子刚好反过来。细胞交互表把原来没注意到的情况一项项拆开，职业判定图又把一大堆重复的情况合到了一起。要是只想着把字删到一页以内，很难发现这些东西。</p>
-<h2 id="自己动手做一页"><a href="#自己动手做一页" class="headerlink" title="自己动手做一页"></a>自己动手做一页</h2><img src="/2027/01/01/one-page-designs/45.png" alt="标题和日期、中央主图、侧栏、引线与局部详图的排版示例，PPT第45页" style="zoom:75%;" loading="lazy">
-
-<p>这是Stone给的排版参考。拿开头那张第一幕地图为例，如果手上已经有一堆分开的策划案，我会这样整理。</p>
-<ol>
-<li><strong>先写一句这次要讨论的事。</strong> 比如“看看玩家从进第一幕到打Boss，沿途的战斗有没有重复”。比起“第一幕设计”，这句话更方便判断哪些东西该放进来。</li>
-<li><strong>挑一张能顺着看下去的底图。</strong> 先画区域连接，只留影响路线的入口、岔路和终点。关心先后顺序就画流程，关心两两组合就列表，想看玩家每一步看到了什么就画分镜。</li>
-<li><strong>挑相邻两块试着填。</strong> 每块都按同样的顺序放等级、耗时、怪物和攻击方式。两块摆在一起就能试读，先不用急着把整幕填完。如果还是得翻怪物表才能看出两拨怪有什么区别，就把那一项补回来。</li>
-<li><strong>把细节分层。</strong> 退远一点能看出主线和分支，凑近能查某个区域。图上用日期区分版本，说明尽量靠近对应的对象，局部挤不下就单独放大。具体数值留在原表里，改一次攻击力不用跟着重画地图。</li>
-<li><strong>换个人拿这页过一遍。</strong> 让对方指出哪两段战斗最像，准备换掉哪只怪。看他从哪里开始找，在哪儿还得翻别的文档。下一版该加什么、删什么，往往这时候最清楚。</li>
-</ol>
-<p>演讲最后有两张图放在一起看挺有意思。第一张是刚打印出来的关卡设计，第二张是交给关卡设计师一天之后的样子。</p>
-<img src="/2027/01/01/one-page-designs/68.png" alt="刚打印出来的关卡设计稿，PPT第68页" style="zoom:75%;" loading="lazy">
-
-<img src="/2027/01/01/one-page-designs/69.png" alt="关卡设计师直接在地图和任务列表上批注，PPT第69页" style="zoom:75%;" loading="lazy">
-
-<p>中间改路线，右边划掉任务、补条件。Stone再把这些意见整理进下一版，旧的打印稿收回来。</p>
-<p>我觉得判断这一页有没有用，可以看一下开会的时候大家在干什么。以前要先找地图、查怪物表、问一下玩家到这里多少级。现在几个人指着同一个地方，已经在讨论这只怪放在Boss前面合不合适了。省下来的就是中间反复找资料、对位置的时间。</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=E9_wLks1kAg">Stone Librande：One-Page Designs，GDC 2010</a></li>
-<li><a target="_blank" rel="noopener" href="https://stonetronix.com/gdc-2010/">原版PPT及演讲备注</a>（配图依次取自第26、27、25、30、59、61、66、45、68、69页）</li>
+<li><a target="_blank" rel="noopener" href="https://stonetronix.com/gdc-2010/">原版PPT及演讲备注</a>（配图按顺序取自第45、26、27、30、59、68、69页。商店算例和可编辑模板为本文补充。）</li>
 </ul>
 
     </article>
@@ -447,7 +536,7 @@
     <div class="article-catelogue--wrapper">
       <div class="catelogue catelogue-1">
         <h3>目录</h3>
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E7%8E%A9%E5%AE%B6%E7%8E%A9%E7%9A%84%E9%A1%BA%E5%BA%8F%E7%9C%8B%E4%B8%80%E9%81%8D%E7%AD%96%E5%88%92%E6%A1%88"><span class="toc-number">2.</span> <span class="toc-text">按玩家玩的顺序看一遍策划案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%A1%B5%E9%87%8C%E8%AF%A5%E7%95%99%E4%BB%80%E4%B9%88"><span class="toc-number">3.</span> <span class="toc-text">一页里该留什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%BB%E5%9B%BE%E7%9A%84%E8%BF%87%E7%A8%8B%E4%B9%9F%E6%98%AF%E5%9C%A8%E5%81%9A%E8%AE%BE%E8%AE%A1"><span class="toc-number">4.</span> <span class="toc-text">画图的过程也是在做设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B7%B1%E5%8A%A8%E6%89%8B%E5%81%9A%E4%B8%80%E9%A1%B5"><span class="toc-number">5.</span> <span class="toc-text">自己动手做一页</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">6.</span> <span class="toc-text">参考</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%80%E9%A1%B5%E5%BC%8F%E8%AE%BE%E8%AE%A1"><span class="toc-number">1.</span> <span class="toc-text">什么是一页式设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%A4%9A%E7%94%BB%E8%BF%99%E4%B8%80%E9%A1%B5"><span class="toc-number">2.</span> <span class="toc-text">为什么要多画这一页</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E4%B8%80%E5%BC%A0%E7%99%BD%E7%BA%B8%E5%BC%80%E5%A7%8B%E6%80%8E%E4%B9%88%E7%94%BB"><span class="toc-number">3.</span> <span class="toc-text">从一张白纸开始怎么画</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%88%E6%8A%8A%E8%BF%99%E9%A1%B5%E5%87%86%E5%A4%87%E7%94%A8%E6%9D%A5%E5%B9%B2%E4%BB%80%E4%B9%88%E5%86%99%E5%9C%A8%E6%9C%80%E4%B8%8A%E9%9D%A2"><span class="toc-number">3.1.</span> <span class="toc-text">1. 先把这页准备用来干什么写在最上面</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8A%8A%E6%89%8B%E4%B8%8A%E7%9A%84%E8%B5%84%E6%96%99%E5%88%86%E4%B8%80%E4%B8%8B"><span class="toc-number">3.2.</span> <span class="toc-text">2. 把手上的资料分一下</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%A0%B9%E6%8D%AE%E8%A6%81%E7%9C%8B%E7%9A%84%E5%85%B3%E7%B3%BB%E9%80%89%E7%94%BB%E6%B3%95"><span class="toc-number">3.3.</span> <span class="toc-text">3. 根据要看的关系选画法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%85%88%E8%B5%B0%E9%80%9A%E4%B8%80%E7%A7%8D%E6%83%85%E5%86%B5%EF%BC%8C%E5%86%8D%E8%A1%A5%E4%BC%9A%E6%94%B9%E5%8F%98%E7%BB%93%E8%AE%BA%E7%9A%84%E5%88%86%E6%94%AF"><span class="toc-number">3.4.</span> <span class="toc-text">4. 先走通一种情况，再补会改变结论的分支</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%9C%80%E5%90%8E%E5%86%8D%E6%8E%92%E7%89%88"><span class="toc-number">3.5.</span> <span class="toc-text">5. 最后再排版</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E6%8B%BF%E7%BB%99%E5%88%AB%E4%BA%BA%E7%94%A8%E4%B8%80%E6%AC%A1"><span class="toc-number">3.6.</span> <span class="toc-text">6. 拿给别人用一次</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E7%85%A7%E6%BC%94%E8%AE%B2%E9%87%8C%E7%9A%84%E5%87%A0%E5%BC%A0%E6%88%90%E7%A8%BF"><span class="toc-number">4.</span> <span class="toc-text">对照演讲里的几张成稿</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">5.</span> <span class="toc-text">参考</span></a></li></ol>
       </div>
       
         <div class="catelogue catelogue-2">
@@ -530,10 +619,10 @@
       <span class="activity-day outside" aria-hidden="true"></span>
       
     
-      <button type="button" class="activity-day level-2" title="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" aria-label="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计" data-activity-detail="2027-01-01 · 2 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计、文章发布 · 一页纸能写清楚多少东西？——游戏的一页式设计"></button>
+      <button type="button" class="activity-day level-2" title="2027-01-01 · 2 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画、文章发布 · 一页式游戏设计——为什么这么做，具体怎么画" aria-label="2027-01-01 · 2 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画、文章发布 · 一页式游戏设计——为什么这么做，具体怎么画" data-activity-detail="2027-01-01 · 2 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画、文章发布 · 一页式游戏设计——为什么这么做，具体怎么画"></button>
       
     
-      <button type="button" class="activity-day level-1" title="2027-01-02 · 1 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计" aria-label="2027-01-02 · 1 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计" data-activity-detail="2027-01-02 · 1 条更新：文章修改 · 一页纸能写清楚多少东西？——游戏的一页式设计"></button>
+      <button type="button" class="activity-day level-1" title="2027-01-02 · 1 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画" aria-label="2027-01-02 · 1 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画" data-activity-detail="2027-01-02 · 1 条更新：文章修改 · 一页式游戏设计——为什么这么做，具体怎么画"></button>
       
     
       <span class="activity-day" title="2027-01-03 · 0 条更新" aria-hidden="true"></span>
@@ -1271,11 +1360,11 @@
   <p class="activity-detail" aria-live="polite">点击亮色方块查看当天更新</p>
   <details class="activity-history"><summary>查看本年日志</summary><ul>
     
-      <li><time>2027-01-02</time> <b>文章修改</b><p>一页纸能写清楚多少东西？——游戏的一页式设计</p></li>
+      <li><time>2027-01-02</time> <b>文章修改</b><p>一页式游戏设计——为什么这么做，具体怎么画</p></li>
     
-      <li><time>2027-01-01</time> <b>文章发布</b><p>一页纸能写清楚多少东西？——游戏的一页式设计</p></li>
+      <li><time>2027-01-01</time> <b>文章发布</b><p>一页式游戏设计——为什么这么做，具体怎么画</p></li>
     
-      <li><time>2027-01-01</time> <b>文章修改</b><p>一页纸能写清楚多少东西？——游戏的一页式设计</p></li>
+      <li><time>2027-01-01</time> <b>文章修改</b><p>一页式游戏设计——为什么这么做，具体怎么画</p></li>
     
     
   </ul></details>
